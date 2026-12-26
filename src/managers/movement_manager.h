@@ -35,8 +35,6 @@ public:
 public:
   void _idle(double delta);
 
-  void _apply_bob(double delta);
-
   void _walk_start();
   void _walk(double delta);
   void _walk_end();
@@ -45,7 +43,6 @@ public:
   void _sprint(double delta);
   void _sprint_end();
 
-  void _jump_start();
   void _jump();
   void _jump_end();
 
@@ -85,7 +82,6 @@ public:
   bool IsJumpEnded() { return m_MovementStateCtx.IsJumpEnded; }
   bool IsFalling() { return m_MovementStateCtx.IsFalling; }
 
-  Vector2 get_bob_vector() { return m_BobVector; }
   MovementStateCtx& get_movement_state_ctx() { return m_MovementStateCtx; }
  
 private:
@@ -93,11 +89,6 @@ private:
   GD_DEFINE_PROPERTY(CharacterComponent*, character_component, nullptr);
   GD_DEFINE_PROPERTY(InputCommandSystem*, input_command_system, nullptr);
 
-  GD_DEFINE_PROPERTY(float, sprint_headbob_amp, 0.04f);
-  GD_DEFINE_PROPERTY(float, sprint_headbob_freq, 2.0f);
-  GD_DEFINE_PROPERTY(float, headbob_transition_value, 2.0f);
-  GD_DEFINE_PROPERTY(float, crouch_headbob_amp, 0.04f);
-  GD_DEFINE_PROPERTY(float, crouch_headbob_freq, 2.0f);
 private:
   RayCast3D *m_StairsBelowRaycast { nullptr }, *m_StairsAheadRayCast { nullptr };
   Ref<Tween> m_CrouchTween { nullptr };
@@ -120,7 +111,6 @@ private:
   float m_HeadbobTime { 0.0f };
   float m_FinalPos { 0.0f };
 
-  Vector2 m_BobVector { Vector2(0.0f, 0.0f) };
   Vector3 m_DashDir { Vector3(0.0f, 0.0f, 0.0f) };
   Vector3 m_OriginalHeadPosition { Vector3(0.0f, 0.0f, 0.0f) };
 };

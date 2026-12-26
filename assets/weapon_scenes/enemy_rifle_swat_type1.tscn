@@ -1,13 +1,13 @@
 [gd_scene format=4 uid="uid://c2mvgb8b6nuk5"]
 
 [ext_resource type="Texture2D" uid="uid://du0kcanripneo" path="res://assets/meshes/weapons/enemy_swat_op_type1_rifle/enemy_operative_rifle_Image.png" id="1_8apaq"]
-[ext_resource type="AudioStream" uid="uid://o241r54bgja2" path="res://assets/sounds/sfx/guns/rifle/rifle_equip.mp3" id="1_46nm7"]
-[ext_resource type="AudioStream" uid="uid://chovebhjnk0y2" path="res://assets/sounds/sfx/guns/rifle/rifle_shoot.mp3" id="1_gj14b"]
-[ext_resource type="AudioStream" uid="uid://cv8ljdoc772hv" path="res://assets/sounds/sfx/guns/rifle/rifle_reload.mp3" id="2_cg1ea"]
+[ext_resource type="AudioStream" uid="uid://o241r54bgja2" path="res://assets/sounds/sfx/weapons/rifle/rifle_equip.mp3" id="1_46nm7"]
+[ext_resource type="AudioStream" uid="uid://frtydwew76se" path="res://assets/sounds/sfx/weapons/rifle/rifle_shoot.mp3" id="1_gj14b"]
+[ext_resource type="AudioStream" uid="uid://cv8ljdoc772hv" path="res://assets/sounds/sfx/weapons/rifle/rifle_reload.mp3" id="2_cg1ea"]
 [ext_resource type="Material" uid="uid://degq8qg0teo2c" path="res://assets/meshes/weapons/enemy_swat_op_type1_rifle/materials/rifle_body.tres" id="2_yh23j"]
 [ext_resource type="Material" uid="uid://cp20v4ksgfu6q" path="res://assets/meshes/weapons/enemy_swat_op_type1_rifle/materials/rifle_silencer.tres" id="3_gj14b"]
 [ext_resource type="Material" uid="uid://d06p75337fu77" path="res://assets/meshes/weapons/enemy_swat_op_type1_rifle/materials/rifle_scope.tres" id="4_cg1ea"]
-[ext_resource type="AudioStream" uid="uid://bwi6jbuqjdgch" path="res://assets/sounds/sfx/guns/rifle/rifle_unequip.mp3" id="4_sllkp"]
+[ext_resource type="AudioStream" uid="uid://bwi6jbuqjdgch" path="res://assets/sounds/sfx/weapons/rifle/rifle_unequip.mp3" id="4_sllkp"]
 [ext_resource type="Material" uid="uid://duwqmi72o2wnc" path="res://assets/meshes/weapons/enemy_swat_op_type1_rifle/materials/rifle_mag.tres" id="5_46nm7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3sgys"]

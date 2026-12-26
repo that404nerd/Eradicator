@@ -2,16 +2,17 @@
 
 [ext_resource type="AnimationLibrary" uid="uid://dcy4abfxytyuu" path="res://assets/weapon_resources/animations/rifle_anim.tres" id="1_2qp15"]
 [ext_resource type="Texture2D" uid="uid://cxdkbrffculfy" path="res://assets/meshes/weapons/rifle/gun_rifle_Image.png" id="1_xwf5d"]
-[ext_resource type="AudioStream" uid="uid://chovebhjnk0y2" path="res://assets/sounds/sfx/guns/rifle/rifle_shoot.mp3" id="2_2qp15"]
 [ext_resource type="Texture2D" uid="uid://ofemxogd62kt" path="res://assets/meshes/weapons/rifle/textures/ak74m_AlbedoTransparency.png" id="2_dycod"]
-[ext_resource type="AudioStream" uid="uid://o241r54bgja2" path="res://assets/sounds/sfx/guns/rifle/rifle_equip.mp3" id="2_nkql2"]
+[ext_resource type="AudioStream" uid="uid://o241r54bgja2" path="res://assets/sounds/sfx/weapons/rifle/rifle_equip.mp3" id="2_nkql2"]
 [ext_resource type="Texture2D" uid="uid://d7bn86yuywbk" path="res://assets/meshes/weapons/rifle/textures/ak74m_AO.png" id="3_74nu3"]
-[ext_resource type="AudioStream" uid="uid://cv8ljdoc772hv" path="res://assets/sounds/sfx/guns/rifle/rifle_reload.mp3" id="3_nkql2"]
+[ext_resource type="AudioStream" uid="uid://cv8ljdoc772hv" path="res://assets/sounds/sfx/weapons/rifle/rifle_reload.mp3" id="3_nkql2"]
+[ext_resource type="AudioStream" uid="uid://frtydwew76se" path="res://assets/sounds/sfx/weapons/rifle/rifle_shoot.mp3" id="3_wo84q"]
 [ext_resource type="Texture2D" uid="uid://ds860vabe8o4" path="res://assets/meshes/weapons/rifle/textures/ak74m_Metallic.png" id="4_ptx4k"]
-[ext_resource type="AudioStream" uid="uid://bwi6jbuqjdgch" path="res://assets/sounds/sfx/guns/rifle/rifle_unequip.mp3" id="5_0don6"]
+[ext_resource type="AudioStream" uid="uid://bwi6jbuqjdgch" path="res://assets/sounds/sfx/weapons/rifle/rifle_unequip.mp3" id="5_0don6"]
 [ext_resource type="Texture2D" uid="uid://0atc8nrbk5ul" path="res://assets/meshes/weapons/rifle/textures/ak74m_Normal.png" id="5_2qp15"]
 [ext_resource type="Texture2D" uid="uid://cdwgwsuha1y2c" path="res://assets/meshes/weapons/rifle/textures/ak74m_Roughness.png" id="6_nkql2"]
 [ext_resource type="Material" uid="uid://dm8cscxafgbm2" path="res://assets/meshes/weapons/rifle/materials/arms_material.tres" id="8_74nu3"]
+[ext_resource type="Material" uid="uid://b17cd2hisb2v1" path="res://assets/meshes/weapons/rifle/materials/rifle_mag.tres" id="13_wo84q"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_we1mk"]
 angle_min = 1.0728835e-05
@@ -384,16 +385,6 @@ _surfaces = [{
 }]
 blend_shape_mode = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bqb5q"]
-albedo_texture = ExtResource("2_dycod")
-metallic = 1.0
-metallic_texture = ExtResource("4_ptx4k")
-roughness_texture = ExtResource("6_nkql2")
-normal_enabled = true
-normal_texture = ExtResource("5_2qp15")
-ao_enabled = true
-ao_texture = ExtResource("3_74nu3")
-
 [node name="Rifle" type="Node3D" unique_id=991172594]
 
 [node name="WeaponWrapper" type="WeaponWrapper" parent="." unique_id=796484657 node_paths=PackedStringArray("armature_node", "muzzle_point_marker", "muzzle_flash_component", "armature_skeleton", "weapon_anim_player", "play_anim_component")]
@@ -436,7 +427,7 @@ transform = Transform3D(1, -1.110223e-16, 5.684342e-14, 2.8808975e-29, 1, -6.568
 stream = ExtResource("2_nkql2")
 
 [node name="RifleShootPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=1024071735]
-stream = ExtResource("2_2qp15")
+stream = ExtResource("3_wo84q")
 
 [node name="RifleReloadPlayer" type="AudioStreamPlayer3D" parent="WeaponWrapper/AudioHolders" unique_id=1131666747]
 stream = ExtResource("3_nkql2")
@@ -1167,4 +1158,4 @@ cast_shadow = 0
 mesh = SubResource("ArrayMesh_8cs3w")
 skin = SubResource("Skin_yvhyk")
 skeleton = NodePath("..")
-surface_material_override/0 = SubResource("StandardMaterial3D_bqb5q")
+surface_material_override/0 = ExtResource("13_wo84q")

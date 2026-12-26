@@ -16,12 +16,14 @@ void WeaponBobComponent::_init_data(const WeaponEffectsData& weaponEffectsData)
   m_CurrentWeapon = weaponEffectsData.WeaponCompInst->get_current_weapon_res();
   m_HoldPointNode = weaponEffectsData.HoldPointNode;
 
-  if (!weaponEffectsData.CharacterCompInst || !weaponEffectsData.WeaponCompInst) {
-    print_error("Character component or Weapon component is null!");
+  if (!weaponEffectsData.WeaponCompInst || !weaponEffectsData.CharacterCompInst)
+  {
+    print_error("Character component or Weapon Component is null!");
     return;
   }
 
-  if (!m_CurrentWeapon.is_valid()) {
+  if (!m_CurrentWeapon.is_valid()) 
+  {
     print_error("Current weapon is not valid!");
     return;
   }

@@ -43,6 +43,7 @@ void AIManager::_init()
   nav_agent_3d->connect("velocity_computed", Callable(this, "_on_velocity_computed"));
   health_component->connect("death", Callable(this, "_on_health_finished"));
 
+  m_BlackboardInst->set_var("IsAmmoFinished", false);
   m_BlackboardInst->set_var("NeedsToReload", false);
 }
 
@@ -81,6 +82,10 @@ void AIManager::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(AIManager, TwoBoneIK3D, lHandIK, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AIManager, CopyTransformModifier3D, lHandCopyModifier, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AIManager, CopyTransformModifier3D, lHandThumbCopyModifier, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+
+  GD_BIND_PROPERTY(AIManager, enemy_offset, Variant::VECTOR3);
+  GD_BIND_PROPERTY(AIManager, approach_angle, Variant::FLOAT);
+  GD_BIND_PROPERTY(AIManager, enemy_radius, Variant::FLOAT);
 }
 
 void AIManager::_on_velocity_computed(Vector3 safe_velocity)
@@ -104,6 +109,14 @@ void AIManager::_on_query_finished(QueryResult3D* queryResult)
   }
 }
 
+Vector3 AIManager::set_enemy_target(Vector3 offset, float angle, float radius)
+{
+  Vector3 final_offset = Vector3(Math::cos(angle), 0.0f, Math::sin(angle)) * radius;
+  Vector3 final_target_pos = m_Target->get_global_position() + offset;
+
+  return final_target_pos;
+}
+
 void AIManager::_update(double delta)
 {
   if(!m_IsAlive)
@@ -118,7 +131,10 @@ void AIManager::_update(double delta)
 void AIManager::_physics_update(double delta)
 {
   if(!m_IsAlive)
+  {
+    print_line("Player isn't alive!");
     return;
+  }
 
   MoveCommand& move_cmd = input_cmd_system->get_move_command();
 
@@ -193,7 +209,7 @@ void AIManager::_on_ammo_finished(bool isMagEmpty)
   m_BlackboardInst->set_var("NeedsToReload", true);
 
   // This doesn't check the current ammo since the signal is triggered when the current ammo is 0 and isMagEmpty is checked for true/false right here
-  m_BlackboardInst->set_var("IsAmmoEmpty", isMagEmpty);
+  m_BlackboardInst->set_var("IsAmmoFinished", isMagEmpty);
 
 }
 
@@ -233,6 +249,8 @@ void AIManager::_move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveSta
     return;
   }
 
+  bool can_offset = m_BlackboardInst->get_var("EnableOffset", false);
+
   MoveCommand& move_cmd = input_cmd_system->get_move_command();
 
   switch(aiMoveState) {
@@ -266,6 +284,9 @@ void AIManager::_move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveSta
   m_BlackboardInst->set_var("AIMovePosition", pos);
 
   if(pos.is_zero_approx()) return;
+
+  if(can_offset)
+    pos = set_enemy_target(enemy_offset, approach_angle, enemy_radius);
 
   nav_agent_3d->set_target_position(pos);
 }

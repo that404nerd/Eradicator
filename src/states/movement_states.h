@@ -29,6 +29,7 @@ struct MovementStateCtx
   float SlideTimer = 0.0f;
 
   bool IsOnFloor = false;
+  bool IsInRest = false;
 
   bool IsSprinting = false;
   bool IsWalking = false;

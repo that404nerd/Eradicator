@@ -7,6 +7,7 @@
 #include "../managers/weapon_manager.h"
 #include "../state_machines/weapon_state_machine.h"
 #include "./weapon_effects_components.h"
+#include "health_component.h"
 
 void CharacterComponent::_ready()
 {
@@ -35,6 +36,7 @@ void CharacterComponent::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(CharacterComponent, WeaponManager, weapon_manager, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(CharacterComponent, WeaponStateMachine, weapon_state_machine, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(CharacterComponent, InputCommandSystem, input_command_system, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(CharacterComponent, HealthComponent, health_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 
   ADD_GROUP("Character Nodes", "");
   GD_BIND_CUSTOM_PROPERTY(CharacterComponent, Node3D, character_head, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
