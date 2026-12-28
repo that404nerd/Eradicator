@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b7khe2s865pte" path="res://assets/weapon_scenes/pistol.tscn" id="5_y4r1p"]
 [ext_resource type="Weapon" uid="uid://c6bcoxa876t4a" path="res://assets/weapon_resources/rifle_resource.tres" id="6_d2wvv"]
 [ext_resource type="PackedScene" uid="uid://1oiq6mop2pvk" path="res://assets/weapon_scenes/rifle.tscn" id="7_3v2ag"]
-[ext_resource type="AudioStream" uid="uid://dusxy64opw1yx" path="res://assets/sounds/sfx/character/footsteps.ogg" id="7_fjrip"]
+[ext_resource type="AudioStream" uid="uid://vpvofk6vrxsm" path="res://assets/sounds/sfx/character/footsteps.ogg" id="7_fjrip"]
 [ext_resource type="Weapon" uid="uid://g6nbobyu2ifd" path="res://assets/weapon_resources/shotgun_resource.tres" id="8_jej6c"]
 [ext_resource type="PackedScene" uid="uid://lfo3x6xjd6h3" path="res://assets/weapon_scenes/shotgun.tscn" id="9_f1ej7"]
 

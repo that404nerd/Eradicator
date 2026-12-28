@@ -5,6 +5,7 @@
 #include "../state_machines/weapon_state_machine.h"
 #include "../components/ammo_component.h"
 #include "../components/weapon_component.h"
+#include "../components/ai/ai_character_component.h"
 #include "../components/hitbox_component.h"
 #include "../components/play_anim_component.h"
 #include "../components/physical_bone_hitbox.h"
@@ -451,7 +452,11 @@ void WeaponManager::_generate_decal()
   
     total_damage /= m_DamageList.size();
     
-    // print_line("Damage From Weapon: ", m_DamageFromWeapon, " with multiplier: ", hitBoxComp->get_damage_multiplier(), " Total damage is: ", total_damage);
+    // NOTE: This is a temporary hack to make the enemies not kill each other!!!
+    if(get_owner()->get_class() == AICharacterComponent::get_class_static() && 
+       hitEntity->get_class() == PhysicalBoneHitbox::get_class_static())
+      return;
+
     hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitEntity);
   }
 

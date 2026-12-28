@@ -207,16 +207,16 @@ void AIManager::_on_ammo_finished(bool isMagEmpty)
 
 void AIManager::_blend_sprint_state(double delta)
 {
-  Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
-  Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
-  anim_tree->set("parameters/LowerBodyStateMachine/Run/blend_position", dir);
+  // Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
+  // Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
+  // anim_tree->set("parameters/LowerBodyStateMachine/Run/blend_position", dir);
 }
 
 void AIManager::_blend_walk_state(double delta)
 {
-  Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
-  Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
-  anim_tree->set("parameters/Patrol/blend_position", dir);
+  // Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
+  // Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
+  // anim_tree->set("parameters/Patrol/blend_position", dir);
 }
 
 void AIManager::_idle(double delta)

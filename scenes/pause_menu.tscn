@@ -2,8 +2,8 @@
 
 [ext_resource type="Shader" uid="uid://c6nce3vyfbffh" path="res://assets/shaders/pause_menu.gdshader" id="1_5d2l8"]
 [ext_resource type="Script" uid="uid://dsxcvec05by6l" path="res://src/scripts/pause_menu.gd" id="1_7l7mv"]
-[ext_resource type="FontFile" uid="uid://yy4cvlqh73yu" path="res://assets/fonts/Orbitron-Regular.ttf" id="1_kukqi"]
-[ext_resource type="FontFile" uid="uid://bnm7ux46bp4eb" path="res://assets/fonts/Orbitron-Bold.ttf" id="2_kukqi"]
+[ext_resource type="FontFile" uid="uid://btijqfnfpgh8f" path="res://assets/fonts/Orbitron-Regular.ttf" id="1_kukqi"]
+[ext_resource type="FontFile" uid="uid://6bp3xbq5o37h" path="res://assets/fonts/Orbitron-Bold.ttf" id="2_kukqi"]
 [ext_resource type="StyleBox" uid="uid://xm3pepxcu74k" path="res://assets/ui/pause_menu_button_theme.tres" id="2_myx47"]
 [ext_resource type="StyleBox" uid="uid://cumpgicmlt4cu" path="res://assets/ui/pause_menu_button_hover_theme.tres" id="6_v4r4p"]
 
@@ -14,7 +14,7 @@ shader_parameter/blur_amount = 2.000000095
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iag3l"]
 
-[node name="PauseMenu" type="Control" unique_id=1474728885]
+[node name="PauseMenu2" type="Control" unique_id=1474728885]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15

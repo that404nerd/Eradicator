@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://yuwymp6fvwhk" path="res://src/scripts/game.gd" id="1_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://7s34djicyrgh" path="res://scenes/hud.tscn" id="2_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://cl56ml5fs3trv" path="res://scenes/level_0.tscn" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://ddbxcrpk1ma6e" path="res://src/scripts/dead_menu.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://b41mqjihb62pp" path="res://scenes/pause_menu.tscn" id="5_tefeu"]
 
 [node name="Game" type="Node3D" unique_id=407286292]
@@ -13,6 +14,9 @@ visible = false
 is_debug = true
 
 [node name="PauseMenu" parent="." unique_id=965886410 instance=ExtResource("5_tefeu")]
+visible = false
+
+[node name="DeadMenu" parent="." unique_id=1474728885 instance=ExtResource("4_tbgi4")]
 visible = false
 
 [node name="Level0" parent="." unique_id=238101141 instance=ExtResource("4_jyhfs")]
