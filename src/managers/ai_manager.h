@@ -26,6 +26,7 @@ class VisionComponent;
 class HealthComponent;
 class InputCommandSystem;
 class AmmoComponent;
+class AudioManager;
 class Player;
 
 using namespace godot;
@@ -52,8 +53,6 @@ public:
 
   void _move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveState);
 
-  Vector3 set_enemy_target(Vector3 offset, float angle, float radius);
-  
   BT::Status _chase(double delta, bool shouldRotate, bool toPlayer);
   BT::Status _patrol(double delta, bool shouldRotate, bool toPlayer);
 
@@ -105,14 +104,13 @@ private:
   GD_DEFINE_PROPERTY(BoneAttachment3D*, rHand_BoneAttachment, nullptr);
   // GD_DEFINE_PROPERTY(Generator*, rHand_BoneAttachment, nullptr);
 
-  GD_DEFINE_PROPERTY(Vector3, enemy_offset, Vector3());
-  GD_DEFINE_PROPERTY(float, approach_angle, 0.0f);
-  GD_DEFINE_PROPERTY(float, enemy_radius, 0.0f);
-
   Ref<AIBehaviourProps> m_AIBehaviourProps { nullptr };
   Ref<Blackboard> m_BlackboardInst { nullptr };
 
 private:
+  int m_RandCount { 0 };
+
+  AudioManager* m_AudioManager { nullptr };
   AnimationNodeStateMachinePlayback *m_LowerBodyStateMachine { nullptr };
   AnimationNodeStateMachinePlayback *m_UpperBodyStateMachine { nullptr };
 

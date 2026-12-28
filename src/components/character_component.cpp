@@ -3,6 +3,7 @@
 #include "input_component.h"
 #include "weapon_component.h"
 #include "../managers/movement_manager.h"
+#include "../managers/audio_manager.h"
 #include "../state_machines/movement_state_machine.h"
 #include "../managers/weapon_manager.h"
 #include "../state_machines/weapon_state_machine.h"
@@ -37,6 +38,7 @@ void CharacterComponent::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(CharacterComponent, WeaponStateMachine, weapon_state_machine, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(CharacterComponent, InputCommandSystem, input_command_system, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(CharacterComponent, HealthComponent, health_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(CharacterComponent, AudioManager, audio_manager, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 
   ADD_GROUP("Character Nodes", "");
   GD_BIND_CUSTOM_PROPERTY(CharacterComponent, Node3D, character_head, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);

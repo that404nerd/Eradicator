@@ -11,7 +11,8 @@ description = "Moving elevator door"
 class_properties = Dictionary[String, Variant]({
 "move_direction": Vector3(0, 0, 0),
 "move_distance": 0.0,
-"move_speed": 0.0
+"move_speed": 0.0,
+"should_move": false
 })
 node_class = "AnimatableBody3D"
 metadata/_custom_type_script = "uid://5cow84q03m6a"

@@ -4,14 +4,14 @@
 [ext_resource type="PackedScene" uid="uid://bto5u4rf2xb5a" path="res://scenes/enemies/components/enemy_info.tscn" id="2_cm5h0"]
 [ext_resource type="Material" uid="uid://dvlwmtch0hbug" path="res://assets/meshes/enemies/swat_op_enemy_type1/swat_op_enemy_type1_body.tres" id="3_b3d0n"]
 [ext_resource type="Material" uid="uid://diklpxuibe6lf" path="res://assets/meshes/enemies/swat_op_enemy_type1/swat_op_enemy_type1_helmet.tres" id="4_83nfd"]
-[ext_resource type="PackedScene" uid="uid://c2mvgb8b6nuk5" path="res://assets/weapon_scenes/enemy_rifle_swat_type1.tscn" id="5_81sd6"]
+[ext_resource type="PackedScene" uid="uid://cibt2ilmup0o4" path="res://assets/weapon_scenes/enemy_weapons/enemy2_rifle_swat_type1.tscn" id="5_cm5h0"]
 [ext_resource type="AnimationLibrary" uid="uid://b8jb6hxp65x5v" path="res://assets/meshes/enemies/enemy_anims.tres" id="6_dyhl7"]
 [ext_resource type="AudioStream" uid="uid://dusxy64opw1yx" path="res://assets/sounds/sfx/character/footsteps.ogg" id="7_wkd2d"]
 [ext_resource type="BehaviorTree" uid="uid://css0ql3u1tia4" path="res://assets/ai/trees/idle_behaviour_tree.tres" id="8_w1tyf"]
 [ext_resource type="BehaviorTree" uid="uid://bjf3u3qvvltyk" path="res://assets/ai/trees/alert_behaviour_tree.tres" id="9_phew8"]
-[ext_resource type="BehaviorTree" uid="uid://dvtttjkg0kbl7" path="res://assets/ai/trees/combat_behaviour_tree.tres" id="10_sepxj"]
+[ext_resource type="BehaviorTree" uid="uid://ciuvldtg3shaw" path="res://assets/ai/trees/enemy2/combat_behaviour_tree_enemy2.tres" id="10_smrmn"]
 [ext_resource type="BehaviorTree" uid="uid://bxcx458nnm3bj" path="res://assets/ai/trees/death_behaviour_tree.tres" id="11_rebc7"]
-[ext_resource type="Weapon" uid="uid://c0y0g7ydxvuea" path="res://assets/weapon_resources/enemy_weapon_resources/enemy_rifle_resource.tres" id="12_f3456"]
+[ext_resource type="Weapon" uid="uid://tbisifv5edii" path="res://assets/weapon_resources/enemy_weapon_resources/enemy2_rifle_resource.tres" id="12_smrmn"]
 [ext_resource type="PackedScene" uid="uid://tsei7eyscc35" path="res://scenes/asset_scenes/blood.tscn" id="13_hrdbq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_resel"]
@@ -613,7 +613,7 @@ has_valid_anim = true
 [sub_resource type="AnimListData" id="AnimListData_ygaia"]
 playback_path = &"parameters/UpperBodyStateMachine/playback"
 
-[node name="SwatOperator_Type2" type="AICharacterComponent" unique_id=1484330077 node_paths=PackedStringArray("ai_manager", "ai_state_machine", "initial_state", "bt_player_inst", "movement_manager", "movement_state_machine", "weapon_component", "weapon_manager", "weapon_state_machine", "input_command_system", "health_component", "character_head", "character_marker", "crouch_raycast", "stairs_below_raycast", "stairs_ahead_raycast", "default_collision_shape") groups=["enemies"]]
+[node name="SwatOperator_Type2" type="AICharacterComponent" unique_id=1484330077 node_paths=PackedStringArray("ai_manager", "ai_state_machine", "initial_state", "bt_player_inst", "movement_manager", "movement_state_machine", "weapon_component", "weapon_manager", "weapon_state_machine", "input_command_system", "health_component", "audio_manager", "character_head", "character_marker", "crouch_raycast", "stairs_below_raycast", "stairs_ahead_raycast", "default_collision_shape") groups=["enemies"]]
 ai_manager = NodePath("AIManager")
 ai_behaviour_props = ExtResource("1_smrmn")
 ai_state_machine = NodePath("AIStateMachine")
@@ -626,6 +626,7 @@ weapon_manager = NodePath("WeaponManager")
 weapon_state_machine = NodePath("WeaponStateMachine")
 input_command_system = NodePath("InputCommandSystem")
 health_component = NodePath("HealthComponent")
+audio_manager = NodePath("AudioManager")
 character_head = NodePath("Head")
 character_marker = NodePath("EnemyMarker")
 crouch_raycast = NodePath("RayCasts/CrouchColliderRay")
@@ -633,6 +634,7 @@ stairs_below_raycast = NodePath("RayCasts/StairsBelowRayCast3D")
 stairs_ahead_raycast = NodePath("RayCasts/StairsAheadRayCast3D")
 default_collision_shape = NodePath("DefaultCollider")
 walk_speed = 6.0
+sprint_speed = 12.0
 ground_accel = 50.0
 ground_decel = 70.0
 collision_layer = 4
@@ -642,17 +644,17 @@ collision_mask = 7
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14665782, 0)
 visible = false
 
-[node name="enemy_operative1" type="Node3D" parent="." unique_id=931072601]
+[node name="enemy_operative2" type="Node3D" parent="." unique_id=931072601]
 
-[node name="Armature" type="Node3D" parent="enemy_operative1" unique_id=38986972]
+[node name="Armature" type="Node3D" parent="enemy_operative2" unique_id=38986972]
 
-[node name="Skeleton3D" type="Skeleton3D" parent="enemy_operative1/Armature" unique_id=1023183325]
+[node name="Skeleton3D" type="Skeleton3D" parent="enemy_operative2/Armature" unique_id=1023183325]
 bones/0/name = "mixamorig_Hips"
 bones/0/parent = -1
 bones/0/rest = Transform3D(1, 0, 0, 0, 1, 9.834552e-08, 0, -9.834552e-08, 1, -0.019378807, 0.95980024, 0.014925078)
 bones/0/enabled = true
 bones/0/position = Vector3(-0.019378807, 0.95980024, 0.014925078)
-bones/0/rotation = Quaternion(-0.063707694, -0.035642374, 0.023821648, 0.9970474)
+bones/0/rotation = Quaternion(-0.055820312, -0.06903511, 0.023861093, 0.99576557)
 bones/0/scale = Vector3(1, 1, 1)
 bones/0/skin_scale = Vector3(1, 1, 1)
 bones/1/name = "mixamorig_LeftUpLeg"
@@ -660,7 +662,7 @@ bones/1/parent = 0
 bones/1/rest = Transform3D(-0.9954326, 0.095500536, 1.2628784e-05, -0.094964504, -0.98982537, -0.10596226, -0.010106944, -0.10547875, 0.99437416, 0.10890137, -0.061292112, -0.0005539276)
 bones/1/enabled = true
 bones/1/position = Vector3(0.10890137, -0.061292112, -0.0005539276)
-bones/1/rotation = Quaternion(0.09386795, 0.04926967, 0.994344, -0.0064352253)
+bones/1/rotation = Quaternion(0.0925801, 0.043724317, 0.99473554, -0.00430023)
 bones/1/scale = Vector3(1.0000032, 1.0000001, 1.0000039)
 bones/1/skin_scale = Vector3(1, 1, 1)
 bones/2/name = "mixamorig_LeftLeg"
@@ -668,7 +670,7 @@ bones/2/parent = 1
 bones/2/rest = Transform3D(0.9999613, 0.008795742, -0.00012077497, -0.008796571, 0.9998634, -0.013995912, -2.3459688e-06, 0.013996434, 0.999902, -1.8044375e-09, 0.43191776, 1.04034825e-08)
 bones/2/enabled = true
 bones/2/position = Vector3(-1.8044375e-09, 0.43191776, 1.04034825e-08)
-bones/2/rotation = Quaternion(-0.13042657, -0.060580753, 0.0025687658, 0.98960215)
+bones/2/rotation = Quaternion(-0.1496573, -0.08524749, 0.0044808537, 0.98504597)
 bones/2/scale = Vector3(1, 1, 0.99999994)
 bones/2/skin_scale = Vector3(1, 1, 1)
 bones/3/name = "mixamorig_LeftFoot"
@@ -676,7 +678,7 @@ bones/3/parent = 2
 bones/3/rest = Transform3D(0.99999404, 0.0029963404, 0.0017315506, -6.197486e-06, 0.5018991, -0.8649262, -0.003460677, 0.864921, 0.50189614, 1.21071935e-08, 0.33728176, -9.415089e-09)
 bones/3/enabled = true
 bones/3/position = Vector3(1.21071935e-08, 0.33728176, -9.415089e-09)
-bones/3/rotation = Quaternion(0.47015953, -0.0027091126, 0.036177002, 0.88183564)
+bones/3/rotation = Quaternion(0.4971224, -0.0150638195, 0.03541443, 0.86682653)
 bones/3/scale = Vector3(1, 1, 1)
 bones/3/skin_scale = Vector3(1, 1, 1)
 bones/4/name = "mixamorig_LeftToeBase"
@@ -684,7 +686,7 @@ bones/4/parent = 3
 bones/4/rest = Transform3D(0.99384767, -0.06722344, -0.08802112, -3.4719703e-06, 0.794717, -0.6069801, 0.11075517, 0.60324603, 0.78982747, 1.9790605e-09, 0.2001971, 2.142042e-08)
 bones/4/enabled = true
 bones/4/position = Vector3(1.9790605e-09, 0.2001971, 2.142042e-08)
-bones/4/rotation = Quaternion(0.3221017, -0.05261108, 0.01784593, 0.94507366)
+bones/4/rotation = Quaternion(0.32392213, -0.05266917, 0.017910194, 0.9444468)
 bones/4/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
 bones/4/skin_scale = Vector3(1, 1, 1)
 bones/5/name = "mixamorig_LeftToe_End"
@@ -700,7 +702,7 @@ bones/6/parent = 0
 bones/6/rest = Transform3D(-0.99542797, -0.09548768, 1.1574249e-05, 0.09493473, -0.98968154, -0.10731889, 0.010259097, -0.10682776, 0.9942212, -0.10890135, -0.061292112, -0.0037390564)
 bones/6/enabled = true
 bones/6/position = Vector3(-0.10890135, -0.061292112, -0.0037390564)
-bones/6/rotation = Quaternion(-0.14649579, -0.07768796, 0.9821195, 0.08913429)
+bones/6/rotation = Quaternion(-0.15035737, -0.0897497, 0.97954357, 0.09915662)
 bones/6/scale = Vector3(0.9999973, 0.99999976, 0.99999654)
 bones/6/skin_scale = Vector3(1, 1, 1)
 bones/7/name = "mixamorig_RightLeg"
@@ -708,7 +710,7 @@ bones/7/parent = 6
 bones/7/rest = Transform3D(0.99996275, -0.008625174, 0.00028391933, 0.008629838, 0.99946177, -0.031650133, -1.0778633e-05, 0.031651404, 0.99949896, -1.3795216e-08, 0.43198022, 4.951062e-10)
 bones/7/enabled = true
 bones/7/position = Vector3(-1.3795216e-08, 0.43198022, 4.951062e-10)
-bones/7/rotation = Quaternion(-0.1407142, 0.083942756, -0.035846982, 0.98583376)
+bones/7/rotation = Quaternion(-0.10530204, 0.054694448, -0.0343051, 0.9923423)
 bones/7/scale = Vector3(0.99999994, 1, 1)
 bones/7/skin_scale = Vector3(1, 1, 1)
 bones/8/name = "mixamorig_RightFoot"
@@ -716,7 +718,7 @@ bones/8/parent = 7
 bones/8/rest = Transform3D(0.9999946, -0.002835703, -0.001691724, -5.499227e-06, 0.5109036, -0.85963804, 0.003301986, 0.8596334, 0.51090086, 1.0535587e-08, 0.33682302, -4.132744e-09)
 bones/8/enabled = true
 bones/8/position = Vector3(1.0535587e-08, 0.33682302, -4.132744e-09)
-bones/8/rotation = Quaternion(0.5771157, 0.037589483, 0.05213557, 0.81412923)
+bones/8/rotation = Quaternion(0.5666245, 0.036425956, 0.05163486, 0.82154953)
 bones/8/scale = Vector3(1, 1, 1)
 bones/8/skin_scale = Vector3(1, 1, 1)
 bones/9/name = "mixamorig_RightToeBase"
@@ -724,7 +726,7 @@ bones/9/parent = 8
 bones/9/rest = Transform3D(0.9940313, 0.06562751, 0.08714787, -3.0398369e-06, 0.7988422, -0.6015407, -0.10909501, 0.5979501, 0.79407424, 8.4983185e-09, 0.20184305, 1.1175871e-08)
 bones/9/enabled = true
 bones/9/position = Vector3(8.4983185e-09, 0.20184305, 1.1175871e-08)
-bones/9/rotation = Quaternion(0.33272967, 0.052307036, -0.017909765, 0.94140023)
+bones/9/rotation = Quaternion(0.33204558, 0.052286077, -0.017884977, 0.9416433)
 bones/9/scale = Vector3(1, 1, 0.99999994)
 bones/9/skin_scale = Vector3(1, 1, 1)
 bones/10/name = "mixamorig_RightToe_End"
@@ -740,7 +742,7 @@ bones/11/parent = 0
 bones/11/rest = Transform3D(1, 0, 0, 0, 0.9982695, 0.058805183, 0, -0.058805183, 0.9982695, 0, 0.11041844, -0.006504434)
 bones/11/enabled = true
 bones/11/position = Vector3(0, 0.11041844, -0.006504434)
-bones/11/rotation = Quaternion(0.018224636, 0.0231659, -0.017076619, 0.9994196)
+bones/11/rotation = Quaternion(0.015743133, 0.03950891, -0.01949031, 0.9989051)
 bones/11/scale = Vector3(1, 1, 1)
 bones/11/skin_scale = Vector3(1, 1, 1)
 bones/12/name = "mixamorig_Spine1"
@@ -748,7 +750,7 @@ bones/12/parent = 11
 bones/12/rest = Transform3D(1, 0, 0, 0, 1, 1.527369e-07, 0, -1.527369e-07, 1, 0, 0.12904483, -5.296897e-09)
 bones/12/enabled = true
 bones/12/position = Vector3(0, 0.12904483, -5.296897e-09)
-bones/12/rotation = Quaternion(0.012961908, 0.0066960324, -0.004658738, 0.9998828)
+bones/12/rotation = Quaternion(0.01293799, 0.0068079014, -0.008626608, 0.99985594)
 bones/12/scale = Vector3(1, 1, 1)
 bones/12/skin_scale = Vector3(1, 1, 1)
 bones/13/name = "mixamorig_Spine2"
@@ -764,7 +766,7 @@ bones/14/parent = 13
 bones/14/rest = Transform3D(-0.035052314, 0.88470095, -0.4648399, -0.00040540117, -0.46513835, -0.8852381, -0.9993858, -0.030841192, 0.016662827, 0.060063772, 0.13324486, -0.0021607038)
 bones/14/enabled = true
 bones/14/position = Vector3(0.060063772, 0.13324486, -0.0021607038)
-bones/14/rotation = Quaternion(-0.7260111, -0.23609287, 0.57229525, -0.29941007)
+bones/14/rotation = Quaternion(-0.72475773, -0.23696743, 0.5737225, -0.29902387)
 bones/14/scale = Vector3(1.0000004, 1.0000002, 1.0000001)
 bones/14/skin_scale = Vector3(1, 1, 1)
 bones/15/name = "mixamorig_LeftArm"
@@ -772,7 +774,7 @@ bones/15/parent = 14
 bones/15/rest = Transform3D(0.99060696, 0.13541067, 0.019015925, -0.13673936, 0.9809813, 0.13776098, 4.097819e-08, -0.13906725, 0.9902829, 0, 0.1372911, -2.2002496e-08)
 bones/15/enabled = true
 bones/15/position = Vector3(0, 0.1372911, -2.2002496e-08)
-bones/15/rotation = Quaternion(0.11521515, 0.10116674, 0.037355058, 0.98746926)
+bones/15/rotation = Quaternion(0.11125797, 0.09036793, 0.0760316, 0.9867495)
 bones/15/scale = Vector3(0.9999999, 1, 0.99999994)
 bones/15/skin_scale = Vector3(1, 1, 1)
 bones/16/name = "mixamorig_LeftForeArm"
@@ -780,7 +782,7 @@ bones/16/parent = 15
 bones/16/rest = Transform3D(0.89807713, -0.426479, -0.10757816, 0.42896855, 0.9033194, 8.219557e-07, 0.09717707, -0.046148382, 0.99419665, -5.529728e-09, 0.18680485, 9.662472e-08)
 bones/16/enabled = true
 bones/16/position = Vector3(-5.529728e-09, 0.18680485, 9.662472e-08)
-bones/16/rotation = Quaternion(0.06274993, -0.041885395, 0.6256607, 0.7764386)
+bones/16/rotation = Quaternion(0.06131746, -0.042499192, 0.6113759, 0.78781563)
 bones/16/scale = Vector3(0.99999994, 1, 1)
 bones/16/skin_scale = Vector3(1, 1, 1)
 bones/17/name = "mixamorig_LeftHand"
@@ -788,7 +790,7 @@ bones/17/parent = 16
 bones/17/rest = Transform3D(0.9861511, 0.08129335, 0.14455946, -0.07737012, 0.99647033, -0.032566503, -0.14669667, 0.02093091, 0.98896, -2.4214387e-08, 0.2767742, 2.142042e-08)
 bones/17/enabled = true
 bones/17/position = Vector3(-2.4214387e-08, 0.2767742, 2.142042e-08)
-bones/17/rotation = Quaternion(-0.03440588, -0.8420093, -0.060638044, 0.534939)
+bones/17/rotation = Quaternion(-0.025805596, -0.82785434, -0.08145077, 0.55439794)
 bones/17/scale = Vector3(1, 0.9999999, 0.99999994)
 bones/17/skin_scale = Vector3(1, 1, 1)
 bones/18/name = "mixamorig_LeftHandIndex1"
@@ -956,7 +958,7 @@ bones/38/parent = 13
 bones/38/rest = Transform3D(1, 0, 0, 0, 0.9982695, -0.058805227, 0, 0.05880523, 0.99826944, -1.8626451e-09, 0.16591473, 1.8626451e-09)
 bones/38/enabled = true
 bones/38/position = Vector3(-1.8626451e-09, 0.16591473, 1.8626451e-09)
-bones/38/rotation = Quaternion(0.053451363, 0.060240407, 0.022204086, 0.9965044)
+bones/38/rotation = Quaternion(0.05070572, 0.063932665, 0.025025453, 0.996351)
 bones/38/scale = Vector3(1, 1, 0.99999994)
 bones/38/skin_scale = Vector3(1, 1, 1)
 bones/39/name = "mixamorig_Head"
@@ -964,7 +966,7 @@ bones/39/parent = 38
 bones/39/rest = Transform3D(1, 0, 0, 0, 0.99999994, -7.70433e-09, 0, 7.704329e-09, 1, 0, 0.07433331, 0.025405753)
 bones/39/enabled = true
 bones/39/position = Vector3(0, 0.07433331, 0.025405753)
-bones/39/rotation = Quaternion(0.069195636, 0.1497964, -0.022756152, 0.98603)
+bones/39/rotation = Quaternion(0.07376625, 0.14900914, -0.0020738235, 0.9860784)
 bones/39/scale = Vector3(1, 0.99999994, 1)
 bones/39/skin_scale = Vector3(1, 1, 1)
 bones/40/name = "mixamorig_HeadTop_End"
@@ -988,7 +990,7 @@ bones/42/parent = 41
 bones/42/rest = Transform3D(0.99905, -0.04318519, -0.005831249, 0.043577105, 0.9900643, 0.13369152, -1.8160789e-07, -0.13381861, 0.99100584, 2.3283064e-09, 0.13729124, 1.777662e-07)
 bones/42/enabled = true
 bones/42/position = Vector3(2.3283064e-09, 0.13729124, 1.777662e-07)
-bones/42/rotation = Quaternion(0.14654213, -0.18875036, -0.11042295, 0.96473086)
+bones/42/rotation = Quaternion(0.13955566, -0.18452603, -0.09921186, 0.9677973)
 bones/42/scale = Vector3(0.99999994, 0.9999999, 1)
 bones/42/skin_scale = Vector3(1, 1, 1)
 bones/43/name = "mixamorig_RightForeArm"
@@ -996,7 +998,7 @@ bones/43/parent = 42
 bones/43/rest = Transform3D(0.95912045, 0.2826242, 0.014545106, -0.2829982, 0.9578529, 0.04929582, 1.1920929e-07, -0.051396877, 0.9986783, 1.1175871e-08, 0.18496425, 5.727634e-08)
 bones/43/enabled = true
 bones/43/position = Vector3(1.1175871e-08, 0.18496425, 5.727634e-08)
-bones/43/rotation = Quaternion(0.04639459, 0.0024585677, -0.74815696, 0.6618933)
+bones/43/rotation = Quaternion(0.04651604, 0.0024502657, -0.7501161, 0.6596637)
 bones/43/scale = Vector3(1, 1.0000001, 1)
 bones/43/skin_scale = Vector3(1, 1, 1)
 bones/44/name = "mixamorig_RightHand"
@@ -1004,7 +1006,7 @@ bones/44/parent = 43
 bones/44/rest = Transform3D(0.9967585, -0.06235277, -0.05083879, 0.06088035, 0.9976936, -0.030015567, 0.052593097, 0.02682319, 0.99825567, 3.3527613e-08, 0.27273655, 5.6345016e-08)
 bones/44/enabled = true
 bones/44/position = Vector3(3.3527613e-08, 0.27273655, 5.6345016e-08)
-bones/44/rotation = Quaternion(0.28958377, 0.27664733, 0.16937149, 0.9005115)
+bones/44/rotation = Quaternion(0.26400012, 0.28404495, 0.14416252, 0.91040635)
 bones/44/scale = Vector3(0.99999994, 0.99999994, 0.99999994)
 bones/44/skin_scale = Vector3(1, 1, 1)
 bones/45/name = "mixamorig_RightHandIndex1"
@@ -1168,7 +1170,7 @@ bones/64/rotation = Quaternion(1.4342368e-06, -1.4901159e-08, 4.6566126e-07, 1)
 bones/64/scale = Vector3(1.0000001, 1, 1)
 bones/64/skin_scale = Vector3(1, 1, 1)
 
-[node name="EnemyMesh" type="MeshInstance3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=1657881028]
+[node name="EnemyMesh" type="MeshInstance3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=1657881028]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.006092593, 0.0019575357, 0.0007328987)
 mesh = SubResource("ArrayMesh_dvt07")
 skin = SubResource("Skin_564y7")
@@ -1176,9 +1178,9 @@ skeleton = NodePath("..")
 surface_material_override/0 = ExtResource("3_b3d0n")
 surface_material_override/1 = ExtResource("4_83nfd")
 
-[node name="SpineIK" type="CCDIK3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=293968896]
+[node name="SpineIK" type="CCDIK3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=293968896]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-influence = 0.0
+active = false
 setting_count = 1
 settings/0/target_node = NodePath("../../../../BodyTargets/SpineTargetWeaponAim")
 settings/0/root_bone_name = "mixamorig_Spine"
@@ -1200,9 +1202,9 @@ settings/0/joints/4/limitation = null
 settings/0/joints/5/rotation_axis = 3
 settings/0/joints/5/limitation = null
 
-[node name="SpineTwistIK" type="BoneTwistDisperser3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=1272149138]
+[node name="SpineTwistIK" type="BoneTwistDisperser3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=1272149138]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-influence = 0.0
+active = false
 setting_count = 1
 settings/0/root_bone_name = "mixamorig_Spine1"
 settings/0/root_bone = 12
@@ -1214,7 +1216,7 @@ settings/0/disperse_mode = 1
 settings/0/weight_position = 0.5
 settings/0/joint_count = 3
 
-[node name="SpineCopyTransformIK" type="CopyTransformModifier3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=691285844]
+[node name="SpineCopyTransformIK" type="CopyTransformModifier3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=691285844]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 influence = 0.0
 setting_count = 1
@@ -1228,9 +1230,8 @@ settings/0/axes = 2
 settings/0/invert = 0
 settings/0/additive = false
 
-[node name="RArmCopyTransformIK" type="CopyTransformModifier3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=567161804]
+[node name="RArmCopyTransformIK" type="CopyTransformModifier3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=567161804]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
-influence = 0.0
 setting_count = 1
 settings/0/amount = 1.0
 settings/0/apply_bone_name = "mixamorig_RightArm"
@@ -1242,7 +1243,7 @@ settings/0/axes = 7
 settings/0/invert = 0
 settings/0/additive = false
 
-[node name="RHandCopyTransformIK" type="CopyTransformModifier3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=700210024]
+[node name="RHandCopyTransformIK" type="CopyTransformModifier3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=700210024]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 influence = 0.0
 setting_count = 1
@@ -1256,10 +1257,10 @@ settings/0/axes = 7
 settings/0/invert = 0
 settings/0/additive = false
 
-[node name="LHandBoneIK" type="TwoBoneIK3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=1177009516]
+[node name="LHandBoneIK" type="TwoBoneIK3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=1177009516]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 setting_count = 1
-settings/0/target_node = NodePath("../RHandBoneAttachment/WeaponHoldPoint/Rifle/WeaponWrapper/gun_rifle/Armature/GunTargets/LeftHandTarget")
+settings/0/target_node = NodePath("../RHandBoneAttachment/WeaponHoldPoint/Rifle2/WeaponWrapper/gun_rifle/Armature/GunTargets/LeftHandTarget")
 settings/0/pole_node = NodePath("../../../../BodyTargets/LHandPole")
 settings/0/root_bone_name = "mixamorig_LeftArm"
 settings/0/root_bone = 15
@@ -1271,58 +1272,58 @@ settings/0/end_bone = 17
 settings/0/use_virtual_end = false
 settings/0/extend_end_bone = false
 
-[node name="LHandCopyModifierIK" type="CopyTransformModifier3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=1411411867]
+[node name="LHandCopyModifierIK" type="CopyTransformModifier3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=1411411867]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 setting_count = 1
 settings/0/amount = 1.0
 settings/0/apply_bone_name = "mixamorig_LeftHand"
 settings/0/apply_bone = 17
 settings/0/reference_type = 1
-settings/0/reference_node = NodePath("../RHandBoneAttachment/WeaponHoldPoint/Rifle/WeaponWrapper/gun_rifle/Armature/GunTargets/LeftHandTarget")
+settings/0/reference_node = NodePath("")
 settings/0/copy = 3
 settings/0/axes = 7
 settings/0/invert = 0
 settings/0/additive = false
 
-[node name="LHandThumbCopyModifierIK" type="CopyTransformModifier3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=356214448]
+[node name="LHandThumbCopyModifierIK" type="CopyTransformModifier3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=356214448]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
 setting_count = 1
 settings/0/amount = 1.0
 settings/0/apply_bone_name = "mixamorig_LeftHandThumb1"
 settings/0/apply_bone = 34
 settings/0/reference_type = 1
-settings/0/reference_node = NodePath("../RHandBoneAttachment/WeaponHoldPoint/Rifle/WeaponWrapper/gun_rifle/Armature/GunTargets/LeftHandThumbTarget")
+settings/0/reference_node = NodePath("")
 settings/0/copy = 2
 settings/0/axes = 7
 settings/0/invert = 0
 settings/0/additive = false
 
-[node name="RHandBoneAttachment" type="BoneAttachment3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=639989703]
+[node name="RHandBoneAttachment" type="BoneAttachment3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=639989703]
 bone_name = "mixamorig_RightHand"
 bone_idx = 44
 
-[node name="WeaponHoldPoint" type="Node3D" parent="enemy_operative1/Armature/Skeleton3D/RHandBoneAttachment" unique_id=1463543182]
+[node name="WeaponHoldPoint" type="Node3D" parent="enemy_operative2/Armature/Skeleton3D/RHandBoneAttachment" unique_id=1463543182]
 transform = Transform3D(0.9999999, 0, 2.6267317e-14, -8.881784e-16, 0.9999999, 7.1054274e-15, 7.450581e-09, 3.5527137e-15, 0.99999994, -11.952347, 0, -1.150878)
 
-[node name="Rifle" parent="enemy_operative1/Armature/Skeleton3D/RHandBoneAttachment/WeaponHoldPoint" unique_id=836484677 instance=ExtResource("5_81sd6")]
+[node name="Rifle2" parent="enemy_operative2/Armature/Skeleton3D/RHandBoneAttachment/WeaponHoldPoint" unique_id=1093249586 instance=ExtResource("5_cm5h0")]
 transform = Transform3D(-4.371139e-08, 1.0000002, 4.371142e-08, 0, -4.37114e-08, 1.0000007, 1, 4.37114e-08, 1.9106867e-15, 11.949167, 0.06398973, 1.2677258)
 
-[node name="VisionBoneAttachment" type="BoneAttachment3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=1405860862]
+[node name="VisionBoneAttachment" type="BoneAttachment3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=1405860862]
 bone_name = "mixamorig_Head"
 bone_idx = 39
 
-[node name="VisionMarker" type="Marker3D" parent="enemy_operative1/Armature/Skeleton3D/VisionBoneAttachment" unique_id=1348244700]
+[node name="VisionMarker" type="Marker3D" parent="enemy_operative2/Armature/Skeleton3D/VisionBoneAttachment" unique_id=1348244700]
 
-[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="enemy_operative1/Armature/Skeleton3D" unique_id=776754321]
+[node name="PhysicalBoneSimulator3D" type="PhysicalBoneSimulator3D" parent="enemy_operative2/Armature/Skeleton3D" unique_id=776754321]
 
-[node name="LeftUpLegBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=555624836 node_paths=PackedStringArray("boneHitBox")]
+[node name="LeftUpLegBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=555624836 node_paths=PackedStringArray("boneHitBox")]
 boneHitBox = NodePath("HitBoxComponent")
-transform = Transform3D(-0.9918942, 0.11242805, -0.059210487, -0.03203852, 0.22964075, 0.972748, 0.122961305, 0.9667601, -0.2241773, 0.104326695, 0.6983019, 0.07763601)
+transform = Transform3D(-0.9979362, 0.04497497, -0.045833465, -0.035839584, 0.20214702, 0.9786992, 0.053282067, 0.97832197, -0.20011793, 0.100537136, 0.69730043, 0.07890985)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.029162e-05, -0.0003821151, 0.21224071)
-body_offset = Transform3D(0.9999881, -0.0037498996, 0.0017878003, 0.0017914884, 0.0009795576, -0.99999785, 0.0037481487, 0.9999885, 0.0009863079, -0.00030058622, 0.21224076, 0.00017307699)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.417742e-05, -0.0003693853, 0.21220581)
+body_offset = Transform3D(0.9999881, -0.0038003884, 0.0018212888, 0.0018247357, 0.0009035617, -0.9999981, 0.003798712, 0.9999885, 0.00091049075, -0.00030371547, 0.21220589, 0.00017648935)
 bone_name = "mixamorig_LeftUpLeg"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -1388,20 +1389,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="LeftUpLegBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftUpLegBone" unique_id=770969140]
+[node name="LeftUpLegBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftUpLegBone" unique_id=770969140]
 transform = Transform3D(0.9999981, -3.4266122e-07, -1.9557774e-07, 1.9837171e-07, 4.414469e-07, 0.99999434, -5.587208e-08, -0.9999938, 2.5657937e-07, 6.03497e-07, -1.7229468e-08, -5.6028366e-06)
 shape = SubResource("CapsuleShape3D_ygaia")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftUpLegBone" unique_id=9296933 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftUpLegBone" unique_id=9296933 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../LeftUpLegBoneCollider")
 
-[node name="LeftLegBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1651317548]
-transform = Transform3D(-0.96873957, 0.24746063, -0.017518166, -0.024848737, -0.026530946, 0.9993391, 0.24683231, 0.96853465, 0.03185066, 0.11929662, 0.31705743, 0.12191153)
+[node name="LeftLegBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1651317548]
+transform = Transform3D(-0.9731779, 0.2296312, -0.013940317, -0.035819933, -0.091390766, 0.9951707, 0.22724822, 0.96897745, 0.09716485, 0.11194152, 0.31539637, 0.10688936)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00034208316, -0.00016438258, 0.16764009)
-body_offset = Transform3D(0.9999553, -0.009071961, 0.00084258616, 0.00084906677, 0.0006918404, -0.99999917, 0.009071246, 0.99995506, 0.0006976165, 0.00019932538, 0.16764033, 5.0529838e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0003488457, -0.00016747504, 0.16763382)
+body_offset = Transform3D(0.9999539, -0.009225026, 0.0008580554, 0.00086482614, 0.00069630146, -0.99999905, 0.009224117, 0.9999536, 0.00070201606, 0.00020344555, 0.16763407, 5.300343e-05)
 bone_name = "mixamorig_LeftLeg"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -1467,20 +1468,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="LeftLegBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftLegBone" unique_id=1712752438]
+[node name="LeftLegBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftLegBone" unique_id=1712752438]
 transform = Transform3D(0.9999951, 2.6705675e-07, -2.514571e-08, 8.381903e-09, -8.195639e-08, 0.99999464, -9.371433e-09, -0.99999386, -3.9488077e-07, -4.4703484e-08, 0, 0.048118323)
 shape = SubResource("CapsuleShape3D_fiqkc")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftLegBone" unique_id=674622101 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftLegBone" unique_id=674622101 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../LeftLegBoneCollider")
 
-[node name="LeftFootBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=409847330]
-transform = Transform3D(-0.9535024, 0.10328718, -0.2831342, -0.08698733, 0.8051468, 0.58666164, 0.28855923, 0.5840123, -0.7587247, 0.15023294, 0.08971591, 0.19584581)
+[node name="LeftFootBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=409847330]
+transform = Transform3D(-0.9535433, 0.10389404, -0.28277418, -0.08691996, 0.80385107, 0.5884458, 0.28844434, 0.5856872, -0.75747633, 0.14222802, 0.08858198, 0.16966164)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013106992, -0.0026376578, 0.10196902)
-body_offset = Transform3D(0.9998677, -0.0085966885, 0.013577357, 0.013712704, 0.015850544, -0.99977875, 0.008378983, 0.99983525, 0.01597014, -9.661913e-05, 0.10200624, 0.0010197461)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0013291704, -0.002673877, 0.101990126)
+body_offset = Transform3D(0.99986315, -0.008739084, 0.013818771, 0.01395835, 0.016094178, -0.99977124, 0.008513942, 0.9998301, 0.016217947, -0.000103756785, 0.102028385, 0.0010306686)
 bone_name = "mixamorig_LeftFoot"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -1546,20 +1547,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="LeftFootBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftFootBone" unique_id=1212283770]
+[node name="LeftFootBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftFootBone" unique_id=1212283770]
 transform = Transform3D(0.99999607, 2.9802322e-08, -6.798655e-08, 2.2863969e-07, 0, 0.9999976, -9.126961e-08, -0.999996, 1.1324883e-06, -0.013195775, 7.450581e-09, -0.021478288)
 shape = SubResource("BoxShape3D_246lk")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftFootBone" unique_id=634781671 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftFootBone" unique_id=634781671 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../LeftFootBoneCollider")
 
-[node name="RightUpLegBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=2101533907]
-transform = Transform3D(-0.92515105, -0.3669315, 0.097246684, 0.11395953, -0.02410546, 0.9931929, -0.36208957, 0.9299356, 0.06411653, -0.14893575, 0.648434, -0.0036259005)
+[node name="RightUpLegBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=2101533907]
+transform = Transform3D(-0.89426, -0.4365505, 0.09860428, 0.13944021, -0.0624189, 0.9882613, -0.4252712, 0.89751184, 0.116691425, -0.14852223, 0.6489043, -0.024739666)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00013949325, -0.00042931674, 0.24615425)
-body_offset = Transform3D(1.0000004, 0.0018022358, -0.0012262333, -0.0012294427, 0.0017600507, -0.9999981, -0.0018000603, 1.0000002, 0.0017622486, 0.00016312301, 0.24615473, -4.2170286e-06)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00013844541, -0.0004298809, 0.24648517)
+body_offset = Transform3D(1.0000004, 0.001796782, -0.0012269914, -0.0012301654, 0.0017611459, -0.999998, -0.0017945766, 1.0000004, 0.0017633587, 0.00016476214, 0.24648559, -4.512258e-06)
 bone_name = "mixamorig_RightUpLeg"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -1625,20 +1626,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="RightUpLegBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightUpLegBone" unique_id=1721948818]
+[node name="RightUpLegBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightUpLegBone" unique_id=1721948818]
 transform = Transform3D(0.9999992, -2.4680048e-08, -8.6426735e-07, 2.682209e-07, 3.7252903e-08, 0.9999949, -4.656613e-09, -0.9999972, 2.0489097e-08, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_ygaia")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightUpLegBone" unique_id=1020717261 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightUpLegBone" unique_id=1020717261 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../RightUpLegBoneCollider")
 
-[node name="RightLegBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=888879813]
-transform = Transform3D(-0.8438495, -0.53608364, 0.023074137, 0.20897512, -0.2887326, 0.93432486, -0.49421394, 0.79325145, 0.355675, -0.17251305, 0.2919966, -0.0769791)
+[node name="RightLegBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=888879813]
+transform = Transform3D(-0.83496404, -0.54854715, 0.043945078, 0.22275871, -0.26388606, 0.93847895, -0.50320345, 0.7933852, 0.34252903, -0.17624412, 0.29283804, -0.105426)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00047121168, -0.0035994593, 0.18268506)
-body_offset = Transform3D(1.0000015, 0.0014399886, -0.00059476495, -0.00062161684, 0.019043177, -0.99981916, -0.0014284849, 0.9998209, 0.019045621, -0.00035737455, 0.18272085, 0.00012013689)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00047397707, -0.0036431658, 0.18285696)
+body_offset = Transform3D(1.0000014, 0.0015245378, -0.0005622357, -0.00059111416, 0.019249886, -0.9998149, -0.0015135705, 0.999817, 0.01925221, -0.0003656149, 0.18289354, 0.00012281537)
 bone_name = "mixamorig_RightLeg"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -1704,20 +1705,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="RightLegBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightLegBone" unique_id=322163692]
+[node name="RightLegBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightLegBone" unique_id=322163692]
 transform = Transform3D(0.9999992, 2.804445e-07, -1.4249235e-07, -6.3329935e-08, 4.61936e-07, 0.9999987, -2.0954758e-09, -0.999996, -2.0861626e-07, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_fiqkc")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightLegBone" unique_id=2119946900 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightLegBone" unique_id=2119946900 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../RightLegBoneCollider")
 
-[node name="SpineBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1315002152]
-transform = Transform3D(0.9995694, -0.027360236, 0.0106062535, 0.013136541, 0.09402466, -0.9954832, 0.026239406, 0.99519384, 0.09434359, -0.024409018, 1.1393908, -0.012295913)
+[node name="SpineBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1315002152]
+transform = Transform3D(0.99811023, -0.06131944, 0.003992569, 0.0090522645, 0.08245916, -0.99655336, 0.060778867, 0.9947062, 0.082858406, -0.023167428, 1.1399271, -0.0098814545)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.812625e-06, -0.00015829309, 0.07131635)
-body_offset = Transform3D(0.99999994, -0.00045681186, -1.2586825e-06, 3.017485e-07, 0.003419727, -0.9999943, 0.00045682117, 0.999994, 0.0034197047, -7.79517e-06, 0.07131648, -8.559227e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.255249e-06, -0.00015637084, 0.0714575)
+body_offset = Transform3D(0.9999999, -0.00045933202, -1.5622936e-06, 7.916242e-09, 0.0034149066, -0.9999943, 0.00045932457, 0.9999942, 0.0034149215, -9.215437e-06, 0.071457624, -8.765608e-05)
 bone_name = "mixamorig_Spine"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -1783,21 +1784,21 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="SpineBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/SpineBone" unique_id=328928272]
+[node name="SpineBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/SpineBone" unique_id=328928272]
 transform = Transform3D(7.5495336e-08, -1, 5.0386006e-10, 1, 7.5553544e-08, -4.0233135e-07, 4.0233135e-07, 4.6929927e-10, 1, 0.013521996, 2.2351742e-08, -4.7683716e-07)
 shape = SubResource("CapsuleShape3D_rfif4")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/SpineBone" unique_id=1183780466 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/SpineBone" unique_id=1183780466 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../SpineBoneCollider")
 
-[node name="RightFootBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=252250298]
-transform = Transform3D(-0.82588726, -0.28895992, 0.48416144, 0.0667914, 0.80250823, 0.5928908, -0.5598652, 0.5219988, -0.64348125, -0.23235819, 0.08270126, -0.05041863)
+[node name="RightFootBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=252250298]
+transform = Transform3D(-0.81956995, -0.28381354, 0.49774995, 0.08196189, 0.8017013, 0.5920788, -0.56708676, 0.5260466, -0.6337884, -0.24098368, 0.083117254, -0.0776517)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 2.980232e-08, 2.9802322e-08, -2.9802322e-08, 0.99999994, -2.9802322e-08, -2.9802326e-08, 2.9802322e-08, 0.99999994, 0.0036266986, -0.005312456, 0.11570535)
+joint_offset = Transform3D(1, 2.980232e-08, 2.9802322e-08, -2.9802322e-08, 0.99999994, -2.9802322e-08, -2.9802326e-08, 2.9802322e-08, 0.99999994, 0.0036895697, -0.0053882306, 0.11588743)
 joint_rotation = Vector3(2.9802326e-08, 2.9802326e-08, -2.9802322e-08)
-body_offset = Transform3D(0.99935615, 0.03355387, -0.012926519, -0.013782412, 0.025392562, -0.99958515, -0.03321162, 0.99911594, 0.025835752, -0.0019504428, 0.11584223, 0.002438873)
+body_offset = Transform3D(0.9993372, 0.034019172, -0.013159633, -0.01403898, 0.025730968, -0.999573, -0.033665806, 0.99909127, 0.026188344, -0.0019787848, 0.11602838, 0.0024726465)
 bone_name = "mixamorig_RightFoot"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -1863,20 +1864,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="RightFootBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightFootBone" unique_id=1497156678]
+[node name="RightFootBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightFootBone" unique_id=1497156678]
 transform = Transform3D(1, 1.8626451e-09, 6.984919e-08, 1.3643876e-07, -2.9802322e-08, 1.0000002, -1.7043203e-07, -0.9999999, -2.9802322e-08, 0, 0, -0.02611084)
 shape = SubResource("BoxShape3D_246lk")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightFootBone" unique_id=422240529 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightFootBone" unique_id=422240529 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../RightFootBoneCollider")
 
-[node name="Spine1Bone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=694121530]
-transform = Transform3D(0.99990386, -0.01374226, 0.0018909987, 0.002787648, 0.06552431, -0.9978471, 0.0135887675, 0.9977564, 0.06555631, -0.02525146, 1.2696873, -0.023047667)
+[node name="Spine1Bone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=694121530]
+transform = Transform3D(0.99879014, -0.047772948, -0.011662197, -0.009082179, 0.053871293, -0.9985066, 0.04832986, 0.99740446, 0.053372234, -0.022617463, 1.2703302, -0.019080952)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000103225364, 0.0008013099, 0.073012725)
-body_offset = Transform3D(1.0000004, -0.00042750966, -4.6124915e-06, -4.344969e-06, 0.00063984096, -1.0000004, 0.0004275171, 0.99999976, 0.0006398335, -0.000102546066, 0.07301223, -0.0008480698)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0001034952, 0.00080460287, 0.07314303)
+body_offset = Transform3D(0.9999999, -0.00043473765, -4.9853697e-06, -4.7120266e-06, 0.00062895194, -1, 0.00043472648, 0.9999997, 0.00062895566, -0.00010278076, 0.07314253, -0.0008506514)
 bone_name = "mixamorig_Spine1"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -1942,20 +1943,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="Spine1BoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/Spine1Bone" unique_id=1199959482]
+[node name="Spine1BoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/Spine1Bone" unique_id=1199959482]
 transform = Transform3D(-4.3713953e-08, -1, 2.2737368e-12, 1, -4.3532054e-08, -2.1234155e-07, 2.1234155e-07, 4.092726e-12, 1, 0.003811384, -1.4901161e-08, 0)
 shape = SubResource("CapsuleShape3D_ngji8")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/Spine1Bone" unique_id=1745779475 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/Spine1Bone" unique_id=1745779475 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../Spine1BoneCollider")
 
-[node name="Spine2Bone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=343192155]
-transform = Transform3D(0.9999491, 0.009052533, 0.0044517997, -0.009036803, 0.999953, -0.003540715, -0.0044836425, 0.003500305, 0.99998385, -0.02676672, 1.4338646, -0.030492105)
+[node name="Spine2Bone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=343192155]
+transform = Transform3D(0.9993315, 0.020224387, -0.030457094, -0.020701187, 0.9996668, -0.015421679, 0.030135052, 0.016041867, 0.9994171, -0.022022117, 1.4344949, -0.024556588)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0022607483, -0.089782305, 0.0037822)
-body_offset = Transform3D(0.99999017, -1.6362948e-05, 0.0045431745, 0.00020971183, 0.99909437, -0.042562656, -0.0045383405, 0.042563118, 0.9990834, -0.0022793785, 0.08986151, 5.2941963e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.002264601, -0.08981642, 0.0037829252)
+body_offset = Transform3D(0.9999898, -7.2793337e-06, 0.0045275055, 0.00020001846, 0.99909365, -0.042571902, -0.0045230985, 0.04257235, 0.9990832, -0.0022823587, 0.089895606, 5.448237e-05)
 bone_name = "mixamorig_Spine2"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2021,20 +2022,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="Spine2BoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/Spine2Bone" unique_id=510699690]
+[node name="Spine2BoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/Spine2Bone" unique_id=510699690]
 transform = Transform3D(-4.371139e-08, -1, 0, -4.371134e-08, 1.9106827e-15, -1, 1, -4.371139e-08, -4.371134e-08, 0.00076122396, -0.008143544, 7.450581e-09)
 shape = SubResource("CapsuleShape3D_3psjn")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/Spine2Bone" unique_id=251816202 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/Spine2Bone" unique_id=251816202 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../Spine2BoneCollider")
 
-[node name="LeftShoulderBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1222147315]
-transform = Transform3D(0.2324327, -0.6983599, -0.6769553, -0.041610684, -0.70252025, 0.71044624, -0.97172195, -0.13696235, -0.19234791, 0.083568215, 1.4271722, -0.021622863)
+[node name="LeftShoulderBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1222147315]
+transform = Transform3D(0.26165318, -0.7014771, -0.66292346, -0.032531776, -0.6928716, 0.7203267, -0.9646136, -0.16690971, -0.20411235, 0.087945536, 1.4264085, -0.012158836)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0007081984, 0.0002957089, 0.06976923)
-body_offset = Transform3D(0.99999803, -0.0016752183, 0.0006213337, 0.00061677396, -0.0028776973, -0.99999565, 0.001676619, 0.99999464, -0.002876658, 0.00066534244, 0.06977022, -9.381771e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00071802625, 0.0003168208, 0.06976076)
+body_offset = Transform3D(0.999998, -0.0016564578, 0.0006586164, 0.00065384805, -0.0029344484, -0.9999951, 0.0016582906, 0.99999416, -0.002933517, 0.00067260396, 0.06976181, -0.00011098385)
 bone_name = "mixamorig_LeftShoulder"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2100,20 +2101,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="LeftShoulderBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftShoulderBone" unique_id=1226301908]
+[node name="LeftShoulderBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftShoulderBone" unique_id=1226301908]
 transform = Transform3D(1, 4.5867637e-08, 0, -7.450581e-09, 1.672015e-08, 1, -1.0011718e-08, -0.99999994, -4.0708983e-07, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_ilb61")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftShoulderBone" unique_id=1497634248 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftShoulderBone" unique_id=1497634248 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../LeftShoulderBoneCollider")
 
-[node name="LeftArmBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=309559973]
-transform = Transform3D(0.42313147, -0.9046186, 0.05123462, 0.04434453, 0.07715397, 0.99603254, -0.90498257, -0.41918072, 0.072761156, 0.13164799, 1.282, -0.011196046)
+[node name="LeftArmBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=309559973]
+transform = Transform3D(0.56997806, -0.7669702, 0.2947571, -0.79712564, -0.42914537, 0.42476463, -0.19928814, -0.47706494, -0.85597503, 0.110195294, 1.3405467, 0.08938629)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0004013504, 0.008386876, 0.09701785)
-body_offset = Transform3D(0.9999996, 0.00048789382, -9.4883144e-05, -9.518117e-05, 1.4100224e-05, -1, -0.0004886389, 0.9999999, 1.4074147e-05, -0.00039623678, 0.097017765, -0.008388044)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00040974273, 0.008375164, 0.0970401)
+body_offset = Transform3D(0.9999997, 0.00051305443, -0.00011819601, -0.000118002295, 4.1872263e-05, -0.9999996, -0.0005129576, 0.99999964, 4.1544437e-05, -0.00040256977, 0.09703976, -0.008378983)
 bone_name = "mixamorig_LeftArm"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2179,20 +2180,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="LeftArmBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftArmBone" unique_id=1106000088]
+[node name="LeftArmBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftArmBone" unique_id=1106000088]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_0vkbn")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftArmBone" unique_id=1219948302 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftArmBone" unique_id=1219948302 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../LeftArmBoneCollider")
 
-[node name="LeftForearmBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=731481003]
-transform = Transform3D(-0.12846908, -0.96111995, -0.24442624, -0.99140143, 0.11828301, 0.055968832, -0.024881292, 0.24951479, -0.96805125, 0.15489393, 1.1853114, 0.11872856)
+[node name="LeftForearmBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=731481003]
+transform = Transform3D(0.4817387, -0.8256707, 0.2935911, -0.8393394, -0.33845297, 0.42539284, -0.25186765, -0.45135078, -0.8560638, 0.03475274, 1.2369113, 0.28620976)
 collision_layer = 8
 collision_mask = 11
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00016901529, -0.00017347318, 0.14490351)
-body_offset = Transform3D(0.99999577, -0.0028094705, -0.0011714026, -0.0011688657, 0.0008510649, -0.99999857, 0.0028107427, 0.999996, 0.00084780157, 2.3841858e-07, 0.14490366, 5.0147995e-05)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00015072495, -0.00017075075, 0.1449689)
+body_offset = Transform3D(0.99999523, -0.002805218, -0.001181975, -0.0011793822, 0.0008455217, -0.99999845, 0.0028062984, 0.9999956, 0.0008418858, 2.014637e-05, 0.14496899, 4.8279762e-05)
 bone_name = "mixamorig_LeftForeArm"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2258,20 +2259,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="LeftForearmBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftForearmBone" unique_id=231311740]
+[node name="LeftForearmBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftForearmBone" unique_id=231311740]
 transform = Transform3D(1.000001, 1.5133992e-09, 0, -6.2584877e-07, -1.1059456e-09, 1, -2.6775524e-09, -1.0000097, -1.4551915e-11, 0, -7.1525574e-07, 0.017892152)
 shape = SubResource("CapsuleShape3D_820y8")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftForearmBone" unique_id=1402307827 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftForearmBone" unique_id=1402307827 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../LeftForearmBoneCollider")
 
-[node name="LeftHandBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1599098232]
-transform = Transform3D(-0.48062432, -0.56863916, -0.66757005, -0.86802244, 0.200286, 0.4543376, -0.12464922, 0.7978314, -0.5898539, 0.23166801, 1.1476412, 0.28518602)
+[node name="LeftHandBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1599098232]
+transform = Transform3D(0.1609256, -0.98696005, -0.0035775402, -0.8210521, -0.13588375, 0.5544449, -0.5477012, -0.08628704, -0.83221275, -0.003308277, 1.1439995, 0.45435584)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00017038517, 0.000508924, 0.066470645)
-body_offset = Transform3D(0.02521927, 0.94686675, 0.3206365, -0.0029545575, 0.32080734, -0.94713974, -0.99967796, 0.022938393, 0.010888234, -0.021790504, 0.062793225, -0.0009057522)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00019168097, 0.0005105082, 0.066518635)
+body_offset = Transform3D(0.025290102, 0.946853, 0.32066998, -0.0030002892, 0.32084325, -0.94712734, -0.99967563, 0.02299067, 0.010955453, -0.021809056, 0.06283724, -0.00093209743)
 bone_name = "mixamorig_LeftHand"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2337,20 +2338,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="LeftHandBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftHandBone" unique_id=1790867058]
+[node name="LeftHandBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftHandBone" unique_id=1790867058]
 transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 0, 0)
 shape = SubResource("BoxShape3D_2ln5x")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftHandBone" unique_id=620535261 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/LeftHandBone" unique_id=620535261 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../LeftHandBoneCollider")
 
-[node name="NeckBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=124931756]
-transform = Transform3D(-0.99215627, -0.124439836, -0.011859614, -0.037053533, 0.3833782, -0.92284787, 0.11938576, -0.9151699, -0.38498202, -0.023248065, 1.5517541, -0.015833292)
+[node name="NeckBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=124931756]
+transform = Transform3D(-0.99525523, -0.097100385, -0.0062052873, -0.0323272, 0.39015114, -0.9201831, 0.09177113, -0.9156166, -0.39143893, -0.017800707, 1.552277, -0.00854378)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2074354e-05, 0.00017973967, 0.04550009)
-body_offset = Transform3D(-1.0000005, 0.0001251921, 4.4684857e-05, -2.0898879e-06, 0.3215013, -0.9469096, -0.00013301522, -0.94690937, -0.32150108, -1.4130026e-05, 0.043026686, 0.014798522)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1236686e-05, 0.00018221047, 0.045564752)
+body_offset = Transform3D(-1.0000001, 0.0001251325, 4.484877e-05, -2.2444874e-06, 0.32149264, -0.9469123, -0.00013293326, -0.94691217, -0.3214925, -1.3303012e-05, 0.043087244, 0.014821261)
 bone_name = "mixamorig_Neck"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2416,20 +2417,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="NeckBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/NeckBone" unique_id=190716744]
+[node name="NeckBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/NeckBone" unique_id=190716744]
 transform = Transform3D(-4.370804e-08, -1, 1.0004442e-11, 1.0000011, -4.3708496e-08, -8.940697e-07, 2.3841858e-07, -5.684342e-12, 1.0000014, -0.0060991184, -5.9604645e-08, 0)
 shape = SubResource("CapsuleShape3D_ufqgm")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/NeckBone" unique_id=1272446718 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/NeckBone" unique_id=1272446718 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../NeckBoneCollider")
 
-[node name="HeadBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1996199926]
-transform = Transform3D(-0.911525, -0.367888, -0.18379493, -0.03225205, 0.5094971, -0.85986775, 0.409978, -0.7778632, -0.4762845, -0.015268415, 1.7419882, 0.02625756)
+[node name="HeadBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1996199926]
+transform = Transform3D(-0.9234504, -0.3573185, -0.1398677, -0.07156459, 0.5184884, -0.8520847, 0.3769854, -0.7768484, -0.5043696, -0.01612212, 1.7419716, 0.03813971)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.110506e-06, -0.05573202, 0.15272738)
-body_offset = Transform3D(-0.99999857, 0.000731796, 0.0017923713, -0.0014473796, 0.33232778, -0.9431636, -0.0012861192, -0.943164, -0.3323258, -0.00022484921, 0.16256821, -0.0018091798)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2644369e-05, -0.05583636, 0.15300933)
+body_offset = Transform3D(-0.99999815, 0.00077828765, 0.0018560439, -0.0014918223, 0.33241338, -0.9431327, -0.0013510883, -0.94313365, -0.33241153, -0.00022789091, 0.16286886, -0.0017990768)
 bone_name = "mixamorig_Head"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2495,20 +2496,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="HeadBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/HeadBone" unique_id=2137426504]
+[node name="HeadBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/HeadBone" unique_id=2137426504]
 transform = Transform3D(1, 2.5045753e-07, 1.0947847e-14, 0, -4.371139e-08, 1, 2.5045753e-07, -1, -4.371139e-08, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_bqoeo")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/HeadBone" unique_id=325917857 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/HeadBone" unique_id=325917857 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../HeadBoneCollider")
 
-[node name="RightShoulderBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1857599535]
-transform = Transform3D(0.2834915, 0.57434094, 0.7679617, 0.019621337, -0.8041216, 0.594141, 0.958774, -0.15336548, -0.23923099, -0.13258761, 1.4282303, -0.018511916)
+[node name="RightShoulderBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1857599535]
+transform = Transform3D(0.25009596, 0.5704917, 0.78229874, 0.00493013, -0.80871516, 0.58817977, 0.9682085, -0.14324455, -0.205069, -0.1283104, 1.4298861, -0.016303938)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.380275e-05, -0.009551681, 0.070239246)
-body_offset = Transform3D(0.9999988, -0.0015825331, -0.00035452843, -0.00037190318, -0.010780416, -0.9999423, 0.0015788823, 0.9999411, -0.010781065, 9.3588606e-05, 0.070132196, 0.010308504)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.366397e-05, -0.00952078, 0.07031668)
+body_offset = Transform3D(0.99999875, -0.0016036481, -0.00032241642, -0.00034034252, -0.01113387, -0.999938, 0.0016000569, 0.9999368, -0.011134347, 0.000101067126, 0.070206285, 0.010303259)
 bone_name = "mixamorig_RightShoulder"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2574,20 +2575,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="RightShoulderBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightShoulderBone" unique_id=1634482432]
+[node name="RightShoulderBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightShoulderBone" unique_id=1634482432]
 transform = Transform3D(1.000001, -9.150244e-08, -1.4901161e-08, -2.7567148e-07, 6.1014725e-07, 1.0000088, -6.449409e-08, -1.0000014, -1.3304234e-06, 6.221235e-07, -7.987022e-06, -2.413988e-06)
 shape = SubResource("CapsuleShape3D_ilb61")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightShoulderBone" unique_id=1551802465 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightShoulderBone" unique_id=1551802465 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../RightShoulderBoneCollider")
 
-[node name="RightArmBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1068872758]
-transform = Transform3D(0.66586924, 0.56385213, 0.48855808, -0.09961077, -0.58179086, 0.80721563, 0.7393889, -0.5861657, -0.33123088, -0.23974146, 1.3168098, 0.032513138)
+[node name="RightArmBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1068872758]
+transform = Transform3D(0.16384244, 0.7780638, 0.6064425, -0.14911777, -0.5881521, 0.7948843, 0.97515106, -0.22066714, 0.019658856, -0.24825579, 1.3201772, -0.0030569155)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.526853e-05, 0.00057735643, 0.1000978)
-body_offset = Transform3D(0.9997727, -0.020288408, -0.0065861046, -0.0066169947, -0.001446113, -0.9999775, 0.020278841, 0.9997933, -0.0015802681, 0.00057572126, 0.100097, -0.0004209876)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.632996e-05, 0.0005916994, 0.10016313)
+body_offset = Transform3D(0.99976903, -0.020452768, -0.0066243764, -0.006654989, -0.0014269697, -0.9999771, 0.020442992, 0.99978983, -0.001562681, 0.00057931244, 0.10016233, -0.00043702126)
 bone_name = "mixamorig_RightArm"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2653,20 +2654,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="RightArmBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightArmBone" unique_id=1499057428]
+[node name="RightArmBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightArmBone" unique_id=1499057428]
 transform = Transform3D(1, 0, 0, 0, -1.9717561e-13, 1, 0, -1, -4.9372062e-11, 0, 0, 3.427267e-06)
 shape = SubResource("CapsuleShape3D_0vkbn")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightArmBone" unique_id=1533663941 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightArmBone" unique_id=1533663941 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../RightArmBoneCollider")
 
-[node name="RightForearmBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1408530459]
-transform = Transform3D(0.38391727, 0.55508494, -0.7378945, 0.83612126, -0.54807353, 0.022732247, -0.3918021, -0.62569654, -0.6745331, -0.17660815, 1.2450019, 0.15642895)
+[node name="RightForearmBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1408530459]
+transform = Transform3D(0.5498558, 0.79235643, -0.26425335, 0.83019847, -0.5532268, 0.068633564, -0.09180979, -0.2571213, -0.9620081, -0.26228592, 1.2429678, 0.13186152)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00026602243, 0.00042886013, 0.14298841)
-body_offset = Transform3D(0.99958944, -0.028608099, -0.0018243194, -0.001714915, 0.003842473, -0.9999913, 0.028614685, 0.9995835, 0.0037913322, 7.212162e-06, 0.14298597, -0.0009784102)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0002457255, 0.00043568644, 0.1430649)
+body_offset = Transform3D(0.9995793, -0.028944634, -0.001848273, -0.0017369837, 0.0038675666, -0.9999909, 0.02895157, 0.9995735, 0.0038155317, 3.1411648e-05, 0.14306234, -0.0009884834)
 bone_name = "mixamorig_RightForeArm"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2732,20 +2733,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="RightForearmBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightForearmBone" unique_id=396422265]
+[node name="RightForearmBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightForearmBone" unique_id=396422265]
 transform = Transform3D(1, -2.842171e-14, 0, 0, -2.4868996e-14, 1, -2.842171e-14, -1, -7.712941e-12, 0, 0, 0)
 shape = SubResource("CapsuleShape3D_820y8")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightForearmBone" unique_id=596302979 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightForearmBone" unique_id=596302979 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../RightForearmBoneCollider")
 
-[node name="RightHandBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1287763267]
-transform = Transform3D(0.31307828, -0.08562673, -0.94585943, 0.21747626, -0.96300125, 0.15916291, -0.92449236, -0.25553244, -0.282873, -0.017040968, 1.231196, 0.26151842)
+[node name="RightHandBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=1287763267]
+transform = Transform3D(0.78122646, 0.08281945, -0.6187294, 0.21577618, -0.96589166, 0.14315705, -0.58576936, -0.24534513, -0.7724507, -0.18539436, 1.2242604, 0.30744666)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00057655247, 0.0005950728, 0.06645256)
-body_offset = Transform3D(0.06360772, -0.9427767, -0.3273028, 0.0014765561, 0.32805547, -0.94465804, 0.99797404, 0.05960387, 0.022258744, 0.022347808, 0.062580585, -0.0009392351)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005842868, 0.0006259692, 0.066532746)
+body_offset = Transform3D(0.063672304, -0.94278634, -0.32726172, 0.0014771819, 0.3280159, -0.9446714, 0.9979699, 0.059665762, 0.022277981, 0.022400975, 0.062647104, -0.0009364635)
 bone_name = "mixamorig_RightHand"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2811,20 +2812,20 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="RightHandBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightHandBone" unique_id=100313964]
+[node name="RightHandBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightHandBone" unique_id=100313964]
 transform = Transform3D(1, 2.644912e-07, 1.1561278e-14, 0, -4.371139e-08, 1, 2.644912e-07, -1, -4.371139e-08, 0.019568443, 0.03608402, -0.00019562244)
 shape = SubResource("BoxShape3D_2ln5x")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightHandBone" unique_id=1253307682 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/RightHandBone" unique_id=1253307682 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../RightHandBoneCollider")
 
-[node name="HipsBone" type="PhysicalBoneHitbox" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=2028429086]
-transform = Transform3D(0.9888194, -0.036463466, -0.14459173, 0.052259892, 0.99288446, 0.107001804, 0.13966124, -0.11336179, 0.98368895, -0.02484571, 0.89163435, 0.022040673)
+[node name="HipsBone" type="PhysicalBoneHitbox" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D" unique_id=2028429086]
+transform = Transform3D(0.977082, -0.034354713, -0.2100725, 0.054173373, 0.9945281, 0.08932684, 0.20585418, -0.09866, 0.9735966, -0.024937715, 0.8914963, 0.020501932)
 collision_layer = 8
 collision_mask = 9
 joint_type = 5
-joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007974346, 0.06828814, -0.00049612706)
-body_offset = Transform3D(0.9974071, 0.007631225, -0.07156221, -0.008684142, 0.99985856, -0.014413841, 0.0714421, 0.014997907, 0.99733216, -0.008510295, -0.06821638, -0.0010990798)
+joint_offset = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.007983744, 0.06828941, -0.00049600564)
+body_offset = Transform3D(0.9974018, 0.007635382, -0.07163577, -0.008689018, 0.99985856, -0.014408089, 0.07151559, 0.014993109, 0.99732685, -0.0085199475, -0.068217516, -0.0011001527)
 bone_name = "mixamorig_Hips"
 joint_constraints/x/linear_limit_enabled = true
 joint_constraints/x/linear_limit_upper = 0.0
@@ -2890,14 +2891,14 @@ joint_constraints/z/angular_spring_stiffness = 0.0
 joint_constraints/z/angular_spring_damping = 0.0
 joint_constraints/z/angular_equilibrium_point = 0.0
 
-[node name="HipsBoneCollider" type="CollisionShape3D" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/HipsBone" unique_id=684149769]
+[node name="HipsBoneCollider" type="CollisionShape3D" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/HipsBone" unique_id=684149769]
 transform = Transform3D(-4.38813e-08, -1, 1.861622e-12, -4.3713953e-08, -1.4281909e-12, -1, 1, -4.3713953e-08, -4.3713953e-08, 0.00011228863, 0.05617869, -0.019642938)
 shape = SubResource("CapsuleShape3D_v5ius")
 
-[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D/HipsBone" unique_id=1613914586 node_paths=PackedStringArray("hitboxCollider")]
+[node name="HitBoxComponent" type="HitBoxComponent" parent="enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D/HipsBone" unique_id=1613914586 node_paths=PackedStringArray("hitboxCollider")]
 hitboxCollider = NodePath("../HipsBoneCollider")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="enemy_operative1" unique_id=328707841]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="enemy_operative2" unique_id=328707841]
 libraries/ = ExtResource("6_dyhl7")
 
 [node name="Head" type="Node3D" parent="." unique_id=799960511]
@@ -2932,13 +2933,13 @@ cast_shadow = 0
 mesh = SubResource("BoxMesh_3sgys")
 
 [node name="RightArmTarget" type="MeshInstance3D" parent="BodyTargets" unique_id=1888937682]
-transform = Transform3D(0.14387348, -0.60862887, 0.78030163, 0.9793084, -0.025833223, -0.20071638, 0.14231947, 0.793034, 0.5923187, -18.327093, 192.245, -140.885)
+transform = Transform3D(0.1438735, -0.6086289, 0.7803016, 0.9793084, -0.025833128, -0.20071633, 0.14231946, 0.793034, 0.5923188, -18.327, 189.75, -140.885)
 material_override = SubResource("StandardMaterial3D_8ecev")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_3sgys")
 
 [node name="RightHandTarget" type="MeshInstance3D" parent="BodyTargets" unique_id=2031614942]
-transform = Transform3D(-0.095845714, 0, 0.9953961, 0.06998769, 0.997525, 0.0067390464, -0.99293256, 0.0703114, -0.095608495, -18.327093, 192.45224, -157.44305)
+transform = Transform3D(-0.095845684, -2.7939673e-09, 0.9953961, 0.06998769, 0.997525, 0.006739047, -0.9929325, 0.07031139, -0.09560848, -18.327093, 192.45224, -157.44305)
 material_override = SubResource("StandardMaterial3D_564y7")
 cast_shadow = 0
 mesh = SubResource("BoxMesh_3sgys")
@@ -2961,9 +2962,9 @@ mesh = SubResource("SphereMesh_resel")
 stream = ExtResource("7_wkd2d")
 
 [node name="AnimationTree" type="AnimationTree" parent="." unique_id=2119136334]
-root_node = NodePath("../enemy_operative1")
+root_node = NodePath("../enemy_operative2")
 tree_root = SubResource("AnimationNodeBlendTree_708gk")
-anim_player = NodePath("../enemy_operative1/AnimationPlayer")
+anim_player = NodePath("../enemy_operative2/AnimationPlayer")
 parameters/UpperBodyTimeScale/scale = 1.0
 parameters/LowerBodyTimeScale/scale = 1.0
 parameters/UpperBodyBlend/blend_amount = 1.0
@@ -2975,11 +2976,8 @@ parameters/LowerBodyStateMachine/Walk/blend_position = Vector2(0.99245286, 0.022
 parameters/LowerBodyStateMachine/Walk/observer = null
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=278628880]
-path_height_offset = 0.1
 avoidance_enabled = true
-radius = 5.0
-neighbor_distance = 100.0
-use_3d_avoidance = true
+radius = 70.0
 avoidance_layers = 7
 debug_use_custom = true
 debug_path_custom_point_size = 8.0
@@ -3024,7 +3022,7 @@ bt_resource = ExtResource("9_phew8")
 
 [node name="Combat" type="AICombatState" parent="AIStateMachine" unique_id=1434379969]
 ai_manager_node_path = NodePath("../../AIManager")
-bt_resource = ExtResource("10_sepxj")
+bt_resource = ExtResource("10_smrmn")
 
 [node name="Dead" type="AIDeadState" parent="AIStateMachine" unique_id=1348992828]
 ai_manager_node_path = NodePath("../../AIManager")
@@ -3045,12 +3043,13 @@ shape = SubResource("CylinderShape3D_bo2cl")
 [node name="VisionComponent" type="VisionComponent" parent="." unique_id=580752561 node_paths=PackedStringArray("ai_character_component", "inner_detection_area", "vision_marker", "ragdoll_simulator")]
 ai_character_component = NodePath("..")
 inner_detection_area = NodePath("../DetectionAreaComponent")
-vision_marker = NodePath("../enemy_operative1/Armature/Skeleton3D/VisionBoneAttachment/VisionMarker")
-ragdoll_simulator = NodePath("../enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D")
+vision_marker = NodePath("../enemy_operative2/Armature/Skeleton3D/VisionBoneAttachment/VisionMarker")
+ragdoll_simulator = NodePath("../enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D")
+can_see = false
 eye_fov = 180.0
 
 [node name="DamageSystem" type="DamageSystem" parent="." unique_id=503779675 node_paths=PackedStringArray("ragdoll_simulator", "healthComp")]
-ragdoll_simulator = NodePath("../enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D")
+ragdoll_simulator = NodePath("../enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D")
 healthComp = NodePath("../HealthComponent")
 
 [node name="HealthComponent" type="HealthComponent" parent="." unique_id=135960776]
@@ -3079,7 +3078,7 @@ anim_list = Dictionary[StringName, AnimListData]({
 
 [node name="WeaponComponent" type="WeaponComponent" parent="." unique_id=1382535762]
 weapon_resource_list = Dictionary[Weapon, PackedScene]({
-ExtResource("12_f3456"): ExtResource("5_81sd6")
+ExtResource("12_smrmn"): ExtResource("5_cm5h0")
 })
 
 [node name="WeaponStateMachine" type="WeaponStateMachine" parent="." unique_id=2038846235 node_paths=PackedStringArray("weapon_manager", "weapon_component")]
@@ -3088,13 +3087,14 @@ weapon_component = NodePath("../WeaponComponent")
 default_weapon_state = 0
 
 [node name="WeaponManager" type="WeaponManager" parent="." unique_id=1382038142 node_paths=PackedStringArray("input_command_system", "weapon_state_machine", "weapon_component", "character_component", "play_anim_component", "health_component", "hold_point_node")]
+show_bullet_path = true
 input_command_system = NodePath("../InputCommandSystem")
 weapon_state_machine = NodePath("../WeaponStateMachine")
 weapon_component = NodePath("../WeaponComponent")
 character_component = NodePath("..")
 play_anim_component = NodePath("../PlayAnimFromTree")
 health_component = NodePath("../HealthComponent")
-hold_point_node = NodePath("../enemy_operative1/Armature/Skeleton3D/RHandBoneAttachment/WeaponHoldPoint")
+hold_point_node = NodePath("../enemy_operative2/Armature/Skeleton3D/RHandBoneAttachment/WeaponHoldPoint")
 
 [node name="InputCommandSystem" type="InputCommandSystem" parent="." unique_id=281049076]
 
@@ -3105,18 +3105,15 @@ nav_agent_3d = NodePath("../NavigationAgent3D")
 env_query3d = NodePath("../EnvironmentQuery3D")
 anim_tree = NodePath("../AnimationTree")
 ai_vision_component = NodePath("../VisionComponent")
-ragdoll_simulator = NodePath("../enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D")
+ragdoll_simulator = NodePath("../enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D")
 health_component = NodePath("../HealthComponent")
-rArmCopyModifier = NodePath("../enemy_operative1/Armature/Skeleton3D/RArmCopyTransformIK")
-rHandCopyModifier = NodePath("../enemy_operative1/Armature/Skeleton3D/RHandCopyTransformIK")
-spineCopyModifer = NodePath("../enemy_operative1/Armature/Skeleton3D/SpineCopyTransformIK")
-rHand_BoneAttachment = NodePath("../enemy_operative1/Armature/Skeleton3D/RHandBoneAttachment")
-lHandIK = NodePath("../enemy_operative1/Armature/Skeleton3D/LHandBoneIK")
-lHandCopyModifier = NodePath("../enemy_operative1/Armature/Skeleton3D/LHandCopyModifierIK")
-lHandThumbCopyModifier = NodePath("../enemy_operative1/Armature/Skeleton3D/LHandThumbCopyModifierIK")
-enemy_offset = Vector3(20, 0, 20)
-approach_angle = 30.0
-enemy_radius = 10.0
+rArmCopyModifier = NodePath("../enemy_operative2/Armature/Skeleton3D/RArmCopyTransformIK")
+rHandCopyModifier = NodePath("../enemy_operative2/Armature/Skeleton3D/RHandCopyTransformIK")
+spineCopyModifer = NodePath("../enemy_operative2/Armature/Skeleton3D/SpineCopyTransformIK")
+rHand_BoneAttachment = NodePath("../enemy_operative2/Armature/Skeleton3D/RHandBoneAttachment")
+lHandIK = NodePath("../enemy_operative2/Armature/Skeleton3D/LHandBoneIK")
+lHandCopyModifier = NodePath("../enemy_operative2/Armature/Skeleton3D/LHandCopyModifierIK")
+lHandThumbCopyModifier = NodePath("../enemy_operative2/Armature/Skeleton3D/LHandThumbCopyModifierIK")
 
 [node name="AudioManager" type="AudioManager" parent="." unique_id=1977724401 node_paths=PackedStringArray("movement_manager", "footsteps_player")]
 movement_manager = NodePath("../MovementManager")
@@ -3125,5 +3122,5 @@ max_footsteps_timer = 0.5
 max_crouch_footsteps_timer = 0.6
 
 [node name="BloodSpawner" type="BloodSpawner" parent="." unique_id=2091203784 node_paths=PackedStringArray("ragdoll_simulator")]
-ragdoll_simulator = NodePath("../enemy_operative1/Armature/Skeleton3D/PhysicalBoneSimulator3D")
+ragdoll_simulator = NodePath("../enemy_operative2/Armature/Skeleton3D/PhysicalBoneSimulator3D")
 blood_scene = ExtResource("13_hrdbq")

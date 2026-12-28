@@ -1,8 +1,8 @@
 [gd_resource type="BehaviorTree" format=3 uid="uid://dvtttjkg0kbl7"]
 
-[ext_resource type="BlackboardPlan" uid="uid://do2gs88brsu8" path="res://assets/ai/behaviour_resources/swat_op_type1_blackboard_plan.tres" id="1_3sgys"]
-[ext_resource type="Script" uid="uid://dqpunhxtgvgfu" path="res://src/scripts/limboai_tasks/move_to_target.gd" id="2_8ecev"]
-[ext_resource type="Script" uid="uid://cdxlb6nlqa7m1" path="res://src/scripts/limboai_tasks/shoot_at_target.gd" id="3_cuh4b"]
+[ext_resource type="BlackboardPlan" uid="uid://do2gs88brsu8" path="res://assets/ai/behaviour_resources/swat_op_type1_blackboard_plan.tres" id="1_q15h5"]
+[ext_resource type="Script" uid="uid://dqpunhxtgvgfu" path="res://src/scripts/limboai_tasks/move_to_target.gd" id="2_thpqi"]
+[ext_resource type="Script" uid="uid://cdxlb6nlqa7m1" path="res://src/scripts/limboai_tasks/shoot_at_target.gd" id="3_hojem"]
 
 [sub_resource type="BBVariant" id="BBVariant_3sgys"]
 type = 3
@@ -15,26 +15,16 @@ check_type = 3
 value = SubResource("BBVariant_3sgys")
 custom_name = "Distance to Start Chasing"
 
-[sub_resource type="BBVariant" id="BBVariant_n7h5r"]
-type = 1
-saved_value = true
-resource_name = "true"
-
-[sub_resource type="BTSetVar" id="BTSetVar_kxfs8"]
-variable = &"EnableOffset"
-value = SubResource("BBVariant_n7h5r")
-custom_name = "Enable Offset and Approach Player"
-
 [sub_resource type="BTAction" id="BTAction_cuh4b"]
 custom_name = "Move Towards Player"
-script = ExtResource("2_8ecev")
+script = ExtResource("2_thpqi")
 move_type = 1
 should_rotate_towards_player = true
 should_move_to_player = true
 
 [sub_resource type="BTSequence" id="BTSequence_aqpcg"]
 custom_name = "Move Sequence"
-children = [SubResource("BTSetVar_kxfs8"), SubResource("BTAction_cuh4b")]
+children = [SubResource("BTAction_cuh4b")]
 
 [sub_resource type="BBVariant" id="BBVariant_33ahe"]
 type = 1
@@ -48,8 +38,8 @@ custom_name = "Can See Player?"
 
 [sub_resource type="BBVariant" id="BBVariant_aqpcg"]
 type = 3
-saved_value = 25.0
-resource_name = "25.0"
+saved_value = 35.0
+resource_name = "35.0"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_pe0vb"]
 variable = &"ToPlayerDistance"
@@ -57,20 +47,10 @@ check_type = 2
 value = SubResource("BBVariant_aqpcg")
 custom_name = "If Close, Start Shooting Condition"
 
-[sub_resource type="BBVariant" id="BBVariant_kxfs8"]
-type = 1
-saved_value = false
-resource_name = "false"
-
-[sub_resource type="BTSetVar" id="BTSetVar_npxri"]
-variable = &"EnableOffset"
-value = SubResource("BBVariant_kxfs8")
-custom_name = "Disable Offset and Approach Player"
-
 [sub_resource type="BBVariant" id="BBVariant_pe0vb"]
 type = 1
-saved_value = false
-resource_name = "false"
+saved_value = true
+resource_name = "true"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_37my0"]
 variable = &"IsAmmoFinished"
@@ -80,7 +60,7 @@ custom_name = "Is Ammo Available"
 
 [sub_resource type="BTAction" id="BTAction_c5lxm"]
 custom_name = "Start Shooting"
-script = ExtResource("3_cuh4b")
+script = ExtResource("3_hojem")
 
 [sub_resource type="BTSequence" id="BTSequence_37my0"]
 custom_name = "Shoot"
@@ -125,7 +105,7 @@ children = [SubResource("BTSequence_37my0"), SubResource("BTSequence_0pe3i")]
 
 [sub_resource type="BTSequence" id="BTSequence_yyx4r"]
 custom_name = "Shoot While Chasing"
-children = [SubResource("BTCheckVar_n3vhi"), SubResource("BTCheckVar_pe0vb"), SubResource("BTSetVar_npxri"), SubResource("BTSelector_yyx4r")]
+children = [SubResource("BTCheckVar_n3vhi"), SubResource("BTCheckVar_pe0vb"), SubResource("BTSelector_yyx4r")]
 
 [sub_resource type="BBVariant" id="BBVariant_37my0"]
 type = 3
@@ -161,8 +141,8 @@ children = [SubResource("BTSequence_aqpcg"), SubResource("BTSelector_cuh4b")]
 
 [sub_resource type="BBVariant" id="BBVariant_0lqdb"]
 type = 3
-saved_value = 5.0
-resource_name = "5.0"
+saved_value = 10.0
+resource_name = "10.0"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_cdbfr"]
 variable = &"ToPlayerDistance"
@@ -195,16 +175,6 @@ check_type = 2
 value = SubResource("BBVariant_n3vhi")
 custom_name = "Check If Close Enough To The Player"
 
-[sub_resource type="BBVariant" id="BBVariant_wgp3v"]
-type = 1
-saved_value = false
-resource_name = "false"
-
-[sub_resource type="BTSetVar" id="BTSetVar_n7h5r"]
-variable = &"EnableOffset"
-value = SubResource("BBVariant_wgp3v")
-custom_name = "Stop Offset and Approach Player"
-
 [sub_resource type="BBVariant" id="BBVariant_60i8f"]
 type = 1
 saved_value = true
@@ -226,7 +196,7 @@ custom_name = "Request Env Query"
 
 [sub_resource type="BTAction" id="BTAction_8ecev"]
 custom_name = "Move between query points"
-script = ExtResource("2_8ecev")
+script = ExtResource("2_thpqi")
 should_rotate_towards_player = true
 
 [sub_resource type="BTSequence" id="BTSequence_w24jk"]
@@ -254,7 +224,7 @@ custom_name = "Stop Shooting"
 
 [sub_resource type="BTAction" id="BTAction_37my0"]
 custom_name = "Move towards the player"
-script = ExtResource("2_8ecev")
+script = ExtResource("2_thpqi")
 move_type = 1
 should_rotate_towards_player = true
 should_move_to_player = true
@@ -296,7 +266,7 @@ custom_name = "Check If Ammo Exists"
 
 [sub_resource type="BTAction" id="BTAction_yyx4r"]
 custom_name = "Start Shooting"
-script = ExtResource("3_cuh4b")
+script = ExtResource("3_hojem")
 
 [sub_resource type="BTSequence" id="BTSequence_cuh4b"]
 custom_name = "Shoot Player"
@@ -354,12 +324,12 @@ children = [SubResource("BTSequence_w24jk"), SubResource("BTSelector_0lqdb"), Su
 
 [sub_resource type="BTSequence" id="BTSequence_60i8f"]
 custom_name = "Shoot When Close Sequence"
-children = [SubResource("BTCheckVar_wgp3v"), SubResource("BTSetVar_n7h5r"), SubResource("BTParallel_n7h5r")]
+children = [SubResource("BTCheckVar_wgp3v"), SubResource("BTParallel_n7h5r")]
 
 [sub_resource type="BTSelector" id="BTSelector_60305"]
 custom_name = "Combat Selector"
 children = [SubResource("BTSequence_cdbfr"), SubResource("BTSequence_60i8f")]
 
 [resource]
-blackboard_plan = ExtResource("1_3sgys")
+blackboard_plan = ExtResource("1_q15h5")
 root_task = SubResource("BTSelector_60305")

@@ -16,7 +16,7 @@ display_descriptors = Array[ExtResource("1_nim5o")]([SubResource("Resource_iag3l
 classname = "func_tanker_box"
 meta_properties = Dictionary[String, Variant]({
 "color": Color(0.8, 0.8, 0.8, 1),
-"model": "assets/meshes/tanker_box/tanker_box.glb",
+"model": "\"assets/meshes/tanker_box/tanker_box.glb\"",
 "size": AABB(-8, -8, -8, 8, 8, 8)
 })
 metadata/_custom_type_script = "uid://cxsqwtsqd8w33"

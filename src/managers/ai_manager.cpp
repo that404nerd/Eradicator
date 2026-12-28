@@ -9,7 +9,7 @@
 #include "../components/ammo_component.h"
 #include "../components/ai/ai_character_component.h"
 #include "../components/ai/vision_component.h"
-#include "godot_cpp/core/print_string.hpp"
+#include "audio_manager.h"
 #include "weapon_manager.h"
 
 // BUG: When climbing stairs and if stopped just before climbing completely, the AI gets stuck
@@ -25,6 +25,8 @@ void AIManager::_init()
 
   m_AIBehaviourProps = ai_character_component->get_ai_behaviour_props();
   m_BlackboardInst = ai_character_component->get_bt_player_inst()->get_blackboard();
+
+  m_AudioManager = ai_character_component->get_audio_manager();
 
   m_Target = Object::cast_to<Player>(get_tree()->get_first_node_in_group("player"));
   env_query3d->connect("query_finished", Callable(this, "_on_query_finished"));
@@ -82,10 +84,6 @@ void AIManager::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(AIManager, TwoBoneIK3D, lHandIK, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AIManager, CopyTransformModifier3D, lHandCopyModifier, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AIManager, CopyTransformModifier3D, lHandThumbCopyModifier, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-
-  GD_BIND_PROPERTY(AIManager, enemy_offset, Variant::VECTOR3);
-  GD_BIND_PROPERTY(AIManager, approach_angle, Variant::FLOAT);
-  GD_BIND_PROPERTY(AIManager, enemy_radius, Variant::FLOAT);
 }
 
 void AIManager::_on_velocity_computed(Vector3 safe_velocity)
@@ -109,14 +107,6 @@ void AIManager::_on_query_finished(QueryResult3D* queryResult)
   }
 }
 
-Vector3 AIManager::set_enemy_target(Vector3 offset, float angle, float radius)
-{
-  Vector3 final_offset = Vector3(Math::cos(angle), 0.0f, Math::sin(angle)) * radius;
-  Vector3 final_target_pos = m_Target->get_global_position() + offset;
-
-  return final_target_pos;
-}
-
 void AIManager::_update(double delta)
 {
   if(!m_IsAlive)
@@ -126,6 +116,8 @@ void AIManager::_update(double delta)
     ai_vision_component->_update(delta);
 
   input_cmd_system->_clear_commands();
+
+
 }
 
 void AIManager::_physics_update(double delta)
@@ -249,8 +241,6 @@ void AIManager::_move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveSta
     return;
   }
 
-  bool can_offset = m_BlackboardInst->get_var("EnableOffset", false);
-
   MoveCommand& move_cmd = input_cmd_system->get_move_command();
 
   switch(aiMoveState) {
@@ -284,9 +274,6 @@ void AIManager::_move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveSta
   m_BlackboardInst->set_var("AIMovePosition", pos);
 
   if(pos.is_zero_approx()) return;
-
-  if(can_offset)
-    pos = set_enemy_target(enemy_offset, approach_angle, enemy_radius);
 
   nav_agent_3d->set_target_position(pos);
 }
@@ -423,4 +410,9 @@ void AIManager::_death()
   ai_character_component->get_default_collision_shape()->set_disabled(true);
 
   ragdoll_simulator->physical_bones_start_simulation();
+
+  if(m_AudioManager)
+  {
+    m_AudioManager->get_footsteps_player()->stop();
+  }
 }
