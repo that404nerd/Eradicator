@@ -33,7 +33,7 @@ void HealthComponent::_recover_health(int healthGain)
   int recoveredHealth = Math::min(max_health, healthGain);
   m_CurrentHealth = Math::min(max_health, m_CurrentHealth + recoveredHealth);
 
-  print_line(m_CurrentHealth);
+  // print_line(m_CurrentHealth);
 
   emit_signal("health_changed", m_CurrentHealth, max_health);
 }

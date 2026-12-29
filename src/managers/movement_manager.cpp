@@ -293,10 +293,13 @@ void MovementManager::_on_slide_start()
     m_MovementStateCtx.IsSliding = true;
   }
 
+  EventBus::get_singleton()->emit_signal("slide_start");
+
   m_MovementStateCtx.IsSlideStarted = true;
   m_MovementStateCtx.IsSlideOver = false;
   m_MovementStateCtx.SlideTimer = character_component->get_slide_timer();
   m_MovementStateCtx.CharacterSlideVector = move_cmd.CharacterWishDir;
+
 }
 
 void MovementManager::_slide(double delta)
@@ -334,6 +337,7 @@ void MovementManager::_on_slide_finished()
   m_MovementStateCtx.IsSlideStarted = false;
   m_MovementStateCtx.IsSliding = false;
   m_MovementStateCtx.IsSlideOver = true;
+  EventBus::get_singleton()->emit_signal("slide_end");
 }
 
 void MovementManager::_dash(double delta)

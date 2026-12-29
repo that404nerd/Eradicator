@@ -12,6 +12,9 @@ void EventBus::_bind_methods()
 
   ADD_SIGNAL(MethodInfo("land_on_floor"));
   ADD_SIGNAL(MethodInfo("jump"));
+  ADD_SIGNAL(MethodInfo("slide_start"));
+  ADD_SIGNAL(MethodInfo("slide_end"));
+
 
   // For Weapon States
 

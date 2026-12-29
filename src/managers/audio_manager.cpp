@@ -12,6 +12,8 @@ void AudioManager::_ready()
   EventBus::get_singleton()->connect("weapon_unequip", Callable(this, "_on_weapon_unequip"));
   EventBus::get_singleton()->connect("land_on_floor", Callable(this, "_land_on_floor_sound"));
   EventBus::get_singleton()->connect("jump", Callable(this, "_on_jump"));
+  EventBus::get_singleton()->connect("slide_start", Callable(this, "_on_slide_start"));
+  EventBus::get_singleton()->connect("slide_end", Callable(this, "_on_slide_end"));
 
   m_FootstepTimer = max_footsteps_timer;
 }
@@ -22,6 +24,8 @@ void AudioManager::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, footsteps_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, land_on_floor_audio_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, jump_audio_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, slide_start_audio_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, slide_audio_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 
   GD_BIND_PROPERTY(AudioManager, max_footsteps_timer, Variant::FLOAT);
   GD_BIND_PROPERTY(AudioManager, max_crouch_footsteps_timer, Variant::FLOAT);
@@ -33,6 +37,8 @@ void AudioManager::_bind_methods()
 
   ClassDB::bind_method(D_METHOD("_land_on_floor_sound"), &AudioManager::_land_on_floor_sound);
   ClassDB::bind_method(D_METHOD("_on_jump"), &AudioManager::_on_jump);
+  ClassDB::bind_method(D_METHOD("_on_slide_start"), &AudioManager::_on_slide_start);
+  ClassDB::bind_method(D_METHOD("_on_slide_end"), &AudioManager::_on_slide_end);
 }
 
 void AudioManager::_on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton)
@@ -101,6 +107,28 @@ void AudioManager::_land_on_floor_sound()
   land_on_floor_audio_player->play();
 }
 
+void AudioManager::_on_slide_start()
+{
+  if(!slide_start_audio_player) return;
+
+  slide_start_audio_player->play();
+}
+
+void AudioManager::_on_slide()
+{
+  if(!slide_audio_player) return;
+
+  slide_audio_player->play();
+}
+
+void AudioManager::_on_slide_end()
+{
+  if(!slide_audio_player || !slide_start_audio_player) return;
+
+  slide_start_audio_player->stop();
+  slide_audio_player->stop();
+}
+
 void AudioManager::_play_footsteps_sound(double delta)
 {
   if(!footsteps_player)
@@ -136,5 +164,10 @@ void AudioManager::_play_footsteps_sound(double delta)
 
 void AudioManager::_process(double delta)
 {
+  if(movement_manager->IsSliding())
+  {
+    _on_slide();
+  }
+
   _play_footsteps_sound(delta);
 }

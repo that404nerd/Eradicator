@@ -24,5 +24,7 @@ func _ready() -> void:
 			_start_movement()
 		
 func _start_movement() -> void:
+	start_position = global_position
+	end_position = start_position + (move_direction.normalized() * move_distance)
 	door_tween = create_tween()
 	door_tween.tween_property(self, "global_position", end_position, move_speed)

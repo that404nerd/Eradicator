@@ -670,7 +670,6 @@ void WeaponManager::_shoot_weapon(double delta)
     if(shoot_cmd.WantsToHoldTrigger &&
       (m_WeaponStateCtx.CurrentWeaponType == Weapon::WeaponType::AUTO || m_WeaponStateCtx.CurrentWeaponType == Weapon::WeaponType::BOTH))
     {
-      print_line("Hold trigger!");
       m_TimeBetweenShots = m_CurrentWeapon->get_time_between_shots();
       play_anim_component->execute_anim(AnimTypes::WEAPON_SHOOT, true);
       m_WeaponStateCtx.ShootTimeBeforeIdle = MAX_SHOOT_STATE_TIME;
@@ -680,7 +679,6 @@ void WeaponManager::_shoot_weapon(double delta)
     if(shoot_cmd.WantsToPressTrigger && 
       (m_WeaponStateCtx.CurrentWeaponType == Weapon::WeaponType::MANUAL || m_WeaponStateCtx.CurrentWeaponType == Weapon::WeaponType::BOTH))
     {
-      print_line("Press trigger!");
       m_TimeBetweenShots = m_CurrentWeapon->get_time_between_shots();
       play_anim_component->execute_anim(AnimTypes::WEAPON_SHOOT, true);
       m_WeaponStateCtx.ShootTimeBeforeIdle = MAX_SHOOT_STATE_TIME;

@@ -56,6 +56,15 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_cubxt")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6mkwi"]
+albedo_texture = ExtResource("1_i6pvd")
+metallic = 1.0
+metallic_texture = ExtResource("2_xi83p")
+roughness_texture = ExtResource("2_xi83p")
+emission_enabled = true
+normal_enabled = true
+normal_texture = ExtResource("3_mq7to")
+
 [node name="BasePickup" unique_id=1559272423 instance=ExtResource("1_xi83p")]
 script = ExtResource("2_mq7to")
 health_gain = 50
@@ -67,3 +76,4 @@ stream = ExtResource("3_girmk")
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 layers = 17
 mesh = SubResource("ArrayMesh_mq7to")
+surface_material_override/0 = SubResource("StandardMaterial3D_6mkwi")

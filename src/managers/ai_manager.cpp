@@ -124,7 +124,6 @@ void AIManager::_physics_update(double delta)
 {
   if(!m_IsAlive)
   {
-    print_line("Player isn't alive!");
     return;
   }
 
