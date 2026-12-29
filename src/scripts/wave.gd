@@ -8,7 +8,6 @@ var health_comp: HealthComponent = null
 signal wave_finished
 
 func _ready() -> void:
-	print(enemies.size())
 	for enemy in enemies:
 		health_comp = enemy.get_health_component()
 		health_comp.death.connect(_on_enemy_death)
