@@ -2,11 +2,7 @@
 
 [ext_resource type="Script" uid="uid://yuwymp6fvwhk" path="res://src/scripts/game.gd" id="1_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://7s34djicyrgh" path="res://scenes/hud.tscn" id="2_jyhfs"]
-[ext_resource type="PackedScene" uid="uid://cl56ml5fs3trv" path="res://scenes/level_0.tscn" id="4_jyhfs"]
-[ext_resource type="PackedScene" uid="uid://ddbxcrpk1ma6e" path="res://scenes/dead_menu.tscn" id="4_tbgi4"]
-[ext_resource type="PackedScene" uid="uid://bqbthgof1xuw4" path="res://scenes/game_completed.tscn" id="5_o6xl0"]
-[ext_resource type="PackedScene" uid="uid://b41mqjihb62pp" path="res://scenes/pause_menu.tscn" id="5_tefeu"]
-[ext_resource type="PackedScene" uid="uid://c42lmub0jogod" path="res://scenes/fade_layer.tscn" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://bo1r2vd28cdsl" path="res://scenes/level_test.tscn" id="3_sugp2"]
 
 [node name="Game" type="Node3D" unique_id=407286292]
 script = ExtResource("1_o6xl0")
@@ -14,16 +10,4 @@ script = ExtResource("1_o6xl0")
 [node name="HUD" parent="." unique_id=637879200 instance=ExtResource("2_jyhfs")]
 visible = false
 
-[node name="PauseMenu" parent="." unique_id=965886410 instance=ExtResource("5_tefeu")]
-visible = false
-
-[node name="DeadMenu" parent="." unique_id=1474728885 instance=ExtResource("4_tbgi4")]
-visible = false
-
-[node name="GameCompleted" parent="." unique_id=1924932844 instance=ExtResource("5_o6xl0")]
-visible = false
-
-[node name="FadeLayer" parent="." unique_id=1126121296 instance=ExtResource("7_o6xl0")]
-visible = false
-
-[node name="Level0" parent="." unique_id=238101141 instance=ExtResource("4_jyhfs")]
+[node name="LevelTest" parent="." unique_id=2063977764 instance=ExtResource("3_sugp2")]
