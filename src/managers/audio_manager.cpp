@@ -118,7 +118,7 @@ void AudioManager::_on_slide()
 {
   if(!slide_audio_player) return;
 
-  slide_audio_player->play();
+  // slide_audio_player->play();
 }
 
 void AudioManager::_on_slide_end()

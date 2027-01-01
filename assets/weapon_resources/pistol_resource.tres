@@ -1,5 +1,7 @@
 [gd_resource type="Weapon" format=3 uid="uid://ct4xiq7b5h3b0"]
 
+[ext_resource type="PackedScene" uid="uid://beolpb36xthnb" path="res://assets/decals/bullet_decal.tscn" id="1_eol0p"]
+
 [sub_resource type="Curve" id="Curve_eol0p"]
 _limits = [0.0, 10.0, 0.0, 200.0]
 _data = [Vector2(0, 10), 0.0, 0.0, 0, 0, Vector2(200, 0), 0.0, 0.0, 0, 0]
@@ -17,6 +19,7 @@ weaponVerticalAngFreq = 20.0
 weaponVerticalDampingRatio = 0.1
 weapon_type = 2
 damage_curve = SubResource("Curve_eol0p")
+weaponDecalResource = ExtResource("1_eol0p")
 time_between_shots = 0.15
 hold_max_time = 0.2
 slide_armature_tilt_rot = Vector3(0, 0, -5)

@@ -15,7 +15,7 @@ export_presets.cfg
 
 # folders
 build/
-gen_data/
+misc/
 assets/blend_files/
 assets/decals/
 assets/fonts/

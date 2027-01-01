@@ -7,15 +7,15 @@ extends Node3D
 @onready var movement_state_machine: MovementStateMachine = $"../MovementStateMachine"
 @onready var weapon_state_machine: WeaponStateMachine = $"../WeaponStateMachine"
 
-func _ready():
+func _ready() -> void:
 	health_component.death.connect(_on_enemy_dead)
 	
-func _on_enemy_dead():
+func _on_enemy_dead() -> void:
 	set_visible(false)
 	queue_free()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	movement_state_label.text = "Movement State: " + movement_state_machine.get_current_state_name()
 	
 	if(weapon_state_machine):

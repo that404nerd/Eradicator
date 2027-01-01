@@ -44,7 +44,7 @@ var current_weapon_name: StringName
 	},
 }
 
-func _ready():
+func _ready() -> void:
 	# This is a problem if we have a main menu (for future ref)
 	visible = true
 	crosshair.texture = null
@@ -52,12 +52,12 @@ func _ready():
 	EventBus.weapon_equip.connect(_on_weapon_equip)
 	print_rich("[color=GREEN]HUD Initialized")
 	
-func _on_weapon_equip(weaponData: WeaponEventData):
+func _on_weapon_equip(weaponData: WeaponEventData) -> void:
 	current_weapon_name = weaponData.get_currentWeaponName()
 	crosshair.texture = crosshair_types[current_weapon_name.to_lower()]["resource"]
 	crosshair.modulate = crosshair_types[current_weapon_name.to_lower()]["modulation_color"]
 
-func _process(_delta: float):
+func _process(_delta: float) -> void:
 	
 	if is_debug:
 		fps_label.visible = true

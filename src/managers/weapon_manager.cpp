@@ -365,6 +365,12 @@ void WeaponManager::_generate_decal()
     _calculate_ray_intersection();
     if(!m_Result.is_empty())
     {
+      if(!m_DecalScene.is_valid())
+      {
+        print_error(m_CurrentWeapon->get_name(), " has no decal scene!");
+        return;
+      }
+
       m_BulletDecalInstNode = m_DecalScene->instantiate();
       m_BulletDecalNode = Object::cast_to<Decal>(m_BulletDecalInstNode);
 
@@ -374,19 +380,26 @@ void WeaponManager::_generate_decal()
         hitBody = Object::cast_to<Node3D>(m_Result["collider"]);
 
         Vector3 decalPos = m_Result["position"];
-        colliderBody->add_child(m_BulletDecalNode);
+
+        if(colliderBody)
+          colliderBody->add_child(m_BulletDecalNode);
+        else
+          print_error("Collider body is null! Either a CSG or collider doesn't exist, can't place decal!");
       }  
     }
 
 
-    m_HitPos = Vector3(m_Result["position"]);
-
-    // Only add decals on walls and environment instead of enemy/player.
-    if(hitBody && !(hitBody->get_owner()->is_in_group("enemies") || hitBody->get_owner()->is_in_group("player")))
+    if(colliderBody)
     {
-      m_BulletDecalNode->set_global_position(m_HitPos);
-      m_BulletDecalNode->look_at(m_BulletDecalNode->get_global_transform().origin + m_Result["normal"], Vector3(0.0f, 1.0f, 0.0f));
-      m_BulletDecalNode->rotate_object_local(Vector3(1.0f, 0.0f, 0.0f), 90.0f);
+      m_HitPos = Vector3(m_Result["position"]);
+      
+      // Only add decals on walls and environment instead of enemy/player.
+      if(hitBody && !(hitBody->get_owner()->is_in_group("enemies") || hitBody->get_owner()->is_in_group("player")))
+      {
+        m_BulletDecalNode->set_global_position(m_HitPos);
+        m_BulletDecalNode->look_at(m_BulletDecalNode->get_global_transform().origin + m_Result["normal"], Vector3(0.0f, 1.0f, 0.0f));
+        m_BulletDecalNode->rotate_object_local(Vector3(1.0f, 0.0f, 0.0f), 90.0f);
+      }
     }
 
     // TODO: Right now this only cares about the enemy or player which is fine but later on we might want other rigid bodies like barrels or explosives to take damage as well!

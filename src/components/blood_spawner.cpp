@@ -14,6 +14,12 @@ void BloodSpawner::_ready()
 
 void BloodSpawner::_on_enemy_hit(float totalDamage, Node* hitSource, Node* hitTarget)
 {
+  if(!blood_scene.is_valid())
+  {
+    print_error("Blood scene is not set or doesn't exist! Can't spawn blood!");
+    return;
+  }
+
   GPUParticles3D* blood = Object::cast_to<GPUParticles3D>(blood_scene->instantiate());
 
   m_HitTargetNode = Object::cast_to<Node3D>(hitTarget);
