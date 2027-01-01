@@ -1,5 +1,14 @@
-# FPSProject
+# Eradicator
 
+### Game Can Be Downloaded From Here: https://bladepool.itch.io/eradicator
+
+### Screenshots of the game:
+<img width="1315" height="609" alt="main_bg" src="https://github.com/user-attachments/assets/5e6e4d00-28b7-43ae-bf7f-7a431a2197c5" />
+<img width="1319" height="632" alt="main_bg1" src="https://github.com/user-attachments/assets/8e671fa3-ddac-4194-8c3d-56a7de89c5d2" />
+
+
+
+## ABOUT
 #### This project was built using the following template: [GDExtensionTemplate](https://github.com/asmaloney/GDExtensionTemplate)
 
 ### Build & Install
