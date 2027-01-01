@@ -11,6 +11,7 @@
 #include "godot_cpp/classes/physical_bone_simulator3d.hpp"
 #include "godot_cpp/classes/physical_bone3d.hpp"
 #include "godot_cpp/classes/two_bone_ik3d.hpp"
+#include "godot_cpp/classes/physics_shape_query_parameters3d.hpp"
 
 #include "blackboard/blackboard.h"
 #include "bt/tasks/bt_task.h"
@@ -50,6 +51,8 @@ public:
   void _enable_shootIK(bool enabled);
 
   void _move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveState);
+
+  Vector3 set_enemy_target(Vector3 offset, float angle, float radius);
   
   BT::Status _chase(double delta, bool shouldRotate, bool toPlayer);
   BT::Status _patrol(double delta, bool shouldRotate, bool toPlayer);
@@ -101,6 +104,10 @@ private:
   GD_DEFINE_PROPERTY(CopyTransformModifier3D*, lHandThumbCopyModifier, nullptr);
   GD_DEFINE_PROPERTY(BoneAttachment3D*, rHand_BoneAttachment, nullptr);
   // GD_DEFINE_PROPERTY(Generator*, rHand_BoneAttachment, nullptr);
+
+  GD_DEFINE_PROPERTY(Vector3, enemy_offset, Vector3());
+  GD_DEFINE_PROPERTY(float, approach_angle, 0.0f);
+  GD_DEFINE_PROPERTY(float, enemy_radius, 0.0f);
 
   Ref<AIBehaviourProps> m_AIBehaviourProps { nullptr };
   Ref<Blackboard> m_BlackboardInst { nullptr };

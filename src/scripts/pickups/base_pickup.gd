@@ -3,9 +3,12 @@ class_name BasePickup extends Area3D
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var weapon_manager: WeaponManager
 @onready var audio_stream_player_3d: AudioStreamPlayer3D = $AudioStreamPlayer3D
+@onready var health_component: HealthComponent
 
 func _ready() -> void:
 	weapon_manager = player.get_weapon_manager()
+	health_component = player.get_node("%HealthComponent")
+	
 	body_entered.connect(_on_pickup)
 	audio_stream_player_3d.finished.connect(_on_ammo_collected)
 	

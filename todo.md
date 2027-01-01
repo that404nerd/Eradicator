@@ -1,8 +1,6 @@
 ## TODO 
 
 #### Enemy AI Fixes & Additions:
-- When health is over, use GEQO to move between already created hiding points using GeneratorInArray3D (Hiding) []
-- Test multiple enemies and find some issues and fix them []
 - Make sure that when there are multiple enemies, they can't shoot each other []
 - For multiple enemies, tweak the rifle shoot value, adjust how an enemy moves (one enemy keeps long range, other pushes you, etc..) and maybe change the color to make them look different []
 
@@ -20,6 +18,8 @@
 - ADD LICENSE seperately for assets (package this seperately externally instead of pushing to Github) []
 
 ## After Demo Is Done:
+- Test multiple enemies and find some issues and fix them [] (Mostly ok)
+- When health is over, use GEQO to move between already created hiding points using GeneratorInArray3D (Hiding) []
 - Clean up weapon manager and weapon effects component []
 - Move the CharacterComponent properties into a custom resource file to swap between multiple profiles quickly []
 - Add a hit impulse to the bones []

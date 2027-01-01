@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://2c0bf6m5ugct"]
 
+[ext_resource type="AudioStream" uid="uid://ds8neiabpp3uw" path="res://assets/sounds/sfx/character/land_on_floor_effect.mp3" id="2_smehm"]
+[ext_resource type="AudioStream" uid="uid://bg56sgftm6xb1" path="res://assets/sounds/sfx/character/jump.mp3" id="2_ur7pv"]
 [ext_resource type="Weapon" uid="uid://ct4xiq7b5h3b0" path="res://assets/weapon_resources/pistol_resource.tres" id="4_ur7pv"]
 [ext_resource type="PackedScene" uid="uid://b7khe2s865pte" path="res://assets/weapon_scenes/pistol.tscn" id="5_y4r1p"]
 [ext_resource type="Weapon" uid="uid://c6bcoxa876t4a" path="res://assets/weapon_resources/rifle_resource.tres" id="6_d2wvv"]
@@ -14,7 +16,7 @@ height = 0.2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u8vuu"]
 
-[node name="Player" type="Player" unique_id=59684459 node_paths=PackedStringArray("weapon_effects_component", "player_camera", "player_hitbox", "movement_manager", "movement_state_machine", "weapon_component", "weapon_manager", "weapon_state_machine", "input_command_system", "character_head", "character_marker", "crouch_raycast", "stairs_below_raycast", "stairs_ahead_raycast", "default_collision_shape") groups=["player"]]
+[node name="Player" type="Player" unique_id=59684459 node_paths=PackedStringArray("weapon_effects_component", "player_camera", "player_hitbox", "movement_manager", "movement_state_machine", "weapon_component", "weapon_manager", "weapon_state_machine", "input_command_system", "health_component", "character_head", "character_marker", "crouch_raycast", "stairs_below_raycast", "stairs_ahead_raycast", "default_collision_shape") groups=["player"]]
 weapon_effects_component = NodePath("WeaponEffects")
 player_camera = NodePath("CameraController/PlayerHead/WeaponActionsEffectHolder/PlayerCamera")
 player_hitbox = NodePath("HitBoxComponent")
@@ -24,6 +26,7 @@ weapon_component = NodePath("WeaponComponent")
 weapon_manager = NodePath("WeaponManager")
 weapon_state_machine = NodePath("WeaponStateMachine")
 input_command_system = NodePath("InputComponent")
+health_component = NodePath("HealthComponent")
 character_head = NodePath("CameraController/PlayerHead")
 character_marker = NodePath("PlayerMarker")
 crouch_raycast = NodePath("RayCasts/CrouchColliderRay")
@@ -106,6 +109,16 @@ stream = ExtResource("7_fjrip")
 volume_db = -20.0
 emission_angle_enabled = true
 
+[node name="JumpAudio" type="AudioStreamPlayer3D" parent="Audio" unique_id=913055375]
+stream = ExtResource("2_ur7pv")
+volume_db = 10.0
+emission_angle_enabled = true
+
+[node name="LandOnFloorAudio" type="AudioStreamPlayer3D" parent="Audio" unique_id=2039895369]
+stream = ExtResource("2_smehm")
+volume_db = 10.0
+emission_angle_enabled = true
+
 [node name="WeaponComponent" type="WeaponComponent" parent="." unique_id=1645035038]
 weapon_resource_list = Dictionary[Weapon, PackedScene]({
 ExtResource("4_ur7pv"): ExtResource("5_y4r1p"),
@@ -141,9 +154,6 @@ weapon_component = NodePath("../WeaponComponent")
 should_use_step_handler = false
 character_component = NodePath("..")
 input_command_system = NodePath("../InputComponent")
-sprint_headbob_amp = 0.05
-sprint_headbob_freq = 0.3
-crouch_headbob_freq = 0.5
 
 [node name="InputComponent" type="InputComponent" parent="." unique_id=1295549383]
 
@@ -157,8 +167,13 @@ genericHitboxComp = NodePath("../HitBoxComponent")
 healthComp = NodePath("../HealthComponent")
 
 [node name="HealthComponent" type="HealthComponent" parent="." unique_id=1634309217]
-max_health = 100.0
+max_health = 100
+unique_name_in_owner = true
 
-[node name="AudioManager" type="AudioManager" parent="." unique_id=737242365 node_paths=PackedStringArray("footsteps_player", "movement_manager")]
-footsteps_player = NodePath("../Audio/FootstepsAudio")
+[node name="AudioManager" type="AudioManager" parent="." unique_id=737242365 node_paths=PackedStringArray("movement_manager", "footsteps_player", "land_on_floor_audio_player", "jump_audio_player")]
 movement_manager = NodePath("../MovementManager")
+footsteps_player = NodePath("../Audio/FootstepsAudio")
+land_on_floor_audio_player = NodePath("../Audio/LandOnFloorAudio")
+jump_audio_player = NodePath("../Audio/JumpAudio")
+max_footsteps_timer = 0.5
+max_crouch_footsteps_timer = 0.6

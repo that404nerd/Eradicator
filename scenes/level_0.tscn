@@ -1,6 +1,8 @@
 [gd_scene format=4 uid="uid://cl56ml5fs3trv"]
 
+[ext_resource type="Shader" uid="uid://ck1w2pkpwin11" path="res://addons/gnd_skydome/filmic_procedural_sky.gdshader" id="1_kamhi"]
 [ext_resource type="Script" uid="uid://cwu5cf7a0awcd" path="res://addons/func_godot/src/map/func_godot_map.gd" id="1_rerym"]
+[ext_resource type="Script" uid="uid://pw1ljvn4g7cy" path="res://addons/gnd_skydome/SunShaftsCompositorEffect.gd" id="2_mybyh"]
 [ext_resource type="Resource" uid="uid://bmr8r3dexg0iq" path="res://trenchbroom/fpsproject_map_settings.tres" id="2_uijja"]
 [ext_resource type="Script" uid="uid://blkilnimp0sck" path="res://addons/gnd_skydome/Skydome.gd" id="2_vc1y7"]
 [ext_resource type="PackedScene" uid="uid://2c0bf6m5ugct" path="res://scenes/player.tscn" id="3_6eutv"]
@@ -14,6 +16,7 @@
 [ext_resource type="Material" uid="uid://dwmhhmlyfvalo" path="res://assets/materials/steel/steel.tres" id="5_xp8tn"]
 [ext_resource type="Material" uid="uid://qttatta6cko8" path="res://assets/materials/metal/metal.tres" id="6_171oe"]
 [ext_resource type="Material" uid="uid://dg5jgqkaclmx0" path="res://assets/materials/asphalt/asphalt.tres" id="7_ll25s"]
+[ext_resource type="PackedScene" uid="uid://jmcx33h6omc1" path="res://scenes/enemies/enemy_swat_operator3.tscn" id="7_mybyh"]
 [ext_resource type="Material" uid="uid://cp0v126rlhtnj" path="res://assets/materials/grid.tres" id="8_jv3i5"]
 [ext_resource type="Material" uid="uid://ds8mcl42x7b1" path="res://assets/materials/concrete/concrete_yellow_strip.tres" id="10_ll25s"]
 [ext_resource type="Material" uid="uid://dw0ktuwgbfpbx" path="res://assets/materials/concrete/concrete_pillars.tres" id="12_om4r1"]
@@ -48,33 +51,23 @@
 [ext_resource type="PackedScene" uid="uid://bna4vgem1gqf" path="res://scenes/asset_scenes/pickups/ammo_kit_rifle.tscn" id="46_0pgob"]
 [ext_resource type="PackedScene" uid="uid://bgwllmybuta7s" path="res://scenes/asset_scenes/pickups/ammo_kit_pistol.tscn" id="47_dr5eu"]
 
-[sub_resource type="Shader" id="Shader_15oxv"]
-code = "shader_type sky;
-
-// Skydome's sky with its own clouds (clouds_2d.gdshaderinc); a SkydomeClouds brings a shader of its
-// own, its clouds between the same two
-#include \"res://addons/gnd_skydome/sky_common.gdshaderinc\"
-#include \"res://addons/gnd_skydome/clouds_2d.gdshaderinc\"
-#include \"res://addons/gnd_skydome/sky_atmosphere.gdshaderinc\"
-"
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_dr5eu"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_370l5"]
 seed = 10
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_15oxv"]
-noise = SubResource("FastNoiseLite_dr5eu")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_4j62r"]
+noise = SubResource("FastNoiseLite_370l5")
 seamless = true
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_kamhi"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_ve8ek"]
 seed = 100
 frequency = 0.008
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_mybyh"]
-noise = SubResource("FastNoiseLite_kamhi")
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_fromr"]
+noise = SubResource("FastNoiseLite_ve8ek")
 seamless = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_370l5"]
-shader = SubResource("Shader_15oxv")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_twp8i"]
+shader = ExtResource("1_kamhi")
 shader_parameter/cloud_wind_direction = Vector2(0.9363292, 0.35112345)
 shader_parameter/cloud_wind_speed = 1.0
 shader_parameter/cloud_motion_time = 0.0
@@ -144,8 +137,8 @@ shader_parameter/rendered_day_of_year = 143.0
 shader_parameter/rendered_time_of_day = 24.0
 shader_parameter/observer_latitude_deg = -90.0
 shader_parameter/cloud_time = 20592.0
-shader_parameter/cloud_tex_a = SubResource("NoiseTexture2D_15oxv")
-shader_parameter/cloud_tex_b = SubResource("NoiseTexture2D_mybyh")
+shader_parameter/cloud_tex_a = SubResource("NoiseTexture2D_4j62r")
+shader_parameter/cloud_tex_b = SubResource("NoiseTexture2D_fromr")
 shader_parameter/cloud_scroll_a = Vector2(0.0012, 0.00015)
 shader_parameter/cloud_scroll_b = Vector2(-0.0018, 0.0004)
 shader_parameter/cloud_scale_a = Vector2(0.045, 0.055)
@@ -163,12 +156,12 @@ shader_parameter/cloud_shadow_color = Color(0.4, 0.45, 0.55, 1)
 shader_parameter/cloud_forward_scatter = 1.5
 shader_parameter/cloud_backscatter = 0.39
 
-[sub_resource type="Sky" id="Sky_4j62r"]
-sky_material = SubResource("ShaderMaterial_370l5")
+[sub_resource type="Sky" id="Sky_cu6wh"]
+sky_material = SubResource("ShaderMaterial_twp8i")
 
 [sub_resource type="Environment" id="Environment_171oe"]
 background_mode = 2
-sky = SubResource("Sky_4j62r")
+sky = SubResource("Sky_cu6wh")
 ambient_light_source = 3
 ambient_light_color = Color(0.022080384, 0.030063253, 0.053247526, 1)
 ambient_light_energy = 0.090280004
@@ -190,7 +183,28 @@ volumetric_fog_length = 3.0
 volumetric_fog_ambient_inject = 0.1
 volumetric_fog_sky_affect = 0.5
 
-[sub_resource type="Compositor" id="Compositor_ve8ek"]
+[sub_resource type="CompositorEffect" id="CompositorEffect_lmn48"]
+resource_local_to_scene = false
+resource_name = ""
+enabled = true
+effect_callback_type = 4
+needs_motion_vectors = false
+needs_normal_roughness = false
+script = ExtResource("2_mybyh")
+sun_screen_uv = Vector2(0.4949202, 0.51350975)
+sun_visible = true
+shaft_color = Color(0.620655, 0.706885, 0.9621325, 1)
+density = 0.27492164144988657
+bright_threshold = 0.182
+weight = 0.04312099383565968
+decay = 0.93
+exposure = 1.3554352500000002
+max_radius = 1.377
+sample_count = 8
+dither_strength = 1.4
+
+[sub_resource type="Compositor" id="Compositor_ogp7f"]
+compositor_effects = Array[CompositorEffect]([SubResource("CompositorEffect_lmn48")])
 
 [sub_resource type="Shader" id="Shader_cwof1"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.1.dev4's StandardMaterial3D.
@@ -2037,7 +2051,7 @@ points = PackedVector3Array(2.875, 1.890625, 0.125, 2.875, -1.890625, 0.125, -2.
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=326426474]
 environment = SubResource("Environment_171oe")
-compositor = SubResource("Compositor_ve8ek")
+compositor = SubResource("Compositor_ogp7f")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1065714425]
 transform = Transform3D(0.9999034, 0.0049193064, 0.012998236, 0, 0.9352612, -0.35395846, -0.013897975, 0.35392427, 0.9351708, 0, 0, 0)
@@ -2442,13 +2456,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.660225, 8.960041, 22.77344
 gizmo_extents = 1.5
 
 [node name="Player" parent="." unique_id=59684459 instance=ExtResource("3_6eutv")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.641652, 9.749472, 31.01888)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.579746, 9.749472, 31.01888)
 
 [node name="SwatOperator_Type1" parent="." unique_id=1484330077 instance=ExtResource("4_37i53")]
 transform = Transform3D(-0.9961737, 0, 0.087395646, 0, 1, 0, -0.087395646, 0, -0.9961737, 0.15087914, 8.747916, 36.83256)
 
-[node name="SwatOperator_Type2" parent="." unique_id=15346231 instance=ExtResource("4_862i4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.418375, -7.9003453)
+[node name="SwatOperator_Type2" parent="." unique_id=1320297086 instance=ExtResource("4_862i4")]
+transform = Transform3D(-0.9510565, 0, 0.30901703, 0, 1, 0, -0.30901703, 0, -0.9510565, -1.3181081, 8.747916, 36.83256)
+
+[node name="SwatOperator_Type3" parent="." unique_id=1923144906 instance=ExtResource("7_mybyh")]
+transform = Transform3D(-0.96814764, 0, -0.2503801, 0, 1, 0, 0.2503801, 0, -0.96814764, 1.33142, 8.747916, 36.83256)
 
 [node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1525663168]
 navigation_mesh = ExtResource("3_m44w4")

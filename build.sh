@@ -1,7 +1,7 @@
 #!/bin/bash
 
 cd build/
-cmake --build FPSProject-build -j8
+cmake --build FPSProject-build -j$(nproc)
 cmake --install FPSProject-build
 cd .. # We are in the root of the game project
 rm compile_commands.json

@@ -45,6 +45,10 @@ private:
   GD_DEFINE_PROPERTY(float, slide_tilt_ang_freq, 25.0f);
   GD_DEFINE_PROPERTY(float, slide_tilt_damping_ratio, 0.3f);
 
+  GD_DEFINE_PROPERTY(float, sprint_headbob_amp, 0.04f);
+  GD_DEFINE_PROPERTY(float, sprint_headbob_freq, 2.0f);
+  GD_DEFINE_PROPERTY(float, crouch_headbob_amp, 0.04f);
+  GD_DEFINE_PROPERTY(float, crouch_headbob_freq, 2.0f);
   GD_DEFINE_PROPERTY(float, headbob_transition_value, 2.0f);
 
 private:
