@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://bqbthgof1xuw4"]
+
+[ext_resource type="Script" uid="uid://d3p8s71t5hjxe" path="res://src/scripts/dead_menu.gd" id="1_sx7p3"]
+[ext_resource type="FontFile" uid="uid://6bp3xbq5o37h" path="res://assets/fonts/Orbitron-Bold.ttf" id="2_c4i75"]
+[ext_resource type="StyleBox" uid="uid://xm3pepxcu74k" path="res://assets/ui/pause_menu_button_theme.tres" id="3_kc61r"]
+[ext_resource type="StyleBox" uid="uid://cumpgicmlt4cu" path="res://assets/ui/pause_menu_button_hover_theme.tres" id="4_q0p5v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mkwi"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_iag3l"]
+
+[node name="GameCompleted" type="Control" unique_id=1474728885]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_sx7p3")
+
+[node name="GameCompletedPanel" type="Panel" parent="." unique_id=321946553]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6mkwi")
+
+[node name="GameOverLabel" type="Label" parent="." unique_id=648547618]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.384
+anchor_right = 0.5
+anchor_bottom = 0.384
+offset_left = -122.0
+offset_top = -196.832
+offset_right = 122.0
+offset_bottom = -132.832
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_c4i75")
+theme_override_font_sizes/font_size = 50
+text = "Game OVER!!!"
+
+[node name="ButtonContainer" type="VBoxContainer" parent="." unique_id=1321782231]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -220.5
+offset_top = -80.0
+offset_right = 220.5
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="RestartButton" type="Button" parent="ButtonContainer" unique_id=1712262079]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_c4i75")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("3_kc61r")
+theme_override_styles/pressed = ExtResource("3_kc61r")
+theme_override_styles/hover = ExtResource("4_q0p5v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_iag3l")
+text = "Restart
+"
+
+[node name="QuitButton" type="Button" parent="ButtonContainer" unique_id=151278128]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_fonts/font = ExtResource("2_c4i75")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = ExtResource("3_kc61r")
+theme_override_styles/pressed = ExtResource("3_kc61r")
+theme_override_styles/hover = ExtResource("4_q0p5v")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_iag3l")
+text = "Quit
+"
+
+[connection signal="pressed" from="ButtonContainer/RestartButton" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="ButtonContainer/QuitButton" to="." method="_on_quit_button_pressed"]

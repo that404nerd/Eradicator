@@ -1,8 +1,8 @@
 [gd_resource type="BehaviorTree" format=3 uid="uid://dvtttjkg0kbl7"]
 
-[ext_resource type="BlackboardPlan" uid="uid://do2gs88brsu8" path="res://assets/ai/behaviour_resources/swat_op_type1_blackboard_plan.tres" id="1_3sgys"]
-[ext_resource type="Script" uid="uid://dqpunhxtgvgfu" path="res://src/scripts/limboai_tasks/move_to_target.gd" id="2_8ecev"]
-[ext_resource type="Script" uid="uid://cdxlb6nlqa7m1" path="res://src/scripts/limboai_tasks/shoot_at_target.gd" id="3_cuh4b"]
+[ext_resource type="BlackboardPlan" uid="uid://do2gs88brsu8" path="res://assets/ai/behaviour_resources/swat_op_type1_blackboard_plan.tres" id="1_q15h5"]
+[ext_resource type="Script" uid="uid://dqpunhxtgvgfu" path="res://src/scripts/limboai_tasks/move_to_target.gd" id="2_thpqi"]
+[ext_resource type="Script" uid="uid://cdxlb6nlqa7m1" path="res://src/scripts/limboai_tasks/shoot_at_target.gd" id="3_hojem"]
 
 [sub_resource type="BBVariant" id="BBVariant_3sgys"]
 type = 3
@@ -17,7 +17,7 @@ custom_name = "Distance to Start Chasing"
 
 [sub_resource type="BTAction" id="BTAction_cuh4b"]
 custom_name = "Move Towards Player"
-script = ExtResource("2_8ecev")
+script = ExtResource("2_thpqi")
 move_type = 1
 should_rotate_towards_player = true
 should_move_to_player = true
@@ -38,8 +38,8 @@ custom_name = "Can See Player?"
 
 [sub_resource type="BBVariant" id="BBVariant_aqpcg"]
 type = 3
-saved_value = 15.0
-resource_name = "15.0"
+saved_value = 35.0
+resource_name = "35.0"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_pe0vb"]
 variable = &"ToPlayerDistance"
@@ -49,8 +49,8 @@ custom_name = "If Close, Start Shooting Condition"
 
 [sub_resource type="BBVariant" id="BBVariant_pe0vb"]
 type = 1
-saved_value = false
-resource_name = "false"
+saved_value = true
+resource_name = "true"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_37my0"]
 variable = &"IsAmmoFinished"
@@ -60,7 +60,7 @@ custom_name = "Is Ammo Available"
 
 [sub_resource type="BTAction" id="BTAction_c5lxm"]
 custom_name = "Start Shooting"
-script = ExtResource("3_cuh4b")
+script = ExtResource("3_hojem")
 
 [sub_resource type="BTSequence" id="BTSequence_37my0"]
 custom_name = "Shoot"
@@ -141,8 +141,8 @@ children = [SubResource("BTSequence_aqpcg"), SubResource("BTSelector_cuh4b")]
 
 [sub_resource type="BBVariant" id="BBVariant_0lqdb"]
 type = 3
-saved_value = 5.0
-resource_name = "5.0"
+saved_value = 10.0
+resource_name = "10.0"
 
 [sub_resource type="BTCheckVar" id="BTCheckVar_cdbfr"]
 variable = &"ToPlayerDistance"
@@ -196,7 +196,7 @@ custom_name = "Request Env Query"
 
 [sub_resource type="BTAction" id="BTAction_8ecev"]
 custom_name = "Move between query points"
-script = ExtResource("2_8ecev")
+script = ExtResource("2_thpqi")
 should_rotate_towards_player = true
 
 [sub_resource type="BTSequence" id="BTSequence_w24jk"]
@@ -224,7 +224,7 @@ custom_name = "Stop Shooting"
 
 [sub_resource type="BTAction" id="BTAction_37my0"]
 custom_name = "Move towards the player"
-script = ExtResource("2_8ecev")
+script = ExtResource("2_thpqi")
 move_type = 1
 should_rotate_towards_player = true
 should_move_to_player = true
@@ -266,7 +266,7 @@ custom_name = "Check If Ammo Exists"
 
 [sub_resource type="BTAction" id="BTAction_yyx4r"]
 custom_name = "Start Shooting"
-script = ExtResource("3_cuh4b")
+script = ExtResource("3_hojem")
 
 [sub_resource type="BTSequence" id="BTSequence_cuh4b"]
 custom_name = "Shoot Player"
@@ -331,5 +331,5 @@ custom_name = "Combat Selector"
 children = [SubResource("BTSequence_cdbfr"), SubResource("BTSequence_60i8f")]
 
 [resource]
-blackboard_plan = ExtResource("1_3sgys")
+blackboard_plan = ExtResource("1_q15h5")
 root_task = SubResource("BTSelector_60305")

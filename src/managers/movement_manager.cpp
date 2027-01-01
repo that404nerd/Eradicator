@@ -1,5 +1,6 @@
 #include "movement_manager.h"
 
+#include "../singletons/event_bus.h"
 #include "../systems/input_command_system.h"
 #include "../components/character_component.h"
 #include "../components/input_component.h"
@@ -34,7 +35,7 @@ void MovementManager::_init()
     }
   ));
 
-  print_line("Movement Manager Initialized");
+  print_line("Movement Manager Initialized!");
 }
 
 void MovementManager::_bind_methods()
@@ -42,12 +43,6 @@ void MovementManager::_bind_methods()
   GD_BIND_PROPERTY(MovementManager, should_use_step_handler, Variant::BOOL);
   GD_BIND_CUSTOM_PROPERTY(MovementManager, CharacterComponent, character_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(MovementManager, InputCommandSystem, input_command_system, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-
-  ADD_GROUP("Headbob Settings", "");
-  GD_BIND_PROPERTY(MovementManager, sprint_headbob_amp, Variant::FLOAT);
-  GD_BIND_PROPERTY(MovementManager, sprint_headbob_freq, Variant::FLOAT);
-  GD_BIND_PROPERTY(MovementManager, crouch_headbob_amp, Variant::FLOAT);
-  GD_BIND_PROPERTY(MovementManager, crouch_headbob_freq, Variant::FLOAT);
 }
 
 void MovementManager::_update(double delta)
@@ -66,18 +61,14 @@ void MovementManager::_update(double delta)
 
   input_command_system->build_move_command(character_component);
   input_command_system->_clear_commands();
-
-  _apply_bob(delta);
 }
 
 void MovementManager::_physics_update(double delta)
 {
-
-
   character_component->_update_gravity(delta);
 
   m_MovementStateCtx.IsOnFloor = character_component->is_on_floor();
-
+  m_MovementStateCtx.IsInRest = (character_component->get_velocity().is_zero_approx());
 
   if(should_use_step_handler)
   {
@@ -95,22 +86,6 @@ void MovementManager::_physics_update(double delta)
     character_component->_update_velocity();
   }
   
-}
-
-void MovementManager::_apply_bob(double delta)
-{
-  bool onFloor = character_component->is_on_floor(); // so that bobbing doesn't occur during airborne states
-
-  float velocity = character_component->get_velocity().length(); 
-  m_HeadbobTime += velocity * onFloor * delta;
-
-  m_BobVector.x = Math::cos(m_HeadbobTime * sprint_headbob_freq * 2.0f) * sprint_headbob_amp; 
-  m_BobVector.y = Math::sin(m_HeadbobTime * sprint_headbob_freq) * sprint_headbob_amp;        
-
-  if(m_MovementStateCtx.IsCrouching && character_component->get_velocity().length() > 0.001f) {
-    m_BobVector.x = Math::cos(m_HeadbobTime * crouch_headbob_freq * 0.5f) * crouch_headbob_amp; 
-    m_BobVector.y = Math::sin(m_HeadbobTime * crouch_headbob_freq) * crouch_headbob_amp;        
-  }
 }
 
 ///////////////////////////////////////////////////////////////////////
@@ -195,6 +170,7 @@ void MovementManager::_jump()
   characterVel.y = character_component->get_jump_height();
 
   character_component->set_velocity(characterVel);
+  EventBus::get_singleton()->emit_signal("jump");
 }
 
 void MovementManager::_jump_end()
@@ -238,6 +214,7 @@ void MovementManager::_fall_end()
   m_MovementStateCtx.IsCrouchPressed = false;
 
   m_MovementStateCtx.DidLandOnGround = true;
+  EventBus::get_singleton()->emit_signal("land_on_floor");
 }
 
 
@@ -316,10 +293,13 @@ void MovementManager::_on_slide_start()
     m_MovementStateCtx.IsSliding = true;
   }
 
+  EventBus::get_singleton()->emit_signal("slide_start");
+
   m_MovementStateCtx.IsSlideStarted = true;
   m_MovementStateCtx.IsSlideOver = false;
   m_MovementStateCtx.SlideTimer = character_component->get_slide_timer();
   m_MovementStateCtx.CharacterSlideVector = move_cmd.CharacterWishDir;
+
 }
 
 void MovementManager::_slide(double delta)
@@ -357,6 +337,7 @@ void MovementManager::_on_slide_finished()
   m_MovementStateCtx.IsSlideStarted = false;
   m_MovementStateCtx.IsSliding = false;
   m_MovementStateCtx.IsSlideOver = true;
+  EventBus::get_singleton()->emit_signal("slide_end");
 }
 
 void MovementManager::_dash(double delta)

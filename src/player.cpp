@@ -1,15 +1,10 @@
 #include "player.h"
 
+#include "components/character_component.h"
 #include "components/weapon_effects_components.h"
+#include "components/health_component.h"
 #include "components/hitbox_component.h"
 #include "systems/input_command_system.h"
-
-void Player::_bind_methods()
-{
-  GD_BIND_CUSTOM_PROPERTY(Player, WeaponEffectsComponent, weapon_effects_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(Player, Camera3D, player_camera, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(Player, HitBoxComponent, player_hitbox, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-}
 
 void Player::_ready()
 {
@@ -18,10 +13,29 @@ void Player::_ready()
 
   if(weapon_effects_component)
     weapon_effects_component->_init();
+
+  m_HealthComp = get_health_component();
+  m_HealthComp->connect("death", Callable(this, "_on_player_death"));
+}
+
+void Player::_bind_methods()
+{
+  GD_BIND_CUSTOM_PROPERTY(Player, WeaponEffectsComponent, weapon_effects_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(Player, Camera3D, player_camera, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(Player, HitBoxComponent, player_hitbox, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+
+  ClassDB::bind_method(D_METHOD("_on_player_death"), &Player::_on_player_death);
+
+  ADD_SIGNAL(MethodInfo("player_dead"));
 }
 
 void Player::_unhandled_input(const Ref<InputEvent>& event)
 {
+}
+
+void Player::_on_player_death()
+{
+  emit_signal("player_dead");
 }
 
 void Player::_process(double delta)

@@ -9,6 +9,13 @@ EventBus::EventBus()
 
 void EventBus::_bind_methods()
 {
+
+  ADD_SIGNAL(MethodInfo("land_on_floor"));
+  ADD_SIGNAL(MethodInfo("jump"));
+  ADD_SIGNAL(MethodInfo("slide_start"));
+  ADD_SIGNAL(MethodInfo("slide_end"));
+
+
   // For Weapon States
 
   // BUG: The owner property doesn't really do anything even when I emit the signal, the enemy's shot also causes recoil to the player's camera.

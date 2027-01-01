@@ -2,7 +2,9 @@
 
 [ext_resource type="Texture2D" uid="uid://bmjhgnarvudqp" path="res://assets/meshes/health_kit/health_kit_lambert1_baseColor.png" id="1_i6pvd"]
 [ext_resource type="PackedScene" uid="uid://gnsiojawvyxj" path="res://scenes/asset_scenes/pickups/base_pickup.tscn" id="1_xi83p"]
+[ext_resource type="Script" uid="uid://co7lal0a102hh" path="res://src/scripts/pickups/health_pickup.gd" id="2_mq7to"]
 [ext_resource type="Texture2D" uid="uid://c2sddnjccji0r" path="res://assets/meshes/health_kit/health_kit_lambert1_metallicRoughness.png" id="2_xi83p"]
+[ext_resource type="AudioStream" uid="uid://b1erlhaimxyvk" path="res://assets/sounds/sfx/actions/pickup_health.mp3" id="3_girmk"]
 [ext_resource type="Texture2D" uid="uid://bjerr1g1qlrg" path="res://assets/meshes/health_kit/health_kit_lambert1_normal.png" id="3_mq7to"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qh3jb"]
@@ -54,9 +56,24 @@ _surfaces = [{
 blend_shape_mode = 0
 shadow_mesh = SubResource("ArrayMesh_cubxt")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6mkwi"]
+albedo_texture = ExtResource("1_i6pvd")
+metallic = 1.0
+metallic_texture = ExtResource("2_xi83p")
+roughness_texture = ExtResource("2_xi83p")
+emission_enabled = true
+normal_enabled = true
+normal_texture = ExtResource("3_mq7to")
+
 [node name="BasePickup" unique_id=1559272423 instance=ExtResource("1_xi83p")]
+script = ExtResource("2_mq7to")
+health_gain = 50
+
+[node name="AudioStreamPlayer3D" parent="." index="0" unique_id=109239758]
+stream = ExtResource("3_girmk")
 
 [node name="health_kit" type="MeshInstance3D" parent="." index="1" unique_id=67931894]
 transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 0, 0, 0)
 layers = 17
 mesh = SubResource("ArrayMesh_mq7to")
+surface_material_override/0 = SubResource("StandardMaterial3D_6mkwi")

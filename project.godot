@@ -432,6 +432,4 @@ textures/canvas_textures/default_texture_filter=0
 textures/streaming/enabled=true
 textures/streaming/min_lod=2
 textures/streaming/max_lod=6
-lights_and_shadows/contact_shadow/enabled=true
-lights_and_shadows/contact_shadow/shadow_length=2
 anti_aliasing/quality/msaa_3d=3

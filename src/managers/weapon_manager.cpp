@@ -5,6 +5,7 @@
 #include "../state_machines/weapon_state_machine.h"
 #include "../components/ammo_component.h"
 #include "../components/weapon_component.h"
+#include "../components/ai/ai_character_component.h"
 #include "../components/hitbox_component.h"
 #include "../components/play_anim_component.h"
 #include "../components/physical_bone_hitbox.h"
@@ -451,7 +452,11 @@ void WeaponManager::_generate_decal()
   
     total_damage /= m_DamageList.size();
     
-    // print_line("Damage From Weapon: ", m_DamageFromWeapon, " with multiplier: ", hitBoxComp->get_damage_multiplier(), " Total damage is: ", total_damage);
+    // NOTE: This is a temporary hack to make the enemies not kill each other!!!
+    if(get_owner()->get_class() == AICharacterComponent::get_class_static() && 
+       hitEntity->get_class() == PhysicalBoneHitbox::get_class_static())
+      return;
+
     hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitEntity);
   }
 
@@ -667,6 +672,7 @@ void WeaponManager::_shoot_weapon(double delta)
     {
       m_TimeBetweenShots = m_CurrentWeapon->get_time_between_shots();
       play_anim_component->execute_anim(AnimTypes::WEAPON_SHOOT, true);
+      m_WeaponStateCtx.ShootTimeBeforeIdle = MAX_SHOOT_STATE_TIME;
     }
       
     // Check whether we pressed the fire key (manual), we don't check for wants_to_shoot_weapon() because it's one frame-state and not a persistent state
@@ -675,10 +681,10 @@ void WeaponManager::_shoot_weapon(double delta)
     {
       m_TimeBetweenShots = m_CurrentWeapon->get_time_between_shots();
       play_anim_component->execute_anim(AnimTypes::WEAPON_SHOOT, true);
+      m_WeaponStateCtx.ShootTimeBeforeIdle = MAX_SHOOT_STATE_TIME;
     }
       
     
-    m_WeaponStateCtx.ShootTimeBeforeIdle = MAX_SHOOT_STATE_TIME;
   }
     
 

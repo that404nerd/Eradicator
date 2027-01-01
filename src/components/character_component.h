@@ -17,6 +17,8 @@ class MovementManager;
 class MovementStateMachine;
 class WeaponManager;
 class WeaponStateMachine;
+class HealthComponent;
+class AudioManager;
 
 using namespace godot;
 
@@ -57,6 +59,8 @@ private:
   GD_DEFINE_PROPERTY(WeaponManager*, weapon_manager, nullptr);
   GD_DEFINE_PROPERTY(WeaponStateMachine*, weapon_state_machine, nullptr);
   GD_DEFINE_PROPERTY(InputCommandSystem*, input_command_system, nullptr);
+  GD_DEFINE_PROPERTY(HealthComponent*, health_component, nullptr);
+  GD_DEFINE_PROPERTY(AudioManager*, audio_manager, nullptr);
 
   GD_DEFINE_PROPERTY(Node3D*, character_head, nullptr);
   GD_DEFINE_PROPERTY(Marker3D*, character_marker, nullptr);

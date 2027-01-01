@@ -9,7 +9,7 @@
 #include "../components/ammo_component.h"
 #include "../components/ai/ai_character_component.h"
 #include "../components/ai/vision_component.h"
-#include "godot_cpp/core/print_string.hpp"
+#include "audio_manager.h"
 #include "weapon_manager.h"
 
 // BUG: When climbing stairs and if stopped just before climbing completely, the AI gets stuck
@@ -25,6 +25,8 @@ void AIManager::_init()
 
   m_AIBehaviourProps = ai_character_component->get_ai_behaviour_props();
   m_BlackboardInst = ai_character_component->get_bt_player_inst()->get_blackboard();
+
+  m_AudioManager = ai_character_component->get_audio_manager();
 
   m_Target = Object::cast_to<Player>(get_tree()->get_first_node_in_group("player"));
   env_query3d->connect("query_finished", Callable(this, "_on_query_finished"));
@@ -43,6 +45,7 @@ void AIManager::_init()
   nav_agent_3d->connect("velocity_computed", Callable(this, "_on_velocity_computed"));
   health_component->connect("death", Callable(this, "_on_health_finished"));
 
+  m_BlackboardInst->set_var("IsAmmoFinished", false);
   m_BlackboardInst->set_var("NeedsToReload", false);
 }
 
@@ -113,12 +116,16 @@ void AIManager::_update(double delta)
     ai_vision_component->_update(delta);
 
   input_cmd_system->_clear_commands();
+
+
 }
 
 void AIManager::_physics_update(double delta)
 {
   if(!m_IsAlive)
+  {
     return;
+  }
 
   MoveCommand& move_cmd = input_cmd_system->get_move_command();
 
@@ -193,22 +200,22 @@ void AIManager::_on_ammo_finished(bool isMagEmpty)
   m_BlackboardInst->set_var("NeedsToReload", true);
 
   // This doesn't check the current ammo since the signal is triggered when the current ammo is 0 and isMagEmpty is checked for true/false right here
-  m_BlackboardInst->set_var("IsAmmoEmpty", isMagEmpty);
+  m_BlackboardInst->set_var("IsAmmoFinished", isMagEmpty);
 
 }
 
 void AIManager::_blend_sprint_state(double delta)
 {
-  Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
-  Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
-  anim_tree->set("parameters/LowerBodyStateMachine/Run/blend_position", dir);
+  // Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
+  // Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
+  // anim_tree->set("parameters/LowerBodyStateMachine/Run/blend_position", dir);
 }
 
 void AIManager::_blend_walk_state(double delta)
 {
-  Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
-  Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
-  anim_tree->set("parameters/Patrol/blend_position", dir);
+  // Vector3 aiDir = m_BlackboardInst->get_var("AIDirection", Vector3(0.0f, 0.0f, 0.0f));
+  // Vector2 dir = Vector2(aiDir.x, aiDir.z).normalized();
+  // anim_tree->set("parameters/Patrol/blend_position", dir);
 }
 
 void AIManager::_idle(double delta)
@@ -402,4 +409,9 @@ void AIManager::_death()
   ai_character_component->get_default_collision_shape()->set_disabled(true);
 
   ragdoll_simulator->physical_bones_start_simulation();
+
+  if(m_AudioManager)
+  {
+    m_AudioManager->get_footsteps_player()->stop();
+  }
 }

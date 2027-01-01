@@ -1,0 +1,38 @@
+[gd_resource type="Weapon" format=3 uid="uid://dv5ert82y21l7"]
+
+[ext_resource type="PackedScene" uid="uid://beolpb36xthnb" path="res://assets/decals/bullet_decal.tscn" id="1_pvvbq"]
+
+[sub_resource type="Curve" id="Curve_2ln5x"]
+_limits = [0.0, 25.0, 0.0, 200.0]
+_data = [Vector2(0, 25), 0.0, 0.0, 0, 0, Vector2(200, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[resource]
+weaponName = "Rifle"
+totalAmmoCount = 180
+magAmmoCount = 30
+weaponFOV = 55.0
+weaponVerticalPush = 0.0
+weapon_type = 2
+damage_curve = SubResource("Curve_2ln5x")
+weaponDecalResource = ExtResource("1_pvvbq")
+time_between_shots = 0.6
+hold_max_time = 0.0
+slide_armature_tilt_ang_freq = 9.0
+slide_armature_tilt_damping_ratio = 0.4
+slide_armature_tilt_end_ang_freq = 7.0
+jump_armature_weapon_rise_pos = Vector3(0, 0, 0)
+jump_armature_weapon_rise_ang_freq = 0.0
+jump_armature_weapon_rise_damping_ratio = 0.0
+jump_armature_weapon_rot_ang_freq = 0.0
+jump_armature_weapon_rot_damping_ratio = 0.0
+recoilMultiplier = 0.0
+recoil_ang_freq = 0.0
+recoil_damping_ratio = 0.0
+weaponReloadRootBoneName = "IK_Hand_Cntrl_R"
+magEnteredTimestamp = 1.0
+reloadShakeSpeedMultiplier = 0.2
+idle_weapon_bob_freq = 0.5
+idle_weapon_bob_amp = 0.02
+weapon_bob_freq = 1.0
+weapon_bob_amp = 0.04

@@ -26,10 +26,13 @@ public:
   void _process(double delta) override;
   void _physics_process(double delta) override;
 
+  void _on_player_death();
 
 private:
   Vector2 m_InputDir {};
   InputCommandSystem* m_InputCmdSystem { nullptr };
+
+  HealthComponent* m_HealthComp { nullptr };
 
   GD_DEFINE_PROPERTY(WeaponEffects*, weapon_effects_component, nullptr);
   GD_DEFINE_PROPERTY(Camera3D*, player_camera, nullptr);

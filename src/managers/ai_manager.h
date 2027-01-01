@@ -11,6 +11,7 @@
 #include "godot_cpp/classes/physical_bone_simulator3d.hpp"
 #include "godot_cpp/classes/physical_bone3d.hpp"
 #include "godot_cpp/classes/two_bone_ik3d.hpp"
+#include "godot_cpp/classes/physics_shape_query_parameters3d.hpp"
 
 #include "blackboard/blackboard.h"
 #include "bt/tasks/bt_task.h"
@@ -25,6 +26,7 @@ class VisionComponent;
 class HealthComponent;
 class InputCommandSystem;
 class AmmoComponent;
+class AudioManager;
 class Player;
 
 using namespace godot;
@@ -50,7 +52,7 @@ public:
   void _enable_shootIK(bool enabled);
 
   void _move_to_point(double delta, Vector3 pos, AIMoveStates aiMoveState);
-  
+
   BT::Status _chase(double delta, bool shouldRotate, bool toPlayer);
   BT::Status _patrol(double delta, bool shouldRotate, bool toPlayer);
 
@@ -106,6 +108,9 @@ private:
   Ref<Blackboard> m_BlackboardInst { nullptr };
 
 private:
+  int m_RandCount { 0 };
+
+  AudioManager* m_AudioManager { nullptr };
   AnimationNodeStateMachinePlayback *m_LowerBodyStateMachine { nullptr };
   AnimationNodeStateMachinePlayback *m_UpperBodyStateMachine { nullptr };
 
