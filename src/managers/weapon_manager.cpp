@@ -373,6 +373,8 @@ HitBodyData WeaponManager::_get_collision_hit_data()
   HitBodyData hitBodyData;
   hitBodyData.hitBody = Object::cast_to<Node3D>(m_Result["collider"]);
 
+  if(!hitBodyData.hitBody) return {};
+
   if(hitBodyData.hitBody->get_class() == Player::get_class_static())
   {
     hitBodyData.hitBodyType = HitBodyType::PLAYER;
@@ -400,6 +402,9 @@ void WeaponManager::_generate_decal()
   for(int i = 1; i <= m_CurrentWeapon->get_noOfProjectilesAtSameTime(); i++)
   {
     _calculate_ray_intersection();
+
+    if(!_get_collision_hit_data().hitBody) return;
+
     hitBodyData = _get_collision_hit_data();
 
     m_DecalSpawner->_generate_decal(m_Result, m_CurrentWeapon, hitBodyData); 

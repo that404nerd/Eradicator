@@ -1,8 +1,5 @@
 #pragma once
 
-#include <godot_cpp/godot.hpp>
-#include <godot_cpp/classes/property_tweener.hpp>
-
 #include "state.h"
 
 class InputCommandSystem;
@@ -11,8 +8,6 @@ class MovementStateMachine;
 struct MoveCommand;
 struct MovementStateData;
 enum class MovementStates;
-
-using namespace godot;
 
 // This struct contains data that is persistent and depends on the state of the character
 struct MovementStateCtx
@@ -70,7 +65,6 @@ public:
   IdleMovementState(const MovementStateData& movementStateMachine);
 
   void _enter() override;
-  void _handle_input(const Ref<InputEvent>& event) override;
   void _physics_update(double delta) override;
   void _exit() override;
 };
@@ -80,7 +74,6 @@ public:
   WalkMovementState(const MovementStateData& movementStateMachine);
 
   void _enter() override;
-  void _handle_input(const Ref<InputEvent>& event) override;
   void _physics_update(double delta) override;
   void _exit() override;
 };
@@ -90,7 +83,6 @@ public:
   SprintMovementState(const MovementStateData& movementStateMachine);
 
   void _enter() override;
-  void _handle_input(const Ref<InputEvent>& event) override;
   void _physics_update(double delta) override;
   void _exit() override;
 };
@@ -100,7 +92,6 @@ public:
   JumpMovementState(const MovementStateData& movementStateMachine);
 
   void _enter() override;
-  void _handle_input(const Ref<InputEvent>& event) override;
   void _physics_update(double delta) override;
   void _exit() override;
 
@@ -111,7 +102,6 @@ public:
   FallMovementState(const MovementStateData& movementStateMachine);
 
   void _enter() override;
-  void _handle_input(const Ref<InputEvent>& event) override;
   void _physics_update(double delta) override;
   void _exit() override;
 
@@ -122,7 +112,6 @@ public:
   CrouchMovementState(const MovementStateData& movementStateMachine);
 
   void _enter() override;
-  void _handle_input(const Ref<InputEvent>& event) override;
   void _physics_update(double delta) override;
   void _exit() override;
 
@@ -133,7 +122,6 @@ public:
   SlideMovementState(const MovementStateData& movementStateMachine);
 
   void _enter() override;
-  void _handle_input(const Ref<InputEvent>& event) override;
   void _physics_update(double delta) override;
   void _exit() override;
 
@@ -144,7 +132,6 @@ public:
   DashMovementState(const MovementStateData& movementStateMachine);
 
   void _enter() override;
-  void _handle_input(const Ref<InputEvent>& event) override;
   void _physics_update(double delta) override;
   void _exit() override;
 };

@@ -64,8 +64,6 @@ void MovementManager::_update(double delta)
   m_MovementStateCtx.CharacterHeadPos = m_CharacterHead->get_position();
   m_MovementStateCtx.IsCrouchRayCastColliding = character_component->get_crouch_raycast()->is_colliding();
 
-  input_command_system->build_move_command(character_component);
-  input_command_system->_clear_commands();
 }
 
 void MovementManager::_physics_update(double delta)
@@ -91,6 +89,7 @@ void MovementManager::_physics_update(double delta)
     character_component->_update_velocity();
   }
   
+  input_command_system->build_move_command(character_component);
 }
 
 ///////////////////////////////////////////////////////////////////////
@@ -101,7 +100,6 @@ void MovementManager::_idle(double delta)
 {
   if(!character_component->is_on_floor())
     return;
-
 
   m_MovementStateCtx.DidLandOnGround = false;
 

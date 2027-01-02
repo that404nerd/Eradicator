@@ -127,6 +127,8 @@ emission_angle_enabled = true
 [node name="SlideAudio" type="AudioStreamPlayer3D" parent="Audio" unique_id=844765356]
 stream = ExtResource("5_d2wvv")
 
+[node name="InputComponent" type="InputComponent" parent="." unique_id=1295549383]
+
 [node name="WeaponComponent" type="WeaponComponent" parent="." unique_id=1645035038]
 weapon_resource_list = Dictionary[Weapon, PackedScene]({
 ExtResource("4_ur7pv"): ExtResource("5_y4r1p"),
@@ -149,20 +151,21 @@ character_component = NodePath("..")
 health_component = NodePath("../HealthComponent")
 hold_point_node = NodePath("../CameraController/PlayerHead/WeaponActionsEffectHolder/PlayerCamera/WeaponHoldPoint")
 
-[node name="WeaponEffectsComponent" type="WeaponEffectsComponent" parent="." unique_id=1490228143 node_paths=PackedStringArray("hold_point_node", "weapon_actions_effect_holder", "movement_manager", "input_command_system", "weapon_manager", "player", "weapon_component")]
+[node name="WeaponEffectsComponent" type="WeaponEffectsComponent" parent="." unique_id=1490228143 node_paths=PackedStringArray("player", "movement_manager", "weapon_manager", "weapon_component", "input_command_system", "hold_point_node", "weapon_actions_effect_holder")]
+player = NodePath("..")
+movement_manager = NodePath("../MovementManager")
+weapon_manager = NodePath("../WeaponManager")
+weapon_component = NodePath("../WeaponComponent")
+input_command_system = NodePath("../InputComponent")
 hold_point_node = NodePath("../CameraController/PlayerHead/WeaponActionsEffectHolder/PlayerCamera/WeaponHoldPoint")
 weapon_actions_effect_holder = NodePath("../CameraController/PlayerHead/WeaponActionsEffectHolder")
-movement_manager = NodePath("../MovementManager")
-input_command_system = NodePath("../InputComponent")
-weapon_manager = NodePath("../WeaponManager")
-player = NodePath("..")
-weapon_component = NodePath("../WeaponComponent")
+enable_weapon_sway_effect = false
+enable_weapon_jump_effect = false
+enable_weapon_slide_effect = false
 
 [node name="MovementManager" type="MovementManager" parent="." unique_id=1615799341 node_paths=PackedStringArray("character_component", "input_command_system")]
 character_component = NodePath("..")
 input_command_system = NodePath("../InputComponent")
-
-[node name="InputComponent" type="InputComponent" parent="." unique_id=1295549383]
 
 [node name="MovementStateMachine" type="MovementStateMachine" parent="." unique_id=1412789278 node_paths=PackedStringArray("character_component", "movement_manager")]
 character_component = NodePath("..")

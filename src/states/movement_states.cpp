@@ -3,7 +3,6 @@
 #include "../state_machines/movement_state_machine.h"
 #include "../managers/movement_manager.h"
 #include "../components/character_component.h"
-#include "../singletons/event_bus.h"
 #include "../systems/input_command_system.h"
 
 BaseMovementState::BaseMovementState(MovementStates movementState, const MovementStateData& movementStateData)
@@ -11,17 +10,10 @@ BaseMovementState::BaseMovementState(MovementStates movementState, const Movemen
       m_MovementManager(movementStateData.MovementManagerInst), m_InputCmdSystem(m_MovementManager->get_input_command_system()),
       m_MoveCmd(m_InputCmdSystem->get_move_command()), m_MovementStateCtx(m_MovementManager->get_movement_state_ctx())
 {
-  if(!m_MovementManager || !m_MovementStateMachine)
-  {
-    print_error("[Movement State]: Movement Manager or Movement State Machine is null");
-    return;
-  }
 
-  if(!m_InputCmdSystem)
-  {
-    print_error("[Movement State]: Input Command System is null");
-    return;
-  }
+  ERR_FAIL_NULL_MSG(m_MovementManager, "Movement States: Movement Manager is null!");
+  ERR_FAIL_NULL_MSG(m_MovementStateMachine, "Movement States: Movement State Machine is null!");
+  ERR_FAIL_NULL_MSG(m_InputCmdSystem, "Movement States: Input Command System is null!");
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -35,8 +27,12 @@ void IdleMovementState::_enter()
 { 
 }
 
-void IdleMovementState::_handle_input(const Ref<InputEvent>& event) 
+void IdleMovementState::_physics_update(double delta) 
 {
+  m_MovementManager->_idle(delta);
+
+  Vector3 char_vel = m_MoveCmd.CharacterVelocity;
+
   if(m_MoveCmd.WantsToJump) {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::JUMP));
   }
@@ -45,14 +41,6 @@ void IdleMovementState::_handle_input(const Ref<InputEvent>& event)
   {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::CROUCH));
   }
-
-}
-
-void IdleMovementState::_physics_update(double delta) 
-{
-  m_MovementManager->_idle(delta);
-
-  Vector3 char_vel = m_MoveCmd.CharacterVelocity;
   
   if(m_MoveCmd.WantsToSprint) {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::SPRINT));
@@ -85,8 +73,12 @@ void WalkMovementState::_enter()
 { 
 }
 
-void WalkMovementState::_handle_input(const Ref<InputEvent>& event) 
+void WalkMovementState::_physics_update(double delta) 
 {
+  Vector3 char_vel = m_MoveCmd.CharacterVelocity;
+
+  m_MovementManager->_walk(delta);
+
   if(m_MoveCmd.WantsToJump) {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::JUMP));
   }
@@ -95,14 +87,6 @@ void WalkMovementState::_handle_input(const Ref<InputEvent>& event)
   {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::CROUCH));
   }
-
-}
-
-void WalkMovementState::_physics_update(double delta) 
-{
-  Vector3 char_vel = m_MoveCmd.CharacterVelocity;
-
-  m_MovementManager->_walk(delta);
 
   if(m_MoveCmd.WantsToIdle)
   {
@@ -137,30 +121,25 @@ void SprintMovementState::_enter()
 { 
 }
 
-void SprintMovementState::_handle_input(const Ref<InputEvent>& event) 
+void SprintMovementState::_physics_update(double delta) 
 {
+  Vector3 characterVel = m_MoveCmd.CharacterVelocity;
+
+  m_MovementManager->_sprint(delta);
+
   if(m_MoveCmd.WantsToJump) {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::JUMP));
   }
   
   if(m_MoveCmd.WantsToCrouch)
   {
-
     if(m_MoveCmd.CharacterVelocity.length() > (m_MovementStateCtx.CharacterSprintSpeed * 0.85f))
     {
       m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::SLIDE));
     } else {
       m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::CROUCH));
     }
-
   }
-}
-
-void SprintMovementState::_physics_update(double delta) 
-{
-  m_MovementManager->_sprint(delta);
-  
-  Vector3 characterVel = m_MoveCmd.CharacterVelocity;
 
   if(m_MoveCmd.WantsToIdle) {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::IDLE));
@@ -187,10 +166,6 @@ JumpMovementState::JumpMovementState(const MovementStateData& movementStateData)
 void JumpMovementState::_enter()
 { 
   m_MovementManager->_jump();
-}
-
-void JumpMovementState::_handle_input(const Ref<InputEvent>& event) 
-{
 }
 
 void JumpMovementState::_physics_update(double delta) 
@@ -225,11 +200,6 @@ void FallMovementState::_enter()
 { 
 }
 
-void FallMovementState::_handle_input(const Ref<InputEvent>& event) 
-{
-
-}
-
 void FallMovementState::_physics_update(double delta) 
 {
   m_MovementManager->_fall(delta);
@@ -257,9 +227,13 @@ void CrouchMovementState::_enter()
   m_MovementManager->_on_crouch_start();
 }
 
-void CrouchMovementState::_handle_input(const Ref<InputEvent>& event) 
+void CrouchMovementState::_physics_update(double delta) 
 {
-  if (m_MoveCmd.WantsToCrouch && !m_MovementStateCtx.IsCrouchRayCastColliding) {
+  m_MovementManager->_crouch(delta);
+  
+  Vector3 characterVel = m_MoveCmd.CharacterVelocity;
+
+  if(m_MoveCmd.WantsToCrouch && !m_MovementStateCtx.IsCrouchRayCastColliding) {
     m_MovementManager->_on_crouch_finished();
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::IDLE));
   }
@@ -268,19 +242,6 @@ void CrouchMovementState::_handle_input(const Ref<InputEvent>& event)
   {
     m_MovementManager->_on_crouch_finished();
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::JUMP));
-  }
-}
-
-
-void CrouchMovementState::_physics_update(double delta) 
-{
-  m_MovementManager->_crouch(delta);
-
-  Vector3 characterVel = m_MoveCmd.CharacterVelocity;
-
-  if(m_MovementStateMachine->get_prev_state() == static_cast<int>(MovementStates::FALL))
-  {
-    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::CROUCH));
   }
 
   if(characterVel.y < m_MovementStateCtx.FallThreshold || !m_MoveCmd.IsOnFloor) 
@@ -305,19 +266,18 @@ void SlideMovementState::_enter()
   m_MovementManager->_on_slide_start(); 
 }
 
-void SlideMovementState::_handle_input(const Ref<InputEvent>& event) 
-{
-  if(m_MoveCmd.WantsToJump && !m_MovementStateCtx.IsCrouchRayCastColliding) {
-    m_MovementManager->_on_slide_finished();
-    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::JUMP));
-  }
-}
-
 void SlideMovementState::_physics_update(double delta) 
 {
   Vector3 characterVel = m_MoveCmd.CharacterVelocity;
-
+  
   m_MovementManager->_slide(delta);
+
+  if(m_MoveCmd.WantsToJump) {
+    if(m_MovementStateCtx.IsCrouchRayCastColliding) return;
+
+    m_MovementManager->_on_slide_finished();
+    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::JUMP));
+  }
 
   if(m_MovementStateCtx.SlideTimer <= 0.0f) {
     if(m_MovementStateCtx.IsCrouchRayCastColliding)
@@ -350,10 +310,6 @@ DashMovementState::DashMovementState(const MovementStateData& movementStateData)
 
 void DashMovementState::_enter()
 { 
-}
-
-void DashMovementState::_handle_input(const Ref<InputEvent>& event) 
-{
 }
 
 void DashMovementState::_physics_update(double delta) 

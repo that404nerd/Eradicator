@@ -11,7 +11,7 @@ public:
   State(int stateID) : m_StateId(stateID) {};
 
   virtual void _enter() = 0;
-  virtual void _handle_input(const Ref<InputEvent>& event) = 0;
+  virtual void _handle_input(const Ref<InputEvent>& event) {};
   virtual void _physics_update(double delta) {};
   virtual void _update(double delta) {};
 

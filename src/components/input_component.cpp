@@ -17,9 +17,6 @@ void InputComponent::_input(const Ref<InputEvent>& event)
 {
   Ref<InputEventMouseMotion> mouseEvent = event;
 
-  m_MoveCmd.WantsToCrouch = Input::get_singleton()->is_action_just_pressed("crouch");
-  m_MoveCmd.WantsToJump = Input::get_singleton()->is_action_just_pressed("jump");
-
   m_DidPress = Input::get_singleton()->is_action_just_pressed("shoot_weapon");
   m_WeaponCmd.WantsToReleaseShoot = Input::get_singleton()->is_action_just_released("shoot_weapon");
 
@@ -40,19 +37,30 @@ void InputComponent::_input(const Ref<InputEvent>& event)
       m_WeaponCmd.WantsToSwitchWeapon = true;
       set_weapon_idx(i);
     }
-
   }
+
 }
 
 void InputComponent::build_move_command(CharacterComponent *character_comp)
 {
+  /*
+    NOTE: Depending on where this function is run i.e either _update() or _physics_update(), the movement states must query these variables in that function as well.
+    For example, if this function is called in the _update() of MovementManager then you must query the variables of the MoveCommand in the _update() of that particular State class.
+    The same applies to the _physics_update().
+
+    Another thing is that we are querying inputs in this function instead of the _input() because if we don't, 
+    the inputs don't sync and jumping, crouching work sometimes and don't work sometimes.
+  */
+
   m_MoveCmd = {
     .CharacterWishDir = character_comp->get_wish_dir(),
     .CharacterVelocity = character_comp->get_velocity(),
     .InputDir = Input::get_singleton()->get_vector("left", "right", "forward", "back").normalized(),
     .IsOnFloor = character_comp->is_on_floor(),
     .WantsToSprint = (m_MoveCmd.InputDir != Vector2(0.0f, 0.0f)),
-    .WantsToIdle = (m_MoveCmd.InputDir == Vector2(0.0f, 0.0f))
+    .WantsToIdle = (m_MoveCmd.InputDir == Vector2(0.0f, 0.0f)),
+    .WantsToJump = Input::get_singleton()->is_action_just_pressed("jump"),
+    .WantsToCrouch = Input::get_singleton()->is_action_just_pressed("crouch")
   };
 }
 
