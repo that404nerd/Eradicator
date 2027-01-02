@@ -49,7 +49,7 @@ crouch_damping_ratio = 0.8
 slide_timer = 1.3
 slide_ang_freq = 30.0
 slide_damping_ratio = 0.5
-max_air_move_speed = 12.0
+max_air_move_speed = 8.0
 air_control_factor = 100.0
 ground_accel = 80.0
 ground_decel = 90.0
@@ -159,9 +159,6 @@ weapon_component = NodePath("../WeaponComponent")
 input_command_system = NodePath("../InputComponent")
 hold_point_node = NodePath("../CameraController/PlayerHead/WeaponActionsEffectHolder/PlayerCamera/WeaponHoldPoint")
 weapon_actions_effect_holder = NodePath("../CameraController/PlayerHead/WeaponActionsEffectHolder")
-enable_weapon_sway_effect = false
-enable_weapon_jump_effect = false
-enable_weapon_slide_effect = false
 
 [node name="MovementManager" type="MovementManager" parent="." unique_id=1615799341 node_paths=PackedStringArray("character_component", "input_command_system")]
 character_component = NodePath("..")

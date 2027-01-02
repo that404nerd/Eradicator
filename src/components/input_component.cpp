@@ -49,7 +49,7 @@ void InputComponent::build_move_command(CharacterComponent *character_comp)
     The same applies to the _physics_update().
 
     Another thing is that we are querying inputs in this function instead of the _input() because if we don't, 
-    the inputs don't sync and jumping, crouching work sometimes and don't work sometimes.
+    the inputs don't sync and jumping, crouching work sometimes and doesn't work sometimes.
   */
 
   m_MoveCmd = {

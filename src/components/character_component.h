@@ -69,6 +69,7 @@ private:
   GD_DEFINE_PROPERTY(RayCast3D*, stairs_ahead_raycast, nullptr);
   GD_DEFINE_PROPERTY(CollisionShape3D*, default_collision_shape, nullptr);
 
+  GD_DEFINE_PROPERTY(float, max_speed, 20.0f);
   GD_DEFINE_PROPERTY(float, crouch_speed, 3.0f);
   GD_DEFINE_PROPERTY(float, walk_speed, 10.0f);
   GD_DEFINE_PROPERTY(float, sprint_speed, 10.0f);
@@ -84,8 +85,8 @@ private:
   GD_DEFINE_PROPERTY(float, slide_timer, 2.0f);
 
   GD_DEFINE_PROPERTY(float, jump_height, 10.0f);
-  GD_DEFINE_PROPERTY(float, air_control_factor, 10.0f);
   GD_DEFINE_PROPERTY(float, down_gravity, 15.0f);
+  GD_DEFINE_PROPERTY(float, fall_threshold, 0.0f);
 
   GD_DEFINE_PROPERTY(float, max_air_move_speed, 10.0f);
 

@@ -145,7 +145,7 @@ void SprintMovementState::_physics_update(double delta)
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::IDLE));
   }
 
-  if(characterVel.y < m_MovementStateCtx.FallThreshold || !m_MoveCmd.IsOnFloor) {
+  if(characterVel.y < m_MovementStateCtx.FallThreshold && !m_MoveCmd.IsOnFloor) {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
   }
 }
@@ -172,15 +172,10 @@ void JumpMovementState::_physics_update(double delta)
 {
   Vector3 characterVel = m_MoveCmd.CharacterVelocity;
 
-  if(m_MovementStateCtx.IsOnFloor)
+  if(!m_MoveCmd.IsOnFloor && characterVel.y < m_MovementStateCtx.FallThreshold)
   {
-    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::IDLE));
+    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
   }
-
-  // if(characterVel.y < m_MovementStateCtx.FallThreshold)
-  // {
-  //   m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
-  // }
 }
 
 
@@ -244,7 +239,7 @@ void CrouchMovementState::_physics_update(double delta)
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::JUMP));
   }
 
-  if(characterVel.y < m_MovementStateCtx.FallThreshold || !m_MoveCmd.IsOnFloor) 
+  if(characterVel.y < m_MovementStateCtx.FallThreshold && !m_MoveCmd.IsOnFloor) 
   {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
   }
@@ -272,33 +267,28 @@ void SlideMovementState::_physics_update(double delta)
   
   m_MovementManager->_slide(delta);
 
-  if(m_MoveCmd.WantsToJump) {
-    if(m_MovementStateCtx.IsCrouchRayCastColliding) return;
-
-    m_MovementManager->_on_slide_finished();
+  if(m_MoveCmd.WantsToJump && !m_MovementStateCtx.IsCrouchRayCastColliding) {
     m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::JUMP));
   }
 
   if(m_MovementStateCtx.SlideTimer <= 0.0f) {
     if(m_MovementStateCtx.IsCrouchRayCastColliding)
     {
-      m_MovementManager->_on_slide_finished();
       m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::CROUCH));
     } else {
-      m_MovementManager->_on_slide_finished();
       m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::IDLE));
     }
   }
 
-  // if(characterVel.y < m_MovementStateCtx.FallThreshold || !m_MoveCmd.IsOnFloor) 
-  // {
-  //   m_MovementManager->_on_slide_finished();
-  //   m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
-  // }
+  if(characterVel.y < m_MovementStateCtx.FallThreshold && !m_MoveCmd.IsOnFloor) {
+    m_MovementStateMachine->_change_state(static_cast<int>(MovementStates::FALL));
+  }
+
 }
 
 void SlideMovementState::_exit() 
 {
+  m_MovementManager->_on_slide_finished();
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////

@@ -24,6 +24,10 @@ void MovementManager::_init()
   
   const MoveCommand& move_cmd = input_command_system->get_move_command();
   m_FinalPos = m_CharacterHead->get_position().y - character_component->get_crouch_translate();
+  
+  Vector3 charColliderPos = m_CharCollider->get_position();
+  m_MovementStateCtx.CharacterOriginalColliderYPos = charColliderPos.y;
+  m_MovementStateCtx.CharacterOriginalCapsuleHeight = m_CharColliderShape->get_height();
 
   m_StairsBelowRaycast = character_component->get_stairs_below_raycast();
   m_StairsAheadRayCast = character_component->get_stairs_ahead_raycast();
@@ -72,6 +76,7 @@ void MovementManager::_physics_update(double delta)
 
   m_MovementStateCtx.IsOnFloor = character_component->is_on_floor();
   m_MovementStateCtx.IsInRest = (character_component->get_velocity().is_zero_approx());
+  m_MovementStateCtx.FallThreshold = character_component->get_fall_threshold();
 
   if(should_use_step_handler)
   {
@@ -184,13 +189,12 @@ void MovementManager::_jump_end()
 
 void MovementManager::_fall_start()
 {
-
+  m_MovementStateCtx.IsFalling = true;
 }
 
 void MovementManager::_fall(double delta)
 {
   const MoveCommand& move_cmd = input_command_system->get_move_command();
-  m_MovementStateCtx.IsFalling = true;
 
   if(move_cmd.WantsToCrouch && m_MovementStateCtx.IsCrouchPressed == false)
   {
@@ -203,12 +207,15 @@ void MovementManager::_fall(double delta)
   float targetX = wishDir.x * character_component->get_max_air_move_speed();
   float targetZ = wishDir.z * character_component->get_max_air_move_speed();
 
-  if (wishDir.length() > 0.0f) {
-    characterVel.x = Math::move_toward(characterVel.x, targetX, (float)delta * character_component->get_air_control_factor());
-    characterVel.z = Math::move_toward(characterVel.z, targetZ, (float)delta * character_component->get_air_control_factor());
+  float projVel = characterVel.dot(wishDir);
+  float accelVel = character_component->get_max_air_move_speed() * delta;
+
+  if(projVel + accelVel > character_component->get_max_speed())
+  {
+    accelVel = character_component->get_max_speed() - projVel;
   }
 
-  character_component->set_velocity(characterVel);
+  character_component->set_velocity(characterVel + wishDir * accelVel);
 }
 
 void MovementManager::_fall_end()
@@ -225,7 +232,6 @@ void MovementManager::_set_crouch_collider()
 {
   Vector3 charColliderPos = m_CharCollider->get_position();
 
-  m_MovementStateCtx.CharacterOriginalCapsuleHeight = m_CharColliderShape->get_height();
   m_MovementStateCtx.CharacterCurrentCapsuleHeight = m_MovementStateCtx.CharacterOriginalCapsuleHeight - character_component->get_crouch_translate();
 
   charColliderPos.y = m_MovementStateCtx.CharacterCurrentCapsuleHeight / 2.0f;
@@ -239,7 +245,7 @@ void MovementManager::_set_default_collider()
   Vector3 charColliderPos = m_CharCollider->get_position();
   
   m_MovementStateCtx.CharacterCurrentCapsuleHeight = m_MovementStateCtx.CharacterOriginalCapsuleHeight;
-  charColliderPos.y = m_MovementStateCtx.CharacterCurrentCapsuleHeight / 2.0f;
+  charColliderPos.y = m_MovementStateCtx.CharacterOriginalColliderYPos;
   
   m_CharColliderShape->set_height(m_MovementStateCtx.CharacterCurrentCapsuleHeight);
   m_CharCollider->set_position(charColliderPos);
@@ -315,6 +321,7 @@ void MovementManager::_slide(double delta)
   m_DampedSpring.CalcDampedSpringMotionParams(delta, character_component->get_crouch_ang_freq(), character_component->get_crouch_damping_ratio());
   m_DampedSpring.UpdateDampedSpringMotion(characterHeadPos, m_CrouchTranslateVel, Vector3(0.0f, m_FinalPos, 0.0f));
   m_CharacterHead->set_position(characterHeadPos);
+
 
   m_MovementStateCtx.SlideTimer -= delta;
 

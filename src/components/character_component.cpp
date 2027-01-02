@@ -49,6 +49,7 @@ void CharacterComponent::_bind_methods()
   GD_BIND_CUSTOM_PROPERTY(CharacterComponent, CollisionShape3D, default_collision_shape, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   
   ADD_GROUP("Speed Settings", "");
+  GD_BIND_PROPERTY(CharacterComponent, max_speed, Variant::FLOAT);
   GD_BIND_PROPERTY(CharacterComponent, crouch_speed, Variant::FLOAT);
   GD_BIND_PROPERTY(CharacterComponent, walk_speed, Variant::FLOAT);
   GD_BIND_PROPERTY(CharacterComponent, sprint_speed, Variant::FLOAT);
@@ -58,6 +59,7 @@ void CharacterComponent::_bind_methods()
   ADD_GROUP("Jump Settings", "");
   GD_BIND_PROPERTY(CharacterComponent, jump_height, Variant::FLOAT);
   GD_BIND_PROPERTY(CharacterComponent, down_gravity, Variant::FLOAT);
+  GD_BIND_PROPERTY(CharacterComponent, fall_threshold, Variant::FLOAT);
 
   ADD_GROUP("Crouch Settings", "");
   GD_BIND_PROPERTY(CharacterComponent, crouch_translate, Variant::FLOAT);
@@ -71,7 +73,6 @@ void CharacterComponent::_bind_methods()
 
   ADD_GROUP("Air Strafe Settings", "");
   GD_BIND_PROPERTY(CharacterComponent, max_air_move_speed, Variant::FLOAT);
-  GD_BIND_PROPERTY(CharacterComponent, air_control_factor, Variant::FLOAT);
   GD_BIND_PROPERTY(CharacterComponent, mouse_sensitivity, Variant::FLOAT);
 
   ADD_GROUP("Acceleration Settings", "");
