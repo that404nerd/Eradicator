@@ -11,7 +11,7 @@
 
 class WeaponComponent;
 class InputCommandSystem;
-class WeaponEffects;
+class WeaponEffectsComponent;
 class WeaponComponent;
 class MovementManager;
 class MovementStateMachine;

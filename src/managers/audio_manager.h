@@ -10,6 +10,7 @@
 
 struct WeaponEventData;
 class MovementManager;
+class WeaponManager;
 class Weapon;
 
 using namespace godot;
@@ -22,10 +23,13 @@ public:
 
   void _process(double delta) override;
 
+  void _play_audio(WeaponEventData* wepData);
+
   void _on_weapon_equip(WeaponEventData* wepData);
   void _on_weapon_fired(WeaponEventData* wepData);
   void _on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton);
   void _on_weapon_unequip(WeaponEventData* wepData);
+
 
   void _on_jump();
   void _land_on_floor_sound();
@@ -35,10 +39,13 @@ public:
 
   void _play_footsteps_sound(double delta);
 
+  ~AudioManager();
+
 protected:
   static void _bind_methods();
 private:
   GD_DEFINE_PROPERTY(MovementManager*, movement_manager, nullptr);
+  GD_DEFINE_PROPERTY(WeaponManager*, weapon_manager, nullptr);
   GD_DEFINE_PROPERTY(AudioStreamPlayer3D*, footsteps_player, nullptr);
   GD_DEFINE_PROPERTY(AudioStreamPlayer3D*, land_on_floor_audio_player, nullptr);
   GD_DEFINE_PROPERTY(AudioStreamPlayer3D*, jump_audio_player, nullptr);

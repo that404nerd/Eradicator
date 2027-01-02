@@ -13,6 +13,7 @@
 #include "../components/character_component.h"
 #include "../components/muzzle_flash_component.h"
 #include "../components/weapon_wrapper.h"
+#include "../components/decal_spawner.h"
 #include "../singletons/event_bus.h"
 
 void WeaponManager::_init()
@@ -40,7 +41,11 @@ void WeaponManager::_init()
 
   m_WeaponEventData = memnew(WeaponEventData);
   m_AmmoComp = memnew(AmmoComponent);
+  m_DecalSpawner = memnew(DecalSpawner);
+
   add_child(m_AmmoComp);
+  add_child(m_DecalSpawner);
+
   m_WeaponSpreadRNG.instantiate();
 
   m_AmmoComp->_init_data(weapon_component->get_weapon_res_list());
@@ -216,7 +221,6 @@ void WeaponManager::_change_fov()
           m_StdMaterial = material;
 
           if(m_StdMaterial.is_valid()) {
-            m_StdMaterial->set_flag(BaseMaterial3D::FLAG_DONT_RECEIVE_SHADOWS, true);
             m_StdMaterial->set_flag(BaseMaterial3D::FLAG_USE_Z_CLIP_SCALE, true);
             m_StdMaterial->set_z_clip_scale(m_CurrentWeapon->get_weaponZClipScale());
             m_StdMaterial->set_flag(BaseMaterial3D::FLAG_USE_FOV_OVERRIDE, true);
@@ -232,7 +236,6 @@ void WeaponManager::_change_fov()
         m_StdMaterial = material;
         if(m_StdMaterial.is_valid())
         {
-          m_StdMaterial->set_flag(BaseMaterial3D::FLAG_DONT_RECEIVE_SHADOWS, true);
           m_StdMaterial->set_flag(BaseMaterial3D::FLAG_USE_Z_CLIP_SCALE, true);
           m_StdMaterial->set_z_clip_scale(m_CurrentWeapon->get_weaponZClipScale());
           m_StdMaterial->set_flag(BaseMaterial3D::FLAG_USE_FOV_OVERRIDE, true);
@@ -245,6 +248,16 @@ void WeaponManager::_change_fov()
 
 void WeaponManager::_bind_methods()
 {
+  ADD_SIGNAL(MethodInfo("weapon_equip", PropertyInfo(Variant::OBJECT, "weaponEventData")));
+
+  ADD_SIGNAL(MethodInfo("weapon_fired", PropertyInfo(Variant::OBJECT, "weaponEventData")));
+  ADD_SIGNAL(MethodInfo("weapon_reload_start", PropertyInfo(Variant::OBJECT, "weaponEventData"), PropertyInfo(Variant::OBJECT, "skeleton")));
+
+  ADD_SIGNAL(MethodInfo("weapon_switched", PropertyInfo(Variant::OBJECT, "currentWeapon"), PropertyInfo(Variant::STRING, "weaponName"), 
+                        PropertyInfo(Variant::OBJECT, "owner")));
+  ADD_SIGNAL(MethodInfo("weapon_unequip", PropertyInfo(Variant::OBJECT, "weaponEventData")));
+
+
   ClassDB::bind_method(D_METHOD("_on_weapon_anim_started", "anim_name"), &WeaponManager::_on_weapon_anim_started);
   ClassDB::bind_method(D_METHOD("_on_weapon_anim_finished", "anim_name"), &WeaponManager::_on_weapon_anim_finished);
   ClassDB::bind_method(D_METHOD("_on_viewport_size_changed"), &WeaponManager::_on_viewport_size_changed);
@@ -355,125 +368,50 @@ void WeaponManager::_calculate_ray_intersection()
   m_Result = m_SpaceState->intersect_ray(hitQuery);
 }
 
+HitBodyData WeaponManager::_get_collision_hit_data()
+{
+  HitBodyData hitBodyData;
+  hitBodyData.hitBody = Object::cast_to<Node3D>(m_Result["collider"]);
+
+  if(hitBodyData.hitBody->get_class() == Player::get_class_static())
+  {
+    hitBodyData.hitBodyType = HitBodyType::PLAYER;
+    hitBodyData.hitBoxComp = m_PlayerInst->get_player_hitbox();
+
+  } else if(hitBodyData.hitBody->get_class() == PhysicalBoneHitbox::get_class_static())
+  {
+    hitBodyData.hitBodyType = HitBodyType::AI;
+
+    PhysicalBoneHitbox* physicalHitbox = Object::cast_to<PhysicalBoneHitbox>(hitBodyData.hitBody);
+    hitBodyData.hitBoxComp = Object::cast_to<HitBoxComponent>(physicalHitbox->get_boneHitBox());
+
+  } else {
+    hitBodyData.hitBodyType = HitBodyType::OTHER;
+  }
+
+
+  return hitBodyData;
+}
+
 void WeaponManager::_generate_decal()
 {
-  CollisionObject3D* colliderBody = nullptr;
-  Node3D* hitBody = nullptr;
+  HitBodyData hitBodyData;
 
   for(int i = 1; i <= m_CurrentWeapon->get_noOfProjectilesAtSameTime(); i++)
   {
     _calculate_ray_intersection();
-    if(!m_Result.is_empty())
+    hitBodyData = _get_collision_hit_data();
+
+    m_DecalSpawner->_generate_decal(m_Result, m_CurrentWeapon, hitBodyData); 
+
+    if(hitBodyData.hitBody && hitBodyData.hitBodyType != HitBodyType::OTHER)
     {
-      if(!m_DecalScene.is_valid())
-      {
-        print_error(m_CurrentWeapon->get_name(), " has no decal scene!");
-        return;
-      }
-
-      m_BulletDecalInstNode = m_DecalScene->instantiate();
-      m_BulletDecalNode = Object::cast_to<Decal>(m_BulletDecalInstNode);
-
-      if(m_Result["collider"])
-      {
-        colliderBody = Object::cast_to<CollisionObject3D>(m_Result["collider"]);
-        hitBody = Object::cast_to<Node3D>(m_Result["collider"]);
-
-        Vector3 decalPos = m_Result["position"];
-
-        if(colliderBody)
-          colliderBody->add_child(m_BulletDecalNode);
-        else
-          print_error("Collider body is null! Either a CSG or collider doesn't exist, can't place decal!");
-      }  
-    }
-
-
-    if(colliderBody)
-    {
-      m_HitPos = Vector3(m_Result["position"]);
-      
-      // Only add decals on walls and environment instead of enemy/player.
-      if(hitBody && !(hitBody->get_owner()->is_in_group("enemies") || hitBody->get_owner()->is_in_group("player")))
-      {
-        m_BulletDecalNode->set_global_position(m_HitPos);
-        m_BulletDecalNode->look_at(m_BulletDecalNode->get_global_transform().origin + m_Result["normal"], Vector3(0.0f, 1.0f, 0.0f));
-        m_BulletDecalNode->rotate_object_local(Vector3(1.0f, 0.0f, 0.0f), 90.0f);
-      }
-    }
-
-    // TODO: Right now this only cares about the enemy or player which is fine but later on we might want other rigid bodies like barrels or explosives to take damage as well!
-    // TODO2: Also this is a string comparison, need to change that
-    if(hitBody && (hitBody->get_class() == PhysicalBoneHitbox::get_class_static() || hitBody->get_class() == Player::get_class_static()))
-    {
-      m_HitBodies.append(hitBody);
+      m_HitBodies.push_back(hitBodyData);
     }
   }
 
-  float total_damage = 0.0f;
-  HitBoxComponent* hitBoxComp = nullptr;
-  Node3D* hitEntity = nullptr;
+  _apply_damage();
 
-  Node* finalHitEntity = nullptr;
-
-  {
-    // The hitBodies array allows us to only apply damage to the collided PhysicalBoneHitboxes instead of trying to apply damage to all the bodies that aren't just hitboxes
-    for(int i = 0; i < m_HitBodies.size(); i++)
-    {
-      hitEntity = Object::cast_to<Node3D>(m_HitBodies[i]);
-
-      if(!hitEntity) break;
-
-      // This is the most cursed code I've written in this whole project. This needs a big change if I need environmental weapons (like say explosive tanks) but for now its fine
-      // this checks if the hitEntity is a player since the player has a single collision capsule unlike the enemy which has one for each limb
-      if(hitEntity == m_PlayerInst)
-      {
-        hitBoxComp = m_PlayerInst->get_player_hitbox();
-
-        m_RayEnd = hitEntity->get_global_position();
-        finalHitEntity = hitEntity;
-
-      } else {
-
-        if(hitEntity->get_class() == PhysicalBoneHitbox::get_class_static())
-        {
-          PhysicalBoneHitbox* physicalHitbox = Object::cast_to<PhysicalBoneHitbox>(hitEntity);
-          hitBoxComp = Object::cast_to<HitBoxComponent>(physicalHitbox->get_boneHitBox());
-
-          m_RayEnd = hitEntity->get_global_position();
-
-          finalHitEntity = hitEntity->get_owner();
-        }
-
-      }
-
-      m_DamageFromWeapon = m_DamageCurve->sample((m_RayEnd - m_WeaponMuzzleMarker->get_global_position()).length());
-      m_DamageList.push_back(DamageData {
-        .damageFromWeapon = m_DamageFromWeapon,
-        .hitBoxComp = hitBoxComp 
-      });
-      
-    }
-  }
-  
-  if(hitBoxComp)
-  {
-    for(size_t i = 0; i < m_DamageList.size(); i++)
-    {
-      total_damage += (m_DamageList[i].damageFromWeapon * m_DamageList[i].hitBoxComp->get_damage_multiplier());
-    }
-  
-    total_damage /= m_DamageList.size();
-    
-    // NOTE: This is a temporary hack to make the enemies not kill each other!!!
-    if(get_owner()->get_class() == AICharacterComponent::get_class_static() && 
-       hitEntity->get_class() == PhysicalBoneHitbox::get_class_static())
-      return;
-
-    hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitEntity);
-  }
-
-  m_HitBodies.clear();
 }
 
 void WeaponManager::_apply_damage()
@@ -486,6 +424,38 @@ void WeaponManager::_apply_damage()
     Min value - the origin's starting value on y-axis
     Max value - the max value on the y-axis (Actual damage applied by the gun)
   */
+
+  HitBodyData hitBodyData;
+  float total_damage = 0.0f;
+
+  // The hitBodies array allows us to only apply damage to the collided PhysicalBoneHitboxes instead of trying to apply damage to all the bodies that aren't just hitboxes
+  for(int i = 0; i < m_HitBodies.size(); i++)
+  {
+    hitBodyData = m_HitBodies[i];
+
+    if(!hitBodyData.hitBody) break;
+
+    m_RayEnd = hitBodyData.hitBody->get_global_position();
+
+    m_DamageFromWeapon = m_DamageCurve->sample((m_RayEnd - m_WeaponMuzzleMarker->get_global_position()).length());
+    m_DamageList.append(m_DamageFromWeapon);
+    
+  }
+  
+  if(hitBodyData.hitBoxComp)
+  {
+    for(int i = 0; i < m_DamageList.size(); i++)
+    {
+      HitBoxComponent* hitBoxComp = hitBodyData.hitBoxComp;
+      total_damage += ((float)m_DamageList[i]);
+    }
+    
+    total_damage /= m_DamageList.size();
+    
+    hitBodyData.hitBoxComp->emit_signal("hitbox_collided", total_damage, get_owner(), hitBodyData.hitBody);
+  }
+
+  m_HitBodies.clear();
 
 }
 
@@ -508,7 +478,7 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
     m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::SHOOT);
     m_WeaponEventData->owner = get_owner();
 
-    EventBus::get_singleton()->emit_signal("weapon_fired", m_WeaponEventData);
+    emit_signal("weapon_fired", m_WeaponEventData);
   }
 
   if(anim_name == play_anim_component->get_anim_name(AnimTypes::WEAPON_EQUIP) && play_anim_component->has_valid_anim(AnimTypes::WEAPON_EQUIP))
@@ -521,7 +491,7 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
     m_WeaponEventData->owner = get_owner();
 
     // TODO: Make the equip anim also apply the shake to the camera
-    EventBus::get_singleton()->emit_signal("weapon_equip", m_WeaponEventData);
+    emit_signal("weapon_equip", m_WeaponEventData);
   }
 
   if(anim_name == play_anim_component->get_anim_name(AnimTypes::WEAPON_RELOAD) && play_anim_component->has_valid_anim(AnimTypes::WEAPON_RELOAD))
@@ -531,7 +501,7 @@ void WeaponManager::_on_weapon_anim_started(const StringName& anim_name)
     m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::RELOAD);
     m_WeaponEventData->owner = get_owner();
 
-    EventBus::get_singleton()->emit_signal("weapon_reload_start", m_WeaponEventData, m_Skeleton3D);
+    emit_signal("weapon_reload_start", m_WeaponEventData, m_Skeleton3D);
   }
 }
 
@@ -632,7 +602,7 @@ void WeaponManager::_unequip_weapon()
       m_WeaponEventData->audioStreamNode = m_WeaponWrapperInst->get_weapon_audio(WeaponAudioKeys::UNEQUIP);
       m_WeaponEventData->owner = get_owner();
 
-      EventBus::get_singleton()->emit_signal("weapon_unequip", m_WeaponEventData);
+      emit_signal("weapon_unequip", m_WeaponEventData);
 
       m_WeaponStateCtx.CanUnequip = true;
 
@@ -683,6 +653,7 @@ void WeaponManager::_shoot_weapon(double delta)
     if(shoot_cmd.WantsToHoldTrigger &&
       (m_WeaponStateCtx.CurrentWeaponType == Weapon::WeaponType::AUTO || m_WeaponStateCtx.CurrentWeaponType == Weapon::WeaponType::BOTH))
     {
+      // print_line("Hold trigger: Shot!");
       m_TimeBetweenShots = m_CurrentWeapon->get_time_between_shots();
       play_anim_component->execute_anim(AnimTypes::WEAPON_SHOOT, true);
       m_WeaponStateCtx.ShootTimeBeforeIdle = MAX_SHOOT_STATE_TIME;
@@ -692,6 +663,7 @@ void WeaponManager::_shoot_weapon(double delta)
     if(shoot_cmd.WantsToPressTrigger && 
       (m_WeaponStateCtx.CurrentWeaponType == Weapon::WeaponType::MANUAL || m_WeaponStateCtx.CurrentWeaponType == Weapon::WeaponType::BOTH))
     {
+      // print_line("Press trigger: Shot!");
       m_TimeBetweenShots = m_CurrentWeapon->get_time_between_shots();
       play_anim_component->execute_anim(AnimTypes::WEAPON_SHOOT, true);
       m_WeaponStateCtx.ShootTimeBeforeIdle = MAX_SHOOT_STATE_TIME;
@@ -699,8 +671,6 @@ void WeaponManager::_shoot_weapon(double delta)
       
     
   }
-    
-
 }
 
 void WeaponManager::_shoot_weapon_over()
@@ -752,7 +722,7 @@ void WeaponManager::_weapon_unequip_over()
 
   Ref<Weapon> nextWeapon = weapon_component->get_current_weapon_res();
 
-  EventBus::get_singleton()->emit_signal("weapon_switched", nextWeapon, nextWeapon->get_weaponName(), get_owner());
+  emit_signal("weapon_switched", nextWeapon, nextWeapon->get_weaponName(), get_owner());
 }
 
 

@@ -31,10 +31,12 @@ class HitBoxComponent;
 class PlayAnimComponent;
 class HealthComponent;
 class WeaponComponent;
+class HitBodyData;
 class InputCommandSystem;
 class CharacterComponent;
 class MuzzleFlashComponent;
 class WeaponWrapper;
+class DecalSpawner;
 
 using namespace godot;
 
@@ -54,11 +56,6 @@ public:
   StringName weaponName;
   AudioStreamPlayer3D* audioStreamNode;
   Node* owner;
-};
-
-struct DamageData {
-  float damageFromWeapon;
-  HitBoxComponent* hitBoxComp;
 };
 
 class WeaponManager : public Node {
@@ -99,6 +96,8 @@ public:
   void _update_weapon_data(Ref<Weapon> nextWeapon);
   
   void _calculate_ray_intersection();
+  HitBodyData _get_collision_hit_data();
+
   void _generate_decal();
   void _apply_damage();
 
@@ -135,8 +134,8 @@ private:
   WeaponStateContext m_WeaponStateCtx;
   Dictionary m_Result;
 
-  LocalVector<DamageData> m_DamageList {};
-  Array m_HitBodies {};
+  Array m_DamageList {};
+  LocalVector<HitBodyData> m_HitBodies {};
   
   Ref<StandardMaterial3D> m_StdMaterial { nullptr };
   Vector<Node3D*> m_WeaponNodes;
@@ -153,6 +152,7 @@ private:
   Player* m_PlayerInst { nullptr };
   AmmoComponent* m_AmmoComp { nullptr };
   Marker3D* m_WeaponMuzzleMarker { nullptr };
+  DecalSpawner* m_DecalSpawner { nullptr };
   Node* m_BulletDecalInstNode { nullptr };
   Decal* m_BulletDecalNode { nullptr };
   MuzzleFlashComponent* m_MuzzleComp { nullptr };

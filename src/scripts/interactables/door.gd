@@ -31,8 +31,6 @@ func _operate_door() -> void:
 		await door_tween.tween_property(self, "global_position", 
 			Vector3(original_door_pos.x - 1.6, original_door_pos.y, original_door_pos.z), 1.5).finished
 		
-		
-			
 		is_door_open = !is_door_open
 		
 	# Close the door

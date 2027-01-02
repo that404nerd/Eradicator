@@ -4,16 +4,21 @@
 #include "weapon_manager.h"
 #include "../singletons/event_bus.h"
 
+
+// Fix the audio leaks. Happens when a certain audio plays (like reload, land on floor) before the game shutdown
 void AudioManager::_ready()
 {
-  EventBus::get_singleton()->connect("weapon_equip", Callable(this, "_on_weapon_equip"));
-  EventBus::get_singleton()->connect("weapon_fired", Callable(this, "_on_weapon_fired"));
-  EventBus::get_singleton()->connect("weapon_reload_start", Callable(this, "_on_weapon_reload_start"));
-  EventBus::get_singleton()->connect("weapon_unequip", Callable(this, "_on_weapon_unequip"));
-  EventBus::get_singleton()->connect("land_on_floor", Callable(this, "_land_on_floor_sound"));
-  EventBus::get_singleton()->connect("jump", Callable(this, "_on_jump"));
-  EventBus::get_singleton()->connect("slide_start", Callable(this, "_on_slide_start"));
-  EventBus::get_singleton()->connect("slide_end", Callable(this, "_on_slide_end"));
+  if(!movement_manager || !weapon_manager) return;
+
+  weapon_manager->connect("weapon_equip", Callable(this, "_on_weapon_equip"));
+  weapon_manager->connect("weapon_fired", Callable(this, "_on_weapon_fired"));
+  weapon_manager->connect("weapon_reload_start", Callable(this, "_on_weapon_reload_start"));
+  weapon_manager->connect("weapon_unequip", Callable(this, "_on_weapon_unequip"));
+    
+  movement_manager->connect("land_on_floor", Callable(this, "_land_on_floor_sound"));
+  movement_manager->connect("jump", Callable(this, "_on_jump"));
+  movement_manager->connect("slide_start", Callable(this, "_on_slide_start"));
+  movement_manager->connect("slide_end", Callable(this, "_on_slide_end"));
 
   m_FootstepTimer = max_footsteps_timer;
 }
@@ -21,6 +26,7 @@ void AudioManager::_ready()
 void AudioManager::_bind_methods()
 {
   GD_BIND_CUSTOM_PROPERTY(AudioManager, MovementManager, movement_manager, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(AudioManager, WeaponManager, weapon_manager, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, footsteps_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, land_on_floor_audio_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
   GD_BIND_CUSTOM_PROPERTY(AudioManager, AudioStreamPlayer3D, jump_audio_player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
@@ -41,56 +47,33 @@ void AudioManager::_bind_methods()
   ClassDB::bind_method(D_METHOD("_on_slide_end"), &AudioManager::_on_slide_end);
 }
 
-void AudioManager::_on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton)
+void AudioManager::_play_audio(WeaponEventData* wepData)
 {
   m_AudioStreamNode = wepData->audioStreamNode;
-
-  if(!m_AudioStreamNode)
-  {
-    print_error(wepData->owner, ": Reload sound invalid!");
-    return;
-  }
+  
+  if(!m_AudioStreamNode) return;
 
   m_AudioStreamNode->play();
+}
+
+void AudioManager::_on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton)
+{
+  _play_audio(wepData);
 }
 
 void AudioManager::_on_weapon_equip(WeaponEventData* wepData)
 {
-  m_AudioStreamNode = wepData->audioStreamNode;
-
-  if(!m_AudioStreamNode)
-  {
-    print_error(wepData->owner, ": Equip sound invalid!");
-    return;
-  }
-
-  m_AudioStreamNode->play();
+  _play_audio(wepData);
 }
 
 void AudioManager::_on_weapon_unequip(WeaponEventData* wepData)
 {
-  m_AudioStreamNode = wepData->audioStreamNode;
-
-  if(!m_AudioStreamNode)
-  {
-    print_error(wepData->owner, ": Unequip sound invalid!");
-    return;
-  }
-
-  m_AudioStreamNode->play();
+  _play_audio(wepData);
 }
 
 void AudioManager::_on_weapon_fired(WeaponEventData* wepData)
 {
-  m_AudioStreamNode = wepData->audioStreamNode;
-
-  if(!m_AudioStreamNode)
-  {
-    print_error(wepData->owner, ": Shoot sound invalid!");
-    return;
-  }
-
-  m_AudioStreamNode->play();
+  _play_audio(wepData);
 }
 
 void AudioManager::_on_jump()
@@ -137,6 +120,8 @@ void AudioManager::_play_footsteps_sound(double delta)
     return;
   }
 
+  if(!movement_manager) return;
+
   if(m_FootstepTimer > 0.0f) m_FootstepTimer -= delta;
 
   const MovementStateCtx& movementStateCtx = movement_manager->get_movement_state_ctx();
@@ -164,10 +149,14 @@ void AudioManager::_play_footsteps_sound(double delta)
 
 void AudioManager::_process(double delta)
 {
-  if(movement_manager->IsSliding())
+  if(movement_manager && movement_manager->IsSliding())
   {
     _on_slide();
   }
 
   _play_footsteps_sound(delta);
+}
+
+AudioManager::~AudioManager()
+{
 }

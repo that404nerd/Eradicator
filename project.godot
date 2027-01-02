@@ -10,9 +10,10 @@ config_version=5
 
 [addons]
 
-csg_blockout/material_preset=2
+csg_blockout/material_preset=3
 csg_blockout/openings/add_frame=true
 csg_blockout/bake/lod=true
+csg_blockout/custom_material_path="res://assets/materials/emmisive.tres"
 
 [ambientcg]
 

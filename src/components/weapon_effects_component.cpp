@@ -5,35 +5,61 @@
 #include "character_component.h"
 #include "weapon_component.h"
 #include "character_component.h"
-#include "../singletons/event_bus.h"
 #include "../managers/weapon_manager.h"
 #include "../managers/movement_manager.h"
 
-void WeaponBobComponent::_init_data(const WeaponEffectsData& weaponEffectsData)
+
+/////////////////////// Init Functions ///////////////////////////
+void WeaponEffectsComponent::_init_bob_data()
 {
-  m_Player = weaponEffectsData.CharacterCompInst;
-  m_MovementManager = weaponEffectsData.MovementManagerInst;
-  m_CurrentWeapon = weaponEffectsData.WeaponCompInst->get_current_weapon_res();
-  m_HoldPointNode = weaponEffectsData.HoldPointNode;
-
-  if (!weaponEffectsData.WeaponCompInst || !weaponEffectsData.CharacterCompInst)
-  {
-    print_error("Character component or Weapon Component is null!");
-    return;
-  }
-
-  if (!m_CurrentWeapon.is_valid()) 
-  {
-    print_error("Current weapon is not valid!");
-    return;
-  }
-
   m_WeaponBobFreq = m_CurrentWeapon->get_weapon_bob_freq();
   m_WeaponBobAmp = m_CurrentWeapon->get_weapon_bob_amp();
   m_WeaponBobSmoothVal = m_CurrentWeapon->get_weapon_bob_smooth_val();
 }
 
-void WeaponBobComponent::_update_bob_data(Ref<Weapon> currentWeapon)
+void WeaponEffectsComponent::_init_sway_data()
+{
+  m_IdleWeaponBobFreq = m_CurrentWeapon->get_idle_weapon_bob_freq();
+  m_IdleWeaponBobAmp = m_CurrentWeapon->get_idle_weapon_bob_amp();
+  m_IdleWeaponBobSmoothVal = m_CurrentWeapon->get_idle_weapon_bob_smooth_val();
+  
+  m_WeaponSpringAngFreq = m_CurrentWeapon->get_weaponSwayAngularFreq();
+  m_WeaponSpringDampedRatio = m_CurrentWeapon->get_weaponSwayDampingRatio();
+}
+
+void WeaponEffectsComponent::_init_jump_data()
+{
+  m_JumpArmatureRiseAngFreq = m_CurrentWeapon->get_jump_armature_weapon_rise_ang_freq();
+  m_JumpArmatureRiseDampingRatio = m_CurrentWeapon->get_jump_armature_weapon_rise_damping_ratio();
+  m_JumpArmatureWeaponRotAngFreq = m_CurrentWeapon->get_jump_armature_weapon_rot_ang_freq();
+  m_JumpArmatureWeaponRotDampingRatio = m_CurrentWeapon->get_jump_armature_weapon_rot_damping_ratio();
+
+  m_JumpArmatureWeaponPos = m_CurrentWeapon->get_jump_armature_weapon_rise_pos();
+  m_JumpArmatureWeaponRot = m_CurrentWeapon->get_jump_armature_weapon_rot();
+}
+
+void WeaponEffectsComponent::_init_slide_data()
+{
+  m_SlideTiltRotVector = m_CurrentWeapon->get_slide_armature_tilt_rot();
+  m_SlideDipVector = m_CurrentWeapon->get_slide_armature_dip();
+  m_SlideArmatureDipTransitionValue = m_CurrentWeapon->get_slide_armature_dip_transition_value();
+  m_SlideArmatureTiltAngFreq = m_CurrentWeapon->get_slide_armature_tilt_ang_freq();
+  m_SlideArmatureTiltDampingRatio = m_CurrentWeapon->get_slide_armature_tilt_damping_ratio();
+  m_SlideDipMaxTimer = m_CurrentWeapon->get_slide_armature_dip_reset_timer();
+  m_SlideArmatureDipResetAngFreq = m_CurrentWeapon->get_slide_armature_dip_reset_ang_freq();
+  m_SlideArmatureDipDampingRatio = m_CurrentWeapon->get_slide_armature_dip_reset_damping_ratio();
+  m_SlideArmatureTiltEndAngFreq = m_CurrentWeapon->get_slide_armature_tilt_end_ang_freq();
+  m_SlideArmatureTiltEndDampingRatio = m_CurrentWeapon->get_slide_armature_tilt_end_damping_ratio();
+}
+
+void WeaponEffectsComponent::_init_weapon_action_data()
+{
+  StringName boneName = m_CurrentWeapon->get_weaponReloadRootBoneName();
+  m_BoneID = m_CurrentSkeleton->find_bone(boneName);
+
+}
+
+void WeaponEffectsComponent::_update_bob_data(Ref<Weapon> currentWeapon)
 {
   m_WeaponBobFreq = currentWeapon->get_weapon_bob_freq();
   m_WeaponBobAmp = currentWeapon->get_weapon_bob_amp();
@@ -43,16 +69,14 @@ void WeaponBobComponent::_update_bob_data(Ref<Weapon> currentWeapon)
   m_BobVel = Vector3(0.0f, 0.0f, 0.0f);
 }
 
-void WeaponBobComponent::weapon_bob(double delta)
+void WeaponEffectsComponent::weapon_bob(double delta)
 {
-  if (!m_Player) return;
-
-  if(m_MovementManager->IsSliding())
+  if(movement_manager->IsSliding())
     return;
   
-  m_CharacterVel = m_Player->get_velocity();
+  m_CharacterVel = player->get_velocity();
 
-  bool onFloor = m_Player->is_on_floor();
+  bool onFloor = player->is_on_floor();
   float speed = m_CharacterVel.length();
 
   m_WeaponBobTime += delta * onFloor;
@@ -70,31 +94,7 @@ void WeaponBobComponent::weapon_bob(double delta)
 
 }
 
-void WeaponSwayComponent::_init_data(const WeaponEffectsData& weaponEffectsData)
-{
-  m_Player = weaponEffectsData.CharacterCompInst;
-  m_MovementManager = weaponEffectsData.MovementManagerInst;
-  m_CurrentWeapon = weaponEffectsData.WeaponCompInst->get_current_weapon_res();
-
-  if(!weaponEffectsData.CharacterCompInst || !weaponEffectsData.WeaponCompInst) {
-    print_error("Character component is null!");
-    return;
-  }
-
-  if(!m_CurrentWeapon.is_valid()) {
-    print_error("Current weapon is not valid!");
-    return;
-  }
-
-  m_IdleWeaponBobFreq = m_CurrentWeapon->get_idle_weapon_bob_freq();
-  m_IdleWeaponBobAmp = m_CurrentWeapon->get_idle_weapon_bob_amp();
-  m_IdleWeaponBobSmoothVal = m_CurrentWeapon->get_idle_weapon_bob_smooth_val();
-  
-  m_WeaponSpringAngFreq = m_CurrentWeapon->get_weaponSwayAngularFreq();
-  m_WeaponDampedSpringRatio = m_CurrentWeapon->get_weaponSwayDampingRatio();
-}
-
-void WeaponSwayComponent::_update_sway_data(Ref<Weapon> currentWeapon)
+void WeaponEffectsComponent::_update_sway_data(Ref<Weapon> currentWeapon)
 {
   m_IdleWeaponBobFreq = currentWeapon->get_idle_weapon_bob_freq();
   m_IdleWeaponBobAmp = currentWeapon->get_idle_weapon_bob_amp();
@@ -103,13 +103,11 @@ void WeaponSwayComponent::_update_sway_data(Ref<Weapon> currentWeapon)
   m_IdleSwayVector = Vector3(0.0f, 0.0f, 0.0f);
 }
 
-void WeaponSwayComponent::weapon_idle_sway(double delta)
+void WeaponEffectsComponent::weapon_idle_sway(double delta)
 {
-  if (!m_Player) return;
+  m_CharacterVel = player->get_velocity();
 
-  m_CharacterVel = m_Player->get_velocity();
-
-  if(m_CharacterVel.length() > 0.1f || m_MovementManager->IsSliding())
+  if(m_CharacterVel.length() > 0.1f || movement_manager->IsSliding())
     m_IdleSwayOffset = Utils::exp_decay(m_IdleSwayVector, Vector3(0.0f, 0.0f, 0.0f), 20.0f, (float)delta);
 
   m_IdleWeaponBobTime += delta;
@@ -121,12 +119,9 @@ void WeaponSwayComponent::weapon_idle_sway(double delta)
   m_DampedSpring.UpdateDampedSpringMotion(m_IdleSwayOffset, m_SwayVel, m_IdleSwayVector);
 }
 
-void WeaponSwayComponent::weapon_sway(double delta, Vector3& sway_vel)
+void WeaponEffectsComponent::weapon_sway(double delta, Vector3& sway_vel)
 {
-  m_DampedSpring.CalcDampedSpringMotionParams(
-    (float)delta,
-    m_WeaponSpringAngFreq,
-    m_WeaponDampedSpringRatio);
+  m_DampedSpring.CalcDampedSpringMotionParams((float)delta, m_WeaponSpringAngFreq, m_WeaponSpringDampedRatio);
 
   sway_vel.x = Math::clamp(sway_vel.x, SWAY_X_MIN, SWAY_X_MAX);
   sway_vel.y = Math::clamp(sway_vel.y, SWAY_Y_MIN, SWAY_Y_MAX);
@@ -135,41 +130,9 @@ void WeaponSwayComponent::weapon_sway(double delta, Vector3& sway_vel)
 }
 
 
-void WeaponJumpEffect::_init_data(const WeaponEffectsData& weaponEffectsData)
-{
-  m_Player = weaponEffectsData.CharacterCompInst;
-  m_MovementManager = weaponEffectsData.MovementManagerInst;
-  m_CurrentWeapon = weaponEffectsData.WeaponCompInst->get_current_weapon_res();
-  m_WeaponManager = weaponEffectsData.WeaponManagerInst;
 
-  m_WeaponArmatureNode = m_WeaponManager->get_weapon_armature_node();
 
-  if(!weaponEffectsData.CharacterCompInst || !weaponEffectsData.WeaponCompInst) {
-    print_error("Character component is null or Weapon component is null!");
-    return;
-  }
-
-  if(m_WeaponArmatureNode == nullptr)
-  {
-    print_error("Weapon armature node is null!");
-    return;
-  }
-
-  if(!m_CurrentWeapon.is_valid()) {
-    print_error("Current weapon is not valid!");
-    return;
-  }
-
-  m_JumpArmatureRiseAngFreq = m_CurrentWeapon->get_jump_armature_weapon_rise_ang_freq();
-  m_JumpArmatureRiseDampingRatio = m_CurrentWeapon->get_jump_armature_weapon_rise_damping_ratio();
-  m_JumpArmatureWeaponRotAngFreq = m_CurrentWeapon->get_jump_armature_weapon_rot_ang_freq();
-  m_JumpArmatureWeaponRotDampingRatio = m_CurrentWeapon->get_jump_armature_weapon_rot_damping_ratio();
-
-  m_JumpArmatureWeaponPos = m_CurrentWeapon->get_jump_armature_weapon_rise_pos();
-  m_JumpArmatureWeaponRot = m_CurrentWeapon->get_jump_armature_weapon_rot();
-}
-
-void WeaponJumpEffect::_update_jump_data(Ref<Weapon> currentWeapon)
+void WeaponEffectsComponent::_update_jump_data(Ref<Weapon> currentWeapon)
 {
   m_JumpArmatureRiseAngFreq = currentWeapon->get_jump_armature_weapon_rise_ang_freq();
   m_JumpArmatureRiseDampingRatio = currentWeapon->get_jump_armature_weapon_rise_damping_ratio();
@@ -180,11 +143,11 @@ void WeaponJumpEffect::_update_jump_data(Ref<Weapon> currentWeapon)
   m_JumpArmatureWeaponRot = currentWeapon->get_jump_armature_weapon_rot();
 }
 
-void WeaponJumpEffect::_weapon_jump_effect(double delta)
+void WeaponEffectsComponent::_weapon_jump_effect(double delta)
 {
-  m_WeaponArmatureNode = m_WeaponManager->get_weapon_armature_node();
+  m_WeaponArmatureNode = weapon_manager->get_weapon_armature_node();
   
-  if(m_MovementManager->DidPressJump())
+  if(movement_manager->DidPressJump())
   {
     m_Jumped = true;
   }
@@ -197,55 +160,27 @@ void WeaponJumpEffect::_weapon_jump_effect(double delta)
     weaponJumpRot.z = Math::deg_to_rad(m_JumpArmatureWeaponRot.z);
 
     m_DampedSpring.CalcDampedSpringMotionParams(delta, m_JumpArmatureRiseAngFreq, m_JumpArmatureRiseDampingRatio);
-    m_DampedSpring.UpdateDampedSpringMotion(m_JumpWeaponArmatureTiltPos, m_JumpWeaponArmatureTiltPosVel, m_JumpArmatureWeaponPos);
+    m_DampedSpring.UpdateDampedSpringMotion(m_JumpWeaponArmatureTiltPosOffset, m_JumpWeaponArmatureTiltPosVel, m_JumpArmatureWeaponPos);
 
     m_DampedSpring.CalcDampedSpringMotionParams(delta, m_JumpArmatureWeaponRotAngFreq, m_JumpArmatureWeaponRotDampingRatio);
     m_DampedSpring.UpdateDampedSpringMotion(m_JumpWeaponArmatureTiltRot, m_JumpWeaponArmatureTiltRotVel, weaponJumpRot);
   }
   
-  if(m_MovementManager->IsJumpEnded())
+  if(movement_manager->IsJumpEnded())
   {
     m_Jumped = false;
 
     m_DampedSpring.CalcDampedSpringMotionParams(delta, m_JumpArmatureRiseAngFreq, m_JumpArmatureRiseDampingRatio);
-    m_DampedSpring.UpdateDampedSpringMotion(m_JumpWeaponArmatureTiltPos, m_JumpWeaponArmatureTiltPosVel, Vector3(0.0f, 0.0f, 0.0f));
+    m_DampedSpring.UpdateDampedSpringMotion(m_JumpWeaponArmatureTiltPosOffset, m_JumpWeaponArmatureTiltPosVel, Vector3(0.0f, 0.0f, 0.0f));
 
     m_DampedSpring.CalcDampedSpringMotionParams(delta, m_JumpArmatureWeaponRotAngFreq, m_JumpArmatureWeaponRotDampingRatio);
     m_DampedSpring.UpdateDampedSpringMotion(m_JumpWeaponArmatureTiltRot, m_JumpWeaponArmatureTiltRotVel, Vector3(0.0f, 0.0f, 0.0f));
   }
 }
 
-void WeaponSlideEffect::_init_data(const WeaponEffectsData& weaponEffectsData)
-{
-  m_Player = weaponEffectsData.CharacterCompInst;
-  m_MovementManager = weaponEffectsData.MovementManagerInst;
-  m_CurrentWeapon = weaponEffectsData.WeaponCompInst->get_current_weapon_res();
-  m_WeaponManager = weaponEffectsData.WeaponManagerInst;
-  m_WeaponArmatureNode = m_WeaponManager->get_weapon_armature_node();
 
-  if(!weaponEffectsData.CharacterCompInst || !weaponEffectsData.WeaponCompInst) {
-    print_error("Character component is null!");
-    return;
-  }
 
-  if(!m_CurrentWeapon.is_valid()) {
-    print_error("Current weapon is not valid!");
-    return;
-  }
-
-  m_SlideTiltRotVector = m_CurrentWeapon->get_slide_armature_tilt_rot();
-  m_SlideDipVector = m_CurrentWeapon->get_slide_armature_dip();
-  m_SlideArmatureDipTransitionValue = m_CurrentWeapon->get_slide_armature_dip_transition_value();
-  m_SlideArmatureTiltAngFreq = m_CurrentWeapon->get_slide_armature_tilt_ang_freq();
-  m_SlideArmatureTiltDampingRatio = m_CurrentWeapon->get_slide_armature_tilt_damping_ratio();
-  m_SlideDipMaxTimer = m_CurrentWeapon->get_slide_armature_dip_reset_timer();
-  m_SlideArmatureDipResetAngFreq = m_CurrentWeapon->get_slide_armature_dip_reset_ang_freq();
-  m_SlideArmatureDipDampingRatio = m_CurrentWeapon->get_slide_armature_dip_reset_damping_ratio();
-  m_SlideArmatureTiltEndAngFreq = m_CurrentWeapon->get_slide_armature_tilt_end_ang_freq();
-  m_SlideArmatureTiltEndDampingRatio = m_CurrentWeapon->get_slide_armature_tilt_end_damping_ratio();
-}
-
-void WeaponSlideEffect::_update_slide_data(Ref<Weapon> currentWeapon)
+void WeaponEffectsComponent::_update_slide_data(Ref<Weapon> currentWeapon)
 {
   m_SlideTiltRotVector = currentWeapon->get_slide_armature_tilt_rot();
   m_SlideDipVector = currentWeapon->get_slide_armature_dip();
@@ -259,14 +194,14 @@ void WeaponSlideEffect::_update_slide_data(Ref<Weapon> currentWeapon)
   m_SlideArmatureTiltEndDampingRatio = currentWeapon->get_slide_armature_tilt_end_damping_ratio();
 }
 
-void WeaponSlideEffect::_weapon_slide_effect(double delta)
+void WeaponEffectsComponent::_weapon_slide_effect(double delta)
 {
-  m_WeaponArmatureNode = m_WeaponManager->get_weapon_armature_node();
+  m_WeaponArmatureNode = weapon_manager->get_weapon_armature_node();
 
-  if(m_MovementManager->IsSliding() && !m_WeaponManager->IsReloading())
+  if(movement_manager->IsSliding() && !weapon_manager->IsReloading())
   {
-    m_SlideWeaponRot = m_WeaponArmatureNode->get_rotation();
-    m_SlideWeaponArmaturePos = m_WeaponArmatureNode->get_position();
+    m_SlideWeaponRotOffset = m_WeaponArmatureNode->get_rotation();
+    m_SlideWeaponArmaturePosOffset = m_WeaponArmatureNode->get_position();
   
     Vector3 slideTiltVector = m_SlideTiltRotVector;
     Vector3 slideDipVector = m_SlideDipVector;
@@ -275,18 +210,18 @@ void WeaponSlideEffect::_weapon_slide_effect(double delta)
     slideTiltVector.y = Math::deg_to_rad(slideTiltVector.y);
     slideTiltVector.z = Math::deg_to_rad(slideTiltVector.z);
   
-    m_SlideWeaponArmaturePos = Utils::exp_decay(m_SlideWeaponArmaturePos, slideDipVector, m_SlideArmatureDipTransitionValue, delta);
+    m_SlideWeaponArmaturePosOffset = Utils::exp_decay(m_SlideWeaponArmaturePosOffset, slideDipVector, m_SlideArmatureDipTransitionValue, delta);
   
     m_DampedSpring.CalcDampedSpringMotionParams(delta, m_SlideArmatureTiltAngFreq, m_SlideArmatureTiltDampingRatio);
-    m_DampedSpring.UpdateDampedSpringMotion(m_SlideWeaponRot, m_SlideWeaponRotVel, slideTiltVector); 
+    m_DampedSpring.UpdateDampedSpringMotion(m_SlideWeaponRotOffset, m_SlideWeaponRotVel, slideTiltVector); 
   }
 
-  if(m_SlideDipResetTimer <= 0.0f && m_MovementManager->IsSlideStarted())
+  if(m_SlideDipResetTimer <= 0.0f && movement_manager->IsSlideStarted())
   {
     m_SlideDipResetTimer = m_SlideDipMaxTimer;
   }
   
-  if(m_MovementManager->IsSlideOver())
+  if(movement_manager->IsSlideOver())
   {
     m_SlideDipResetTimer -= delta;
   }
@@ -294,45 +229,17 @@ void WeaponSlideEffect::_weapon_slide_effect(double delta)
   if(m_SlideDipResetTimer <= 0.0f)
   {
     m_DampedSpring.CalcDampedSpringMotionParams(delta, m_SlideArmatureDipResetAngFreq, m_SlideArmatureDipDampingRatio);
-    m_DampedSpring.UpdateDampedSpringMotion(m_SlideWeaponArmaturePos, m_SlideWeaponArmaturePosVel, Vector3(0.0f, 0.0f, 0.0f));
+    m_DampedSpring.UpdateDampedSpringMotion(m_SlideWeaponArmaturePosOffset, m_SlideWeaponArmaturePosVel, Vector3(0.0f, 0.0f, 0.0f));
   }  
   
   m_DampedSpring.CalcDampedSpringMotionParams(delta, m_SlideArmatureTiltEndAngFreq, m_SlideArmatureTiltEndDampingRatio);
-  m_DampedSpring.UpdateDampedSpringMotion(m_SlideWeaponRot, m_SlideWeaponRotVel, Vector3(0.0f, 0.0f, 0.0f));
+  m_DampedSpring.UpdateDampedSpringMotion(m_SlideWeaponRotOffset, m_SlideWeaponRotVel, Vector3(0.0f, 0.0f, 0.0f));
 }
 
 
 //////////////////////////// Weapon Action Effects ///////////////////////////////
-void WeaponActionEffects::_init_data(const WeaponEffectsData& weaponEffectsData)
+void WeaponEffectsComponent::_on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton3D)
 {
-  m_Player = weaponEffectsData.CharacterCompInst;
-  m_WeaponManager = weaponEffectsData.WeaponManagerInst;
-  m_WeaponComponent = weaponEffectsData.WeaponCompInst;
-
-  m_CurrentWeapon = m_WeaponManager->get_current_weapon();
-  m_CurrentSkeleton = m_WeaponManager->get_armature_skeleton();
-  m_RecoilVel = m_CurrentWeapon->get_recoilVector();
-
-  StringName boneName = m_CurrentWeapon->get_weaponReloadRootBoneName();
-  m_BoneID = m_CurrentSkeleton->find_bone(boneName);
-
-  EventBus::get_singleton()->connect("weapon_fired", Callable(this, "_on_weapon_fired"));
-  EventBus::get_singleton()->connect("weapon_reload_start", Callable(this, "_on_weapon_reload_start"));
-  EventBus::get_singleton()->connect("weapon_switched", Callable(this, "_on_weapon_switched"));
-}
-
-void WeaponActionEffects::_bind_methods()
-{
-  ClassDB::bind_method(D_METHOD("_on_weapon_fired", "wepData"), &WeaponActionEffects::_on_weapon_fired);
-  ClassDB::bind_method(D_METHOD("_on_weapon_switched", "weapon", "weaponName", "owner"), &WeaponActionEffects::_on_weapon_switched);
-  ClassDB::bind_method(D_METHOD("_on_weapon_reload_start", "wepData", "skeleton3D"), &WeaponActionEffects::_on_weapon_reload_start);  
-}
-
-void WeaponActionEffects::_on_weapon_reload_start(WeaponEventData* wepData, Skeleton3D* skeleton3D)
-{
-  if(wepData->owner != m_Player)
-    return;
-
   StringName boneName = m_CurrentWeapon->get_weaponReloadRootBoneName();
   m_BoneID = skeleton3D->find_bone(boneName);
 
@@ -343,33 +250,25 @@ void WeaponActionEffects::_on_weapon_reload_start(WeaponEventData* wepData, Skel
   m_CurrentSkeleton = skeleton3D;
 }
 
-void WeaponActionEffects::_on_weapon_switched(Ref<Weapon> currentWeapon, StringName weaponName, CharacterComponent* owner)
+void WeaponEffectsComponent::_on_weapon_fired(WeaponEventData* wepData)
 {
-  m_CurrentWeapon = currentWeapon;
-}
-
-void WeaponActionEffects::_on_weapon_fired(WeaponEventData* wepData)
-{
-  if(wepData->owner != m_Player)
-    return;
-
   m_RecoilVel = wepData->currentWeapon->get_recoilVector();
 }
 
-void WeaponActionEffects::_weapon_recoil_effect(double delta)
+void WeaponEffectsComponent::_weapon_recoil_effect(double delta)
 {
   m_DampedSpring.CalcDampedSpringMotionParams(delta, m_CurrentWeapon->get_recoil_ang_freq(), m_CurrentWeapon->get_recoil_damping_ratio());
   m_DampedSpring.UpdateDampedSpringMotion(m_RecoilSpringRot, m_RecoilVel, Vector3(0.0f, 0.0f, 0.0f)); 
 }
 
-void WeaponActionEffects::_weapon_reload_effect(double delta)
+void WeaponEffectsComponent::_weapon_reload_effect(double delta)
 {
   if(m_BoneID != -1)
   {
     m_ReloadBoneTransform = m_CurrentSkeleton->get_bone_pose(m_BoneID);
   }
 
-  if(m_WeaponManager->get_weapon_state_ctx().IsReloading)
+  if(weapon_manager->get_weapon_state_ctx().IsReloading)
   {
     m_ReloadBoneRot = m_ReloadBoneTransform.basis.get_euler();
   }
@@ -378,124 +277,114 @@ void WeaponActionEffects::_weapon_reload_effect(double delta)
   m_ReloadBoneRot = Vector3(m_ReloadBoneRot.x, m_ReloadBoneRot.y, 0.0f);
 }
 
-void WeaponActionEffects::_update(double delta)
+void WeaponEffectsComponent::_update_weapon_actions(double delta)
 {
-  if(m_WeaponComponent == nullptr || m_WeaponManager == nullptr)
-  {
-    print_error("Weapon component or weapon manager is null!");
-    return;
-  }
-
   _weapon_recoil_effect(delta);
   _weapon_reload_effect(delta);
   
-  m_WeaponActionEffectsRot = m_RecoilSpringRot + (m_ReloadBoneRot * m_CurrentWeapon->get_reloadShakeSpeedMultiplier());
+  m_WeaponActionEffectsRotOffset = m_RecoilSpringRot + (m_ReloadBoneRot * m_CurrentWeapon->get_reloadShakeSpeedMultiplier());
 }
 
 
 ////////////////////////// Weapon Effects ///////////////////////////////
-void WeaponEffects::_init()
+void WeaponEffectsComponent::_init()
 {
   set_physics_process(false); 
   set_process(false);
 
-  m_WeaponActionsEffectsComp = memnew(WeaponActionEffects());
   m_BasePos = hold_point_node->get_position();
   m_BaseRot = hold_point_node->get_rotation();
-  
 
-  _init_data({
-    .HoldPointNode = hold_point_node,
-    .ActionEffectsHolderNode = weapon_actions_effect_holder,
-    .MovementManagerInst = movement_manager,
-    .WeaponManagerInst = weapon_manager,
-    .CharacterCompInst = player,
-    .WeaponCompInst = weapon_component,
-  });
+  _init_data();
   
-  EventBus::get_singleton()->connect("weapon_switched", Callable(this, "_on_weapon_switched"));
+  weapon_manager->connect("weapon_switched", Callable(this, "_on_weapon_switched"));
+  weapon_manager->connect("weapon_fired", Callable(this, "_on_weapon_fired"));
+  weapon_manager->connect("weapon_reload_start", Callable(this, "_on_weapon_reload_start"));
+  weapon_manager->connect("weapon_switched", Callable(this, "_on_weapon_switched"));
 
   print_line("Weapon Effects Component Initialized");
 }
 
-void WeaponEffects::_init_data(const WeaponEffectsData& weaponEffectsData)
+void WeaponEffectsComponent::_init_data()
 {
-  m_WeaponActionsEffectsComp->_init_data(weaponEffectsData);
-  m_WeaponBobComponent._init_data(weaponEffectsData);
-  m_WeaponSwayComponent._init_data(weaponEffectsData);
-  m_WeaponJumpComponent._init_data(weaponEffectsData);
-  m_WeaponSlideComponent._init_data(weaponEffectsData);
+  m_CurrentWeapon = weapon_component->get_current_weapon_res();
+  m_WeaponArmatureNode = weapon_manager->get_weapon_armature_node();
+  m_CurrentSkeleton = weapon_manager->get_armature_skeleton();
+  m_RecoilVel = m_CurrentWeapon->get_recoilVector();
+
+  _init_bob_data();
+  _init_sway_data();
+  _init_sway_data();
+  _init_slide_data();
+  _init_weapon_action_data();
 }
 
-
-void WeaponEffects::_bind_methods()
+void WeaponEffectsComponent::_bind_methods()
 {
-  ClassDB::bind_method(D_METHOD("_on_weapon_switched", "currentWeapon", "weaponName", "characterComp"), &WeaponEffects::_on_weapon_switched);
+  ClassDB::bind_method(D_METHOD("_on_weapon_fired", "wepData"), &WeaponEffectsComponent::_on_weapon_fired);
+  ClassDB::bind_method(D_METHOD("_on_weapon_reload_start", "wepData", "skeleton3D"), &WeaponEffectsComponent::_on_weapon_reload_start);  
+  ClassDB::bind_method(D_METHOD("_on_weapon_switched", "weapon", "weaponName", "owner"), &WeaponEffectsComponent::_on_weapon_switched);
 
-  GD_BIND_CUSTOM_PROPERTY(WeaponEffects, Node3D, hold_point_node, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(WeaponEffects, Node3D, weapon_actions_effect_holder, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(WeaponEffects, MovementManager, movement_manager, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(WeaponEffects, InputCommandSystem, input_command_system, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(WeaponEffects, WeaponManager, weapon_manager, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(WeaponEffects, Player, player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
-  GD_BIND_CUSTOM_PROPERTY(WeaponEffects, WeaponComponent, weapon_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(WeaponEffectsComponent, Node3D, hold_point_node, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(WeaponEffectsComponent, Node3D, weapon_actions_effect_holder, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(WeaponEffectsComponent, MovementManager, movement_manager, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(WeaponEffectsComponent, InputCommandSystem, input_command_system, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(WeaponEffectsComponent, WeaponManager, weapon_manager, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(WeaponEffectsComponent, Player, player, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
+  GD_BIND_CUSTOM_PROPERTY(WeaponEffectsComponent, WeaponComponent, weapon_component, Variant::OBJECT, PROPERTY_HINT_NODE_TYPE);
 }
 
-void WeaponEffects::_on_weapon_switched(Ref<Weapon> currentWeapon, String weaponName, CharacterComponent* characterComp)
+void WeaponEffectsComponent::_on_weapon_switched(Ref<Weapon> currentWeapon, String weaponName, CharacterComponent* characterComp)
 {
+  m_CurrentWeapon = currentWeapon;
   _update_data(currentWeapon);
 }
 
-void WeaponEffects::_update_data(Ref<Weapon> currentWeapon)
+void WeaponEffectsComponent::_update_data(Ref<Weapon> currentWeapon)
 {
-  m_WeaponBobComponent._update_bob_data(currentWeapon);
-  m_WeaponSwayComponent._update_sway_data(currentWeapon);
-  m_WeaponJumpComponent._update_jump_data(currentWeapon);
-  m_WeaponSlideComponent._update_slide_data(currentWeapon);
+  _update_bob_data(currentWeapon);
+  _update_sway_data(currentWeapon);
+  _update_jump_data(currentWeapon);
+  _update_slide_data(currentWeapon);
 }
 
-void WeaponEffects::_update(double delta)
+void WeaponEffectsComponent::_update(double delta)
 {
   if(Input::get_singleton()->get_mouse_mode() == Input::MOUSE_MODE_CAPTURED)
   {
     m_MouseVel = Vector3(input_command_system->get_mouse_vel().x, input_command_system->get_mouse_vel().y, 0.0f);
   }
   
-  m_WeaponActionsEffectsComp->_update(delta);
-  m_WeaponSwayComponent.weapon_idle_sway(delta);
-  m_WeaponSwayComponent.weapon_sway(delta, m_MouseVel);
-  m_WeaponBobComponent.weapon_bob(delta);
-  m_WeaponJumpComponent._weapon_jump_effect(delta);
-  m_WeaponSlideComponent._weapon_slide_effect(delta);
+  weapon_bob(delta);
+  weapon_idle_sway(delta);
+  weapon_sway(delta, m_MouseVel);
+  _weapon_jump_effect(delta);
+  _weapon_slide_effect(delta);
+  _update_weapon_actions(delta);
 
   m_WeaponArmatureNode = weapon_manager->get_weapon_armature_node();
-  m_WeaponActionsEffectsRot = m_WeaponActionsEffectsComp->get_actions_effects_rot();
+  m_WeaponActionsEffectsRot = m_WeaponActionEffectsRotOffset;
 
   if (!hold_point_node) return;
 
   hold_point_node->set_position(
     m_BasePos +
-    m_WeaponSwayComponent.get_sway_offset() +
-    m_WeaponBobComponent.get_weapon_bob_offset());
+    m_SwayOffset +
+    m_BobOffset);
 
   m_WeaponArmatureNode->set_position(
-    m_WeaponJumpComponent.get_jump_armature_tilt_pos_offset() +
-    m_WeaponSlideComponent.get_slide_armature_pos_offset()
+    m_JumpWeaponArmatureTiltPosOffset +
+    m_SlideWeaponArmaturePosOffset
   );
 
   m_WeaponArmatureNode->set_rotation(
-    m_WeaponJumpComponent.get_jump_armature_tilt_rot_offset() +
-    m_WeaponSlideComponent.get_slide_armature_rot_offset()
+    m_JumpWeaponArmatureTiltRotOffset +
+    m_SlideWeaponRotOffset
   );
 
-  Vector3 holdPointRot = Vector3(m_BaseRot + m_WeaponSwayComponent.get_idle_sway_offset());
+  Vector3 holdPointRot = Vector3(m_BaseRot + m_IdleSwayOffset);
 
   hold_point_node->set_rotation(holdPointRot);
 
   weapon_actions_effect_holder->set_rotation(m_WeaponActionsEffectsRot);
-}
-
-void WeaponEffects::_exit_tree()
-{
-  m_WeaponActionsEffectsComp->queue_free();
 }

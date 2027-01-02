@@ -6,8 +6,8 @@
 #include "limbo_register_types.h"
 #include "geqo_register_types.h"
 
-#include "camera/camera_controller.h"
 #include "player.h"
+#include "camera/camera_controller.h"
 
 #include "managers/movement_manager.h"
 #include "managers/audio_manager.h"
@@ -40,6 +40,7 @@
 #include "components/play_anim_component.h"
 #include "components/play_anim_from_player.h"
 #include "components/play_anim_from_tree.h"
+#include "components/decal_spawner.h"
 
 #include "components/ai/vision_component.h"
 #include "components/ai/vision_component.h"

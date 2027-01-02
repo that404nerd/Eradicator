@@ -18,7 +18,7 @@ public:
   void _take_damage(int damage, Node* hitBody);
   void _recover_health(int healthGain);
 
-  float get_current_health() { return m_CurrentHealth; }
+  int get_current_health() { return m_CurrentHealth; }
 
 protected:
   static void _bind_methods();

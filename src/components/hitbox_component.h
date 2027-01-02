@@ -11,6 +11,19 @@
 
 using namespace godot;
 
+class HitBoxComponent;
+
+enum HitBodyType {
+  PLAYER, AI, OTHER
+};
+
+struct HitBodyData
+{
+  Node3D* hitBody = nullptr;
+  HitBoxComponent* hitBoxComp = nullptr;
+  HitBodyType hitBodyType;
+};
+
 class HitBoxComponent : public Node3D 
 {
   GDCLASS(HitBoxComponent, Node3D);
@@ -22,5 +35,4 @@ protected:
 
 private:
   GD_DEFINE_PROPERTY(CollisionShape3D*, hitboxCollider, nullptr);
-  GD_DEFINE_PROPERTY(float, damage_multiplier, 1.0f);
 };

@@ -34,7 +34,7 @@ private:
 
   HealthComponent* m_HealthComp { nullptr };
 
-  GD_DEFINE_PROPERTY(WeaponEffects*, weapon_effects_component, nullptr);
+  GD_DEFINE_PROPERTY(WeaponEffectsComponent*, weapon_effects_component, nullptr);
   GD_DEFINE_PROPERTY(Camera3D*, player_camera, nullptr);
   GD_DEFINE_PROPERTY(HitBoxComponent*, player_hitbox, nullptr);
 };

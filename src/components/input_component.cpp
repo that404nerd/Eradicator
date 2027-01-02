@@ -79,8 +79,10 @@ void InputComponent::_update(double delta)
   if(Input::get_singleton()->is_action_pressed("shoot_weapon"))
   {
     m_HoldCounter += delta;
-    if(m_HoldCounter >= get_max_hold_time())
+    if(m_HoldCounter >= get_max_hold_time() && get_max_hold_time() != 0.0f)
+    {
       m_ShootCmd.WantsToHoldTrigger = true;
+    }
   }
 
   if(m_WeaponCmd.WantsToReleaseShoot)

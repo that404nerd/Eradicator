@@ -49,7 +49,7 @@ func _ready() -> void:
 	visible = true
 	crosshair.texture = null
 	
-	EventBus.weapon_equip.connect(_on_weapon_equip)
+	weapon_manager.connect("weapon_equip", _on_weapon_equip)
 	print_rich("[color=GREEN]HUD Initialized")
 	
 func _on_weapon_equip(weaponData: WeaponEventData) -> void:
